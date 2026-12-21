@@ -1,0 +1,3378 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="۵۰۴ کدینگ">
+  <title>۵۰۴ با کدینگ — آموزش و مرور لغات</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --bg-card: #ffffff;
+      --bg-soft: #e0f2fe;
+      --bg-subtle: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #1d4ed8;
+      --primary-light: #2563eb;
+      --primary-soft: #dbeafe;
+      --accent: #0ea5e9;
+      --accent-soft: #e0f2fe;
+      --key-bg: #fef3c7;
+      --key-text: #92400e;
+      --key-border: #fde68a;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #dbeafe;
+      --border-soft: #e2e8f0;
+      --shadow: 0 6px 20px rgba(29, 78, 216, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --nav-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    body.dark {
+      --bg: #0b1220;
+      --bg-card: #131f35;
+      --bg-soft: #1e3a5f;
+      --bg-subtle: #0f172a;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --key-bg: rgba(245, 158, 11, 0.16);
+      --key-text: #fcd34d;
+      --key-border: rgba(245, 158, 11, 0.35);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.16);
+      --border: #1e3a5f;
+      --border-soft: #1e293b;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --nav-bg: rgba(15, 23, 42, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Native, unrestricted vertical scrolling across all mobile browsers & PWAs */
+    html {
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: visible;
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      box-shadow: 0 4px 18px rgba(29, 78, 216, 0.25);
+    }
+
+    .header-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.88;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .xp-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .icon-btn-header {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn-header:active {
+      transform: scale(0.92);
+    }
+
+    /* Main Container */
+    .app-main {
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 14px 32px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Common Components */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.14s ease, opacity 0.15s ease, background 0.15s ease;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      min-height: 36px;
+      border-radius: 10px;
+    }
+
+    /* Hero Progress Card */
+    .hero-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(29, 78, 216, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-percent {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7dd3fc, #ffffff);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .hero-cta {
+      background: #ffffff;
+      color: #1d4ed8;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-name {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* 42-Lesson Map Grid */
+    .lesson-map {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    @media (max-width: 380px) {
+      .lesson-map {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .map-tile {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-muted);
+      transition: transform 0.12s ease;
+    }
+
+    .map-tile:active {
+      transform: scale(0.92);
+    }
+
+    .map-tile.in-progress {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .map-tile.completed {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .map-tile small {
+      font-size: 9px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* Search & Filter */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 38px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--border-soft);
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Lesson Cards List */
+    .lesson-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .lesson-card:active {
+      transform: scale(0.985);
+    }
+
+    .lesson-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .lesson-badge.done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .lesson-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .lesson-name {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .lesson-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .lesson-preview {
+      font-size: 12px;
+      color: var(--text-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 7px;
+    }
+
+    .mini-bar {
+      height: 6px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .mini-bar-fill.done {
+      background: var(--success);
+    }
+
+    /* Search Result Item */
+    .search-result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    /* Study View */
+    .sub-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .study-dots {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .study-dot {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .study-dot.learned {
+      background: var(--success);
+    }
+
+    .study-dot.current {
+      background: var(--primary);
+      transform: scaleY(1.35);
+    }
+
+    .word-main-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .word-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 700;
+    }
+
+    .learned-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .learned-tag.yes {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .english-word {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+      margin: 4px 0 6px;
+      word-break: break-word;
+    }
+
+    .persian-pron {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      min-height: 40px;
+    }
+
+    .audio-btn.slow {
+      background: var(--accent-soft);
+      color: var(--primary);
+      box-shadow: none;
+      border: 1px solid var(--border);
+    }
+
+    .audio-btn.speaking {
+      animation: pulseAudio 0.9s infinite;
+    }
+
+    @keyframes pulseAudio {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .meaning-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .box-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 3px;
+    }
+
+    .meaning-text {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .coding-box {
+      background: var(--key-bg);
+      border: 1.5px solid var(--key-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .coding-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--key-text);
+    }
+
+    /* Synonyms Section on Same Screen */
+    .syn-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .syn-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .syn-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .syn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .syn-word {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .syn-audio-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-audio-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .syn-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .syn-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+    }
+
+    .syn-pill.key {
+      background: var(--key-bg);
+      border-color: var(--key-border);
+      color: var(--key-text);
+    }
+
+    .study-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Review & Games Tab */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    @media (max-width: 400px) {
+      .selector-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .sel-pill {
+      height: 38px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .sel-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+
+    .quick-select-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .toggle-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .select-small {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .mode-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: right;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      width: 100%;
+    }
+
+    .mode-card:active {
+      transform: scale(0.985);
+      border-color: var(--primary);
+    }
+
+    .mode-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .mode-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: var(--text);
+    }
+
+    .mode-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Active Quiz Styles */
+    .quiz-progress-bar {
+      height: 9px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-q-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .quiz-prompt {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--text);
+      margin: 6px 0 8px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      transition: all 0.15s ease;
+      min-height: 50px;
+    }
+
+    .quiz-opt:active {
+      transform: scale(0.985);
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-banner {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback-banner.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Matching Game */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .match-tile {
+      padding: 12px 10px;
+      min-height: 56px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text);
+      transition: all 0.15s ease;
+      word-break: break-word;
+    }
+
+    .match-tile.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: scale(1.02);
+    }
+
+    .match-tile.matched {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .match-tile.wrong-shake {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: shake 0.32s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Flashcard */
+    .flashcard {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 18px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .flashcard-hint {
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: var(--key-bg);
+      color: var(--key-text);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    /* Settings */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .setting-sub {
+      font-size: 11.5px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .net-badge.online {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .net-badge.offline {
+      background: var(--key-bg);
+      color: var(--key-text);
+    }
+
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .backup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      color: var(--text-light);
+      font-size: 11px;
+      font-weight: 700;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-item .nav-ic {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Modals — Scrollable and Mobile Safe */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      animation: fadeSlide 0.18s ease;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 12px;
+      direction: ltr;
+      resize: vertical;
+      margin: 8px 0 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .overview-word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-light);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-logo">504</div>
+        <div>
+          <div class="brand-title">۵۰۴ با کدینگ</div>
+          <div class="brand-sub">۴۲ درس • ۵۰۴ واژه + مترادف‌ها</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="xp-pill">⭐ <span id="headerXp">0</span> XP</div>
+        <button class="icon-btn-header" id="darkToggleHeader" aria-label="تغییر تم" title="حالت شب / روز">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: PROGRESS -->
+    <section id="screen-progress" class="screen active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-percent" id="heroPercent">0%</div>
+            <div class="hero-label" id="heroSub">۰ از ۵۰۴ لغت یاد گرفته شده</div>
+          </div>
+          <div style="text-align:left; font-size:12px; opacity:0.92; font-weight:700;">
+            <div>📚 ۴۲ درس کامل</div>
+            <div id="heroCompletedLessons">۰ درس تکمیل‌شده</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="heroBar" style="width: 0%"></div>
+        </div>
+        <button class="hero-cta" id="continueStudyBtn">
+          <span>▶️</span>
+          <span id="continueStudyText">شروع یادگیری از درس ۱</span>
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="statLearned">0</div>
+          <div class="stat-name">کلمات یادگرفته‌شده (از ۵۰۴)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="statLessons">0</div>
+          <div class="stat-name">درس‌های تکمیل‌شده (از ۴۲)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔄</div>
+          <div class="stat-value" id="statReviews">0</div>
+          <div class="stat-name">تعداد کل مرورها و آزمون‌ها</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-value" id="statXp">0</div>
+          <div class="stat-name">امتیاز کل (XP)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🗺️ نقشه پیشرفت ۴۲ درس</span>
+          <span style="font-size:11.5px; color:var(--text-light); font-weight:600;">برای ورود لمس کنید</span>
+        </div>
+        <div class="lesson-map" id="lessonMapGrid"></div>
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:var(--success)"></span>تکمیل‌شده</span>
+          <span><span class="legend-dot" style="background:var(--primary)"></span>در حال یادگیری</span>
+          <span><span class="legend-dot" style="background:var(--border-soft)"></span>شروع نشده</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LESSONS LIST -->
+    <section id="screen-lessons" class="screen">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearch" class="search-input" placeholder="جستجوی لغت انگلیسی، معنی فارسی، کد یا مترادف...">
+        <button id="clearSearchBtn" class="search-clear" aria-label="پاک کردن">✕</button>
+      </div>
+
+      <div id="searchResultsWrap" style="display:none;"></div>
+
+      <div id="lessonsListContainer">
+        <div class="filter-row" id="lessonFilters">
+          <button class="chip active" data-filter="all">همه ۴۲ درس</button>
+          <button class="chip" data-filter="todo">تکمیل‌نشده</button>
+          <button class="chip" data-filter="done">تکمیل‌شده</button>
+        </div>
+        <div id="lessonsCardsWrap"></div>
+      </div>
+    </section>
+
+    <!-- SUB-SCREEN: STEP-BY-STEP STUDY -->
+    <section id="screen-study" class="screen">
+      <div class="sub-topbar">
+        <button class="btn btn-outline btn-sm" id="studyBackBtn">→ بازگشت</button>
+        <div style="font-weight:800; font-size:14.5px;" id="studyLessonTitle">درس ۱</div>
+        <button class="btn btn-soft btn-sm" id="studyOverviewBtn">📋 فهرست درس</button>
+      </div>
+
+      <div class="study-dots" id="studyDots"></div>
+
+      <div class="word-main-card">
+        <div class="word-top-meta">
+          <span id="studyWordIndex">کلمه ۱ از ۱۲</span>
+          <span class="learned-tag" id="studyLearnedBadge">در حال یادگیری</span>
+        </div>
+
+        <div class="english-word ltr" id="studyWordEn">abandon</div>
+        <div class="persian-pron" id="studyWordPron">ابندن</div>
+
+        <div class="audio-row">
+          <button class="audio-btn" id="studySpeakNormal">🔊 پخش تلفظ</button>
+          <button class="audio-btn slow" id="studySpeakSlow">🐢 تلفظ آهسته</button>
+        </div>
+
+        <div class="meaning-box">
+          <div class="box-label">معنی فارسی</div>
+          <div class="meaning-text" id="studyWordMeaning">رها کردن</div>
+        </div>
+
+        <div class="coding-box">
+          <div>
+            <div class="box-label" style="color:var(--key-text); opacity:0.85;">🔑 کد حفظی (کلیدواژه)</div>
+            <div class="coding-text" id="studyWordKey">بند</div>
+          </div>
+          <div style="font-size:24px;">💡</div>
+        </div>
+      </div>
+
+      <div class="syn-card">
+        <div class="section-title" style="margin-bottom:10px;">
+          <span>🔗 مترادف‌ها و کدهای مرتبط</span>
+          <span style="font-size:11.5px; color:var(--text-light);" id="studySynCount"></span>
+        </div>
+        <div id="studySynonymsList"></div>
+      </div>
+
+      <button class="btn btn-block" id="studyToggleLearnedBtn">✅ این کلمه را یاد گرفتم</button>
+
+      <div class="study-nav-row">
+        <button class="btn btn-outline" id="studyPrevBtn">→ کلمه قبلی</button>
+        <button class="btn btn-primary" id="studyNextBtn">کلمه بعدی ←</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: REVIEW & GAMES -->
+    <section id="screen-review" class="screen">
+      <div class="card">
+        <div class="section-title">
+          <span>📌 ۱. انتخاب درس‌ها برای مرور و آزمون</span>
+          <span style="font-size:12px; color:var(--primary);" id="selectedSummaryBadge">درس ۱ انتخاب شده</span>
+        </div>
+
+        <div class="quick-select-row">
+          <button class="btn btn-soft btn-sm" id="selAllBtn">همه ۴۲ درس</button>
+          <button class="btn btn-soft btn-sm" id="selLearnedBtn">درس‌های خوانده‌شده</button>
+          <button class="btn btn-soft btn-sm" id="selRange1Btn">۱ تا ۱۰</button>
+          <button class="btn btn-soft btn-sm" id="selRange2Btn">۱۱ تا ۲۰</button>
+          <button class="btn btn-outline btn-sm" id="selClearBtn">پاک کردن</button>
+        </div>
+
+        <div class="selector-grid" id="reviewLessonSelector"></div>
+
+        <div class="options-bar">
+          <label class="toggle-check">
+            <input type="checkbox" id="includeSynonymsCheck" checked>
+            <span>شامل مترادف‌ها هم بشه</span>
+          </label>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label for="quizCountSelect">تعداد سوال:</label>
+            <select id="quizCountSelect" class="select-small">
+              <option value="10">۱۰ سوال</option>
+              <option value="15" selected>۱۵ سوال</option>
+              <option value="20">۲۰ سوال</option>
+              <option value="30">۳۰ سوال</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" style="padding:0 4px;">
+        <span>🎮 ۲. انتخاب روش تمرین و بازی</span>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="mixed">
+          <div class="mode-icon">🧠</div>
+          <div>
+            <div class="mode-title">آزمون درهم هوشمند</div>
+            <div class="mode-desc">ترکیب پرسش‌های معنی، لغت انگلیسی، تشخیص از روی کد حفظی و مترادف‌ها با امتیاز و ردیف پاسخ درست</div>
+          </div>
+        </button>
+
+        <button class="mode-card" data-mode="match">
+          <div class="mode-icon">🧩</div>
+          <div>
+            <div class="mode-title">بازی وصل کردنی (جفت‌سازی لغات)</div>
+            <div class="mode-desc">هر لغت انگلیسی را به معنی فارسی درستش وصل کن؛ در راندهای ۵ تایی پرهیجان</div>
+          </div>
+        </button>
+
+        <button class="mode-card" data-mode="flashcard">
+          <div class="mode-icon">🃏</div>
+          <div>
+            <div class="mode-title">فلش‌کارت کدینگ</div>
+            <div class="mode-desc">مرور سریع با کارت‌های دوطرفه، راهنمای کد حفظی، پخش صدا و تفکیک کلمات نیازمند مرور دوباره</div>
+          </div>
+        </button>
+
+        <button class="mode-card" data-mode="listening">
+          <div class="mode-icon">🎧</div>
+          <div>
+            <div class="mode-title">آزمون شنیداری (تقویت گوش)</div>
+            <div class="mode-desc">تلفظ لغت پخش می‌شود (عادی و آهسته) و باید معنی یا لغت درست را تشخیص دهی</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SUB-SCREEN: ACTIVE QUIZ / GAME -->
+    <section id="screen-quiz" class="screen">
+      <div class="sub-topbar">
+        <button class="btn btn-outline btn-sm" id="quizExitBtn">→ خروج</button>
+        <div style="font-weight:800; font-size:14px;" id="quizHeaderTitle">آزمون</div>
+        <div class="learned-tag yes" id="quizScoreBadge">امتیاز: ۰</div>
+      </div>
+
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+      </div>
+
+      <div id="quizBody"></div>
+    </section>
+
+    <!-- TAB 4: SETTINGS & BACKUP -->
+    <section id="screen-settings" class="screen">
+      <div class="card">
+        <div class="section-title">
+          <span>🔊 تنظیمات تلفظ هوشمند</span>
+          <span class="net-badge online" id="netStatusBadge">● آنلاین</span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">حالت پخش صدا</div>
+            <div class="setting-sub">در حالت هوشمند با اینترنت تلفظ طبیعی دیکشنری پخش می‌شود و بدون نت خودکار آفلاین کار می‌کند.</div>
+          </div>
+          <select id="audioModeSelect" class="select-small">
+            <option value="smart">هوشمند (آنلاین + آفلاین)</option>
+            <option value="offline">فقط آفلاین (گوشی)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">لهجه تلفظ</div>
+            <div class="setting-sub">انتخاب بین لهجه آمریکایی و بریتانیایی</div>
+          </div>
+          <select id="accentSelect" class="select-small">
+            <option value="us">آمریکایی (US)</option>
+            <option value="uk">بریتانیایی (UK)</option>
+          </select>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button class="btn btn-soft btn-sm" style="flex:1;" id="testAudioNormalBtn">🔊 تست عادی</button>
+          <button class="btn btn-outline btn-sm" style="flex:1;" id="testAudioSlowBtn">🐢 تست آهسته</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>🎨 ظاهر و نصب روی گوشی</span></div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">حالت شب (Dark Mode)</div>
+            <div class="setting-sub">مناسب مطالعه در نور کم</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="darkModeCheckbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="pwaInstallBox" style="display:none; margin-top:12px;">
+          <button class="btn btn-primary btn-block" id="pwaInstallBtn">📲 نصب اپلیکیشن روی صفحه اصلی گوشی</button>
+        </div>
+
+        <div style="margin-top:12px; font-size:12px; color:var(--text-muted); background:var(--bg-subtle); padding:10px 12px; border-radius:12px; border:1px solid var(--border-soft);">
+          <strong>راهنمای نصب آفلاین:</strong> در کروم اندروید از منوی سه‌نقطه گزینه <strong>Add to Home screen / Install app</strong> و در سافاری آیفون دکمه <strong>Share ← Add to Home Screen</strong> را بزنید تا بدون اینترنت هم اجرا شود.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>💾 پشتیبان‌گیری و بازیابی اطلاعات</span></div>
+        <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+          اطلاعات پیشرفت شما در حافظه داخلی گوشی ذخیره می‌شود. می‌توانید به صورت فایل یا متن کپی‌شده از آن بکاپ بگیرید.
+        </div>
+
+        <div class="backup-grid">
+          <button class="btn btn-soft btn-sm" id="exportFileBtn">⬇️ دانلود فایل بکاپ</button>
+          <button class="btn btn-outline btn-sm" id="importFileBtn">⬆️ بازیابی از فایل</button>
+          <button class="btn btn-soft btn-sm" id="copyBackupBtn">📋 کپی متن بکاپ</button>
+          <button class="btn btn-outline btn-sm" id="pasteBackupBtn">📝 بازیابی از متن</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+      </div>
+
+      <div class="card" style="border-color: var(--danger-bg);">
+        <div class="section-title" style="color:var(--danger);"><span>⚠️ مدیریت داده‌ها</span></div>
+        <button class="btn btn-danger btn-block" id="resetProgressBtn">🗑️ پاک کردن کامل پیشرفت و شروع از صفر</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="منوی اصلی">
+    <div class="nav-inner">
+      <button class="nav-item active" data-tab="progress">
+        <span class="nav-ic">📊</span>
+        <span>پیشرفت</span>
+      </button>
+      <button class="nav-item" data-tab="lessons">
+        <span class="nav-ic">📚</span>
+        <span>درس‌ها</span>
+      </button>
+      <button class="nav-item" data-tab="review">
+        <span class="nav-ic">🎮</span>
+        <span>مرور و بازی</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <span class="nav-ic">⚙️</span>
+        <span>تنظیمات</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Reusable Custom In-App Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    // =========================================================================
+    // FULL DATASET: 42 LESSONS, 504 WORDS + ALL SYNONYMS & CODING KEYWORDS
+    // =========================================================================
+    const LESSONS = [{"id":1,"words":[{"w":"abandon","p":"ابندن","m":"رها کردن","k":"بند","s":[{"w":"give up","p":"گیو آپ","m":"رها کردن","k":"ریشه یابی"}]},{"w":"keen","p":"کین","m":"تیز","k":"هم آوایی","s":[{"w":"sharp","p":"شارپ","m":"تیز","k":"شهاب"}]},{"w":"jealous","p":"جلس","m":"حسود","k":"جلزولز","s":[{"w":"envious","p":"ان ویس","m":"حسود","k":"این بایست"}]},{"w":"tact","p":"تکت","m":"تدبیر","k":"ریشه تاکتیک","s":[{"w":"delicacy","p":"دل کسی","m":"تدبیر","k":"دل کسی"}]},{"w":"oath","p":"اوت","m":"سوگند، فحش","k":"او","s":[{"w":"swear","p":"سوئر","m":"سوگند خوردن","k":"هم آوایی"},{"w":"curse","p":"کرس","m":"فحش دادن","k":"کرس"}]},{"w":"vacant","p":"وی کنت","m":"خالی","k":"کندن","s":[{"w":"empty","p":"امپتی","m":"خالی (بودن)","k":"mp3"}]},{"w":"hardship","p":"هارد شیپ","m":"سختی","k":"ریشه یابی","s":[{"w":"difficulty","p":"دیفی کالتی","m":"سختی","k":"ریشه یابی"}]},{"w":"gallant","p":"گالانت / گلنت","m":"شجاع، مودب","k":"گالانت","s":[{"w":"brave","p":"بریو","m":"شجاع","k":"برای"},{"w":"gentleman","p":"جنتلمن","m":"(مرد) مودب","k":"دخیل در فارسی"}]},{"w":"data","p":"دیتا","m":"داده ها","k":"هم آوایی","s":[{"w":"information","p":"این فرمی شن","m":"اطلاعات","k":"فرم"}]},{"w":"unaccustomed","p":"آن کاستمد","m":"غریبه، غیر عادی","k":"آنا","s":[{"w":"stranger","p":"سترینجر","m":"غریبه","k":"از تو رنجید"}]},{"w":"bachelor","p":"بچ لر","m":"مرد مجرد، لیسانسه","k":"بچه لر","s":[{"w":"single","p":"سینگل","m":"مجرد","k":"سنگ"}]},{"w":"qualify","p":"کوآلفای","m":"کفایت داشتن","k":"هم آوایی","s":[{"w":"empower","p":"ایم پور","m":"قدرت دادن","k":"ریشه یابی"}]}]},{"id":2,"words":[{"w":"corpse","p":"کرپس","m":"جسد","k":"کپ","s":[{"w":"remains","p":"ری مینز","m":"بقایا","k":"رومیز"}]},{"w":"conceal","p":"کان سیل","m":"پنهان کردن","k":"کنس","s":[{"w":"hide","p":"هاید","m":"پنهان کردن","k":"هایدی"}]},{"w":"dismal","p":"دیزمال","m":"گرفته","k":"دستمال","s":[{"w":"gloomy","p":"گلومی","m":"گرفته","k":"گلو"}]},{"w":"frigid","p":"فری جید","m":"بسیار سرد","k":"فریزر","s":[{"w":"cold","p":"کلد","m":"سرد، سرما، سرماخوردگی","k":"کلی"}]},{"w":"inhabit","p":"این هبیت","m":"ساکن بودن","k":"این همه","s":[{"w":"settle","p":"ستل","m":"ساکن بودن، نشست کردن","k":"سه تل"}]},{"w":"numb","p":"نام","m":"بی حس","k":"نام","s":[{"w":"senseless","p":"سنس لس","m":"بی حس","k":"ریشه یابی"}]},{"w":"peril","p":"پرل","m":"خطر","k":"مایع پریل","s":[{"w":"danger","p":"دن جر","m":"خطر","k":"دهن جر"}]},{"w":"recline","p":"رک لاین","m":"لم دادن","k":"ریشه یابی","s":[{"w":"lean","p":"لین","m":"لم دادن","k":"هم آوایی"}]},{"w":"shriek","p":"شریک","m":"جیغ (زدن)","k":"شرک","s":[{"w":"scream","p":"سکریم","m":"جیغ (زدن)","k":"کریم"}]},{"w":"sinister","p":"سینیستر","m":"شوم، شرور، وحشتناک","k":"سینی استیل","s":[{"w":"evil","p":"ای ول","m":"شوم","k":"ول"},{"w":"devil","p":"دول","m":"شرور","k":"دیو"},{"w":"frightening","p":"فرایتنینگ","m":"ترسناک","k":"فرار"}]},{"w":"tempt","p":"تمپت","m":"وسوسه کردن","k":"طعم","s":[{"w":"seduce","p":"سدیوس","m":"وسوسه کردن","k":"سه دوست"}]},{"w":"wager","p":"وی جر","m":"شرط بندی","k":"جر زدن","s":[{"w":"bet","p":"بت","m":"شرط بندی","k":"بت"}]}]},{"id":3,"words":[{"w":"typical","p":"تی پی کال","m":"معمول، مخصوص","k":"ریشه یابی","s":[{"w":"usual","p":"یو ژوآل","m":"معمول","k":"یه جور"},{"w":"special","p":"سپشال","m":"مخصوص","k":"اسبشان"}]},{"w":"minimum","p":"می نی مم","m":"کمترین","k":"دخیل","s":[{"w":"least","p":"لیست","m":"کمترین","k":"لیست"}]},{"w":"scarce","p":"سکرس","m":"کمیاب","k":"اسکناس","s":[{"w":"rare","p":"رر","m":"نادر","k":"هم آوایی"}]},{"w":"annual","p":"انیوال","m":"سالانه، سالنامه","k":"آن یال","s":[{"w":"yearly","p":"یرلی","m":"سالانه","k":"ریشه یابی"}]},{"w":"persuade","p":"پرس اید","m":"قانع کردن","k":"سوئد","s":[{"w":"convince","p":"کان وینس","m":"قانع کردن","k":"کامبیز"}]},{"w":"essential","p":"اسنشال","m":"ضروری","k":"شال","s":[{"w":"necessary","p":"ن س سری","m":"ضروری","k":"سه سری"}]},{"w":"blend","p":"بلند","m":"ترکیب (کردن)","k":"ریشه مخلوط کردن","s":[{"w":"assemble","p":"اسمبل","m":"سرهم کردن","k":"دخیل"}]},{"w":"visible","p":"وی زی بل","m":"مرئی","k":"ریشه یابی","s":[{"w":"obvious","p":"آب ویس","m":"روشن","k":"آب"}]},{"w":"expensive","p":"اکس پن سیو","m":"گران","k":"پنس","s":[{"w":"costly","p":"کاست لی","m":"گران","k":"کاست"}]},{"w":"talent","p":"تلنت","m":"توانایی (ذاتی)","k":"تله","s":[{"w":"ability","p":"ا بی لی تی","m":"توانایی","k":"یه بلیطی"}]},{"w":"devise","p":"دی وایز","m":"طرح کردن","k":"دوایسا","s":[{"w":"design","p":"دی زاین","m":"طراحی (کردن)","k":"ریشه طرح"}]},{"w":"wholesale","p":"هول سیل","m":"کلی فروشی","k":"ریشه یابی","s":[{"w":"massive sale","p":"مسیو سیل","m":"فروش کلی","k":"ریشه یابی"}]}]},{"id":4,"words":[{"w":"vapor","p":"وی پر","m":"بخار","k":"بپر","s":[{"w":"steam","p":"ستیم","m":"بخار","k":"تیم"}]},{"w":"eliminate","p":"الی می نیت","m":"حذف کردن","k":"الی مینا","s":[{"w":"delete","p":"دی لیت","m":"حذف کردن","k":"دخیل"}]},{"w":"villain","p":"وی لن","m":"شرور","k":"ولن","s":[{"w":"sinister","p":"سینیستر","m":"شوم، شرور، وحشتناک","k":"سینی استیل"}]},{"w":"dense","p":"دنس","m":"متراکم","k":"دنس","s":[{"w":"compact","p":"کام پکت","m":"فشرده","k":"cd"}]},{"w":"utilize","p":"یوت لایز","m":"بهره برداری کردن","k":"ریشه یابی","s":[{"w":"use","p":"یوز","m":"استفاده (کردن)","k":"یوز پلنگ"}]},{"w":"humid","p":"هیومید","m":"مرطوب","k":"حمید","s":[{"w":"moist","p":"میست","m":"مرطوب","k":"ماست"}]},{"w":"theory","p":"ثی اری","m":"نظریه، فرضیه","k":"دخیل","s":[{"w":"hypothesis","p":"های پات سس","m":"فرضیه","k":"ریشه یابی"}]},{"w":"descend","p":"دی سند","m":"پایین آمدن","k":"دیس","s":[{"w":"subside","p":"ساب ساید","m":"پایین آمدن","k":"ریشه یابی"}]},{"w":"circulate","p":"سرکیولیت","m":"گردش کردن","k":"ریشه یابی","s":[{"w":"whirl","p":"ورل","m":"چرخیدن","k":"ول"}]},{"w":"enormous","p":"ای نرمس","m":"عظیم","k":"ریشه یابی","s":[{"w":"gigantic","p":"جای گن تیک","m":"عظیم","k":"جای گند"}]},{"w":"predict","p":"پری دیکت","m":"پیش بینی کردن","k":"ریشه یابی","s":[{"w":"foresee","p":"فرسی","m":"پیش بینی کردن","k":"ریشه یابی"}]},{"w":"vanish","p":"ونش","m":"ناپدید شدن","k":"ونش","s":[{"w":"perish","p":"پریش","m":"نابود شدن","k":"پرش"}]}]},{"id":5,"words":[{"w":"tradition","p":"تر دی شن","m":"سنت","k":"دیش","s":[{"w":"custom","p":"کاستم","m":"رسم","k":"کاستم"}]},{"w":"rural","p":"ر رال","m":"روستایی","k":"هم آوایی","s":[{"w":"rustic","p":"راس تیک","m":"روستایی","k":"هم آوایی"}]},{"w":"burden","p":"بردن","m":"بار","k":"هم آوایی","s":[{"w":"load","p":"لود","m":"بارگیری کردن","k":"لو"}]},{"w":"campus","p":"کم پس","m":"محوطه دانشگاه","k":"کم پوست","s":[{"w":"ground","p":"گروند","m":"زمین","k":"گران"}]},{"w":"majority","p":"م ج رتی","m":"اکثریت","k":"ریشه یابی","s":[{"w":"more than half","p":"مردن هف","m":"بیشتر از نصف","k":"ریشه یابی"}]},{"w":"assemble","p":"اسمبل","m":"سرهم کردن","k":"دخیل","s":[{"w":"mix","p":"میکس","m":"میکس (کردن)","k":"دخیل"}]},{"w":"explore","p":"اکس پلر","m":"جستجو کردن، کشف کردن","k":"اکس پلو","s":[{"w":"probe","p":"پراب","m":"کاوش (کردن)","k":"پر آب"},{"w":"detect","p":"دی تکت","m":"کشف کردن","k":"دوتکه"}]},{"w":"topic","p":"تاپیک","m":"موضوع","k":"ریشه یابی","s":[{"w":"subject","p":"ساب جکت","m":"موضوع","k":"صاحب جوک"}]},{"w":"debate","p":"دی بیت","m":"بحث، مشاجره","k":"دوبیت","s":[{"w":"argument","p":"آر گیو منت","m":"بحث، مشاجره، استدلال","k":"گیومه"}]},{"w":"evade","p":"اوید","m":"طفره رفتن","k":"اوحید","s":[{"w":"escape","p":"اس کیپ","m":"فرار کردن","k":"اسکیت"}]},{"w":"probe","p":"پراب","m":"کاوش (کردن)","k":"پر آب","s":[{"w":"explore","p":"اکس پلور","m":"جستجو کردن، کشف کردن","k":"اکس پلو"}]},{"w":"reform","p":"ر فرم","m":"اصلاح (کردن)","k":"ریشه یابی","s":[{"w":"revise","p":"ری وایز","m":"بازبینی کردن","k":"ریشه یابی"}]}]},{"id":6,"words":[{"w":"approach","p":"اپ روچ","m":"نزدیک شدن، رویکرد","k":"برو","s":[{"w":"face","p":"فیس","m":"روبرو شدن","k":"دخیل"}]},{"w":"detect","p":"دی تکت","m":"کشف کردن","k":"دوتکه","s":[{"w":"discover","p":"دیس کاور","m":"کشف کردن","k":"ریشه یابی"}]},{"w":"defect","p":"د فکت","m":"نقص (داشتن)","k":"فکر","s":[{"w":"flaw","p":"فلاو","m":"نقص","k":"فلان"}]},{"w":"employee","p":"ام پل یی","m":"کارمند","k":"این پلویی","s":[{"w":"worker","p":"ورکر","m":"کارگر","k":"ریشه یابی"}]},{"w":"neglect","p":"نگ لکت","m":"غفلت کردن","k":"گله","s":[{"w":"ignore","p":"ایگ نر","m":"نادیده گرفتن","k":"no"}]},{"w":"deceive","p":"د سیو","m":"فریب دادن","k":"دوسیب","s":[{"w":"cheat","p":"چیت","m":"تقلب کردن","k":"چی تو"}]},{"w":"undoubtedly","p":"آن دو تدلی","m":"بی شک","k":"ریشه یابی","s":[{"w":"surely","p":"شرلی","m":"مطمئنا","k":"ریشه یابی"}]},{"w":"popular","p":"پا پیو لار","m":"پرطرفدار","k":"پاپ","s":[{"w":"favorite","p":"فی و ریت","m":"محبوب","k":"فواره"}]},{"w":"thorough","p":"ثارو","m":"کامل، جامع","k":"سارا","s":[{"w":"complete","p":"کام پی لیت","m":"کامل","k":"هم آوایی"}]},{"w":"client","p":"کلا ینت","m":"ارباب رجوع","k":"کلاه","s":[{"w":"customer","p":"کاس ت مر","m":"مشتری","k":"کاسه تو"}]},{"w":"comprehensive","p":"کام پر هن سیو","m":"جامع","k":"کمپرسی","s":[{"w":"thorough","p":"ثارو","m":"کامل، جامع","k":"سارا"}]},{"w":"defraud","p":"دف راد","m":"کلاه برداری کردن","k":"د فرهاد","s":[{"w":"deceive","p":"د سیو","m":"فریب دادن","k":"دوسیب"}]}]},{"id":7,"words":[{"w":"postpone","p":"پس پون","m":"به تاخیر انداختن","k":"پست","s":[{"w":"delay","p":"دی لی","m":"به تاخیر انداختن","k":"ریشه یابی"}]},{"w":"consent","p":"کان سنت","m":"پذیرفتن","k":"کم سن","s":[{"w":"accept","p":"اک سپت","m":"پذیرفتن","k":"عکستو"}]},{"w":"massive","p":"مسیو","m":"حجیم","k":"هم آوایی","s":[{"w":"bulky","p":"بال کی","m":"حجیم","k":"باک"}]},{"w":"capsule","p":"کپ سل","m":"کپسول","k":"دخیل","s":[{"w":"pod","p":"پاد","m":"کپسول","k":"پات"}]},{"w":"preserve","p":"پری زرو","m":"نگهداری کردن","k":"فریزر","s":[{"w":"conserve","p":"کان زرو","m":"نگهداری کردن","k":"کنسرو"}]},{"w":"denounce","p":"دی نونس","m":"محکوم کردن","k":"ناز","s":[{"w":"condemn","p":"کان دم","m":"محکوم کردن","k":"کندم"}]},{"w":"unique","p":"یونیک","m":"یکتا","k":"ریشه یابی","s":[{"w":"atypical","p":"ا تی پی کال","m":"غیر معمول","k":"ریشه یابی"}]},{"w":"torrent","p":"ت رنت","m":"رگبار","k":"تورنتو","s":[{"w":"downpour","p":"داون پر","m":"رگبار","k":"ریشه یابی"}]},{"w":"resent","p":"ری زنت","m":"رنجیدن","k":"ریز کردن","s":[{"w":"dislike","p":"دیس لایک","m":"دوست نداشتن","k":"ریشه یابی"}]},{"w":"molest","p":"م لست","m":"مزاحم شدن","k":"مالیست","s":[{"w":"disturb","p":"دیس ترب","m":"مزاحم شدن","k":"دوست داره"}]},{"w":"gloomy","p":"گلومی","m":"گرفته","k":"گلو","s":[{"w":"dismal","p":"دیز مال","m":"گرفته","k":"دستمال"}]},{"w":"unforeseen","p":"آن فر سین","m":"غیر منتظره","k":"ریشه یابی","s":[{"w":"unpredicted","p":"آن پری دیکتد","m":"غیر منتظره","k":"ریشه یابی"}]}]},{"id":8,"words":[{"w":"exaggerate","p":"اکز ج ریت","m":"بزرگ کردن","k":"زجر","s":[{"w":"magnify","p":"مگن فای","m":"بزرگ کردن","k":"ریشه یابی"}]},{"w":"amateur","p":"ام تر","m":"مبتدی","k":"دخیل","s":[{"w":"layman","p":"لی من","m":"ناشی","k":"لی لی"}]},{"w":"mediocre","p":"م دی کر","m":"معمولی","k":"ریشه یابی","s":[{"w":"medium","p":"م دیم","m":"معمولی","k":"دخیل"}]},{"w":"variety","p":"و رایتی","m":"تنوع","k":"براحتی","s":[{"w":"diversity","p":"دور ستی","m":"تنوع","k":"دایی وسطی"}]},{"w":"valid","p":"ولید","m":"معتبر","k":"ولید","s":[{"w":"weighty","p":"ویتی","m":"وزین","k":"ریشه یابی"}]},{"w":"survive","p":"سر وایو","m":"زنده ماندن","k":"سروان","s":[{"w":"be alive","p":"بی الایو","m":"زنده بودن","k":"الهی"}]},{"w":"weird","p":"ویرد","m":"عجیب","k":"ورد","s":[{"w":"bizarre","p":"بیزار","m":"عجیب","k":"بیزار"}]},{"w":"prominent","p":"پرا می ننت","m":"برجسته","k":"رامین","s":[{"w":"outstanding","p":"اوت ستندینگ","m":"برجسته","k":"ریشه یابی"}]},{"w":"security","p":"س کیو رتی","m":"امنیت","k":"سکوریت","s":[{"w":"safety","p":"سیف تی","m":"ایمنی","k":"سفتی"}]},{"w":"bulky","p":"بال کی","m":"حجیم","k":"باک","s":[{"w":"massive","p":"مسیو","m":"حجیم","k":"هم آوایی"}]},{"w":"reluctant","p":"ری لاک تنت","m":"ناراضی","k":"لاک","s":[{"w":"unwilling","p":"آن وی لینگ","m":"بی میل","k":"ریشه یابی"}]},{"w":"obvious","p":"آب ویس","m":"روشن","k":"آب","s":[{"w":"apparent","p":"اپ رنت","m":"آشکار","k":"ریشه یابی"}]}]},{"id":9,"words":[{"w":"vicinity","p":"و سین تی","m":"اطراف","k":"وسط نی","s":[{"w":"surrounding","p":"س رون دینگ","m":"اطراف","k":"سه راندی"}]},{"w":"century","p":"سن چری","m":"قرن","k":"ریشه یابی","s":[{"w":"100 years","p":"وان ها ندرد یرز","m":"صدسال","k":"ریشه یابی"}]},{"w":"rage","p":"ریج","m":"خشم","k":"رگ","s":[{"w":"wrath","p":"رث","m":"خشم","k":"راس"}]},{"w":"document","p":"دا کیومنت","m":"سند","k":"دکمه","s":[{"w":"evidence","p":"ا وی دنس","m":"مدرک","k":"اوادست"}]},{"w":"conclude","p":"کان کلود","m":"تمام کردن","k":"کانگورو","s":[{"w":"finish","p":"فی نیش","m":"تمام کردن","k":"ریشه یابی"}]},{"w":"undeniable","p":"آن دی نای بل","m":"غیر قابل انکار","k":"ریشه یابی","s":[{"w":"certain","p":"سرتین","m":"مطمئن، خاص، مشخص","k":"سرطان"}]},{"w":"resist","p":"ر زیست","m":"مقاومت کردن","k":"ریزیست","s":[{"w":"withstand","p":"ویت ستند","m":"ایستادگی کردن","k":"ریشه یابی"}]},{"w":"lack","p":"لک","m":"کمبود (داشتن)","k":"لک","s":[{"w":"scarcity","p":"سکر س تی","m":"کمیابی","k":"ریشه یابی"}]},{"w":"ignore","p":"ایگ نر","m":"نادیده گرفتن","k":"no","s":[{"w":"snub","p":"سناب","m":"بی محلی (کردن)","k":"اسناد"}]},{"w":"challenge","p":"چ لنج","m":"چالش، مبارزه طلبی","k":"هم آوایی","s":[{"w":"dare","p":"در","m":"جرات (کردن)","k":"دل"}]},{"w":"miniature","p":"می نی چر","m":"کوچک","k":"ریشه یابی","s":[{"w":"small","p":"سمال","m":"کوچک","k":"اسمال"}]},{"w":"source","p":"سرس","m":"منبع","k":"سس","s":[{"w":"origin","p":"اری جین","m":"اصل","k":"ریشه original"}]}]},{"id":10,"words":[{"w":"excel","p":"اک سل","m":"برتر بودن","k":"اکثر","s":[{"w":"surpass","p":"سر پس","m":"بهتر بودن","k":"سپس"}]},{"w":"feminine","p":"ف می نین","m":"زنانه","k":"فمینیسم","s":[{"w":"womanly","p":"و من لی","m":"زنانه","k":"ریشه یابی"}]},{"w":"mount","p":"مونت","m":"بالا رفتن، کوه","k":"من وتو","s":[{"w":"ascend","p":"اسند","m":"بالارفتن","k":"از سن"}]},{"w":"compete","p":"کام پیت","m":"مسابقه دادن","k":"کمپوت","s":[{"w":"contest","p":"کان تست","m":"مسابقه دادن","k":"تست"}]},{"w":"dread","p":"درد","m":"ترسیدن، ترس","k":"داره","s":[{"w":"fear","p":"فیر","m":"ترس","k":"فر"}]},{"w":"masculine","p":"مس کیولین","m":"مردانه","k":"مسئولین","s":[{"w":"manlike","p":"من لایک","m":"مردانه","k":"ریشه یابی"}]},{"w":"menace","p":"م نیس","m":"خطر","k":"من نیز","s":[{"w":"threat","p":"ثرت","m":"تهدید","k":"تو رو"}]},{"w":"tendency","p":"تن دن سی","m":"تمایل","k":"تن دنسی","s":[{"w":"disposition","p":"دیس پ زی شن","m":"تمایل","k":"ریشه یابی"}]},{"w":"underestimate","p":"آن درس تی میت","m":"کم برآورد کردن","k":"ریشه یابی","s":[{"w":"undervalue","p":"آن در و لیو","m":"کم ارزش کردن","k":"ریشه یابی"}]},{"w":"victorious","p":"و یک تریس","m":"پیروز","k":"ویکتوریاست","s":[{"w":"winner","p":"وی نر","m":"برنده","k":"ریشه یابی"}]},{"w":"numerous","p":"نیوم رس","m":"متعدد","k":"ریشه یابی","s":[{"w":"several","p":"سورال","m":"چندین","k":"ریشه یابی"}]},{"w":"flexible","p":"فلک س بل","m":"انعطاف پذیر","k":"فولکس بل","s":[{"w":"variable","p":"و ری بل","m":"متغیر","k":"ای ور بل"}]}]},{"id":11,"words":[{"w":"evidence","p":"ا وی دنس","m":"مدرک","k":"وا دست","s":[{"w":"proof","p":"پروف","m":"مدرک، دلیل، ضد","k":"پرو"}]},{"w":"solitary","p":"سالی تری","m":"تنها","k":"سالی داری","s":[{"w":"alone","p":"الاون","m":"تنها","k":"الان"}]},{"w":"vision","p":"وی ژن","m":"بینایی","k":"ویژه","s":[{"w":"eyesight","p":"آی سایت","m":"بینایی","k":"ریشه یابی"}]},{"w":"frequent","p":"فری کوانت","m":"مکرر","k":"فری کو","s":[{"w":"persistent","p":"پرسیس تنت","m":"همیشه","k":"پرسیستم"}]},{"w":"glimpse","p":"گلیمپس","m":"نگاه گذرا","k":"گلیم پس","s":[{"w":"glance","p":"گلنس","m":"نگاه گذرا","k":"تو گلن"}]},{"w":"recent","p":"ری سنت","m":"اخیر","k":"روسن","s":[{"w":"last","p":"لست","m":"آخر","k":"لثه"}]},{"w":"decade","p":"د کید","m":"دهه","k":"ریشه یابی","s":[{"w":"10 years","p":"تن یرز","m":"ده سال","k":"ریشه یابی"}]},{"w":"hesitate","p":"هزی تیت","m":"مردد بودن","k":"حس","s":[{"w":"doubt","p":"دوت","m":"شک (کردن)","k":"داوود"}]},{"w":"absurd","p":"اب سرد","m":"عبث","k":"هم آوایی","s":[{"w":"stupid","p":"ستوپید","m":"احمق","k":"استپ"}]},{"w":"conflict","p":"کان فلکت","m":"درگیری، اختلاف","k":"کنگفو","s":[{"w":"dispute","p":"دیس پیوت","m":"درگیری، بحث","k":"دزفول"}]},{"w":"minority","p":"مین رتی","m":"اقلیت","k":"ریشه یابی","s":[{"w":"less than half","p":"لس دن هف","m":"کمتر از نصف","k":"ریشه یابی"}]},{"w":"fiction","p":"فیک شن","m":"خیالی، افسانه","k":"فکرشی","s":[{"w":"legend","p":"ل جند","m":"افسانه، راهنما","k":"لجن"}]}]},{"id":12,"words":[{"w":"ignite","p":"ایگ نایت","m":"آتش زدن","k":"نای","s":[{"w":"kindle","p":"کین دل","m":"آتش زدن","k":"کی این دل"}]},{"w":"abolish","p":"ابالش","m":"لغو کردن","k":"بالش","s":[{"w":"cancel","p":"کن سل","m":"لغو کردن","k":"دخیل"}]},{"w":"urban","p":"ار بن","m":"شهری","k":"عربن","s":[{"w":"municipal","p":"میو نی س پل","m":"شهری","k":"میون سه پل"}]},{"w":"population","p":"پاپیو لی شن","m":"جمعیت","k":"بابا بلندشین","s":[{"w":"crowd","p":"کرود","m":"شلوغی","k":"کراوات"}]},{"w":"frank","p":"فرنک","m":"صادق","k":"فرنگ","s":[{"w":"honest","p":"آنست","m":"صادق","k":"ریشه یابی"}]},{"w":"pollute","p":"پ لوت","m":"آلوده کردن","k":"ریشه یابی","s":[{"w":"contaminate","p":"کان ت می نیت","m":"آلوده کردن","k":"کوتهمینه"}]},{"w":"reveal","p":"ر ویل","m":"آشکار کردن","k":"ول کردن","s":[{"w":"disclose","p":"دیس کلوز","m":"آشکار کردن","k":"ریشه یابی"}]},{"w":"prohibit","p":"پر هی بیت","m":"منع کردن","k":"پررو","s":[{"w":"forbid","p":"فر بید","m":"ممنوع کردن","k":"بید"}]},{"w":"urgent","p":"ار جنت","m":"اضطراری","k":"دخیل","s":[{"w":"essential","p":"ا سن شال","m":"ضروری","k":"شال"}]},{"w":"adequate","p":"اد ک ایت","m":"کافی","k":"کو ایت","s":[{"w":"enough","p":"ای ناف","m":"کافی","k":"ناف"}]},{"w":"decrease","p":"دی کریز","m":"کاهش (دادن)","k":"دیگ ریز","s":[{"w":"diminish","p":"د می نیش","m":"کاهش یافتن","k":"دامناش"}]},{"w":"audible","p":"آدبل","m":"رسا","k":"ریشه یابی","s":[{"w":"clear","p":"کلیر","m":"روشن، صاف، تمیز کردن","k":"کله رو"}]}]},{"id":13,"words":[{"w":"journalist","p":"جرنالیست","m":"روزنامه نگار","k":"دخیل","s":[{"w":"columnist","p":"کالم نیست","m":"ستون نویس","k":"ریشه یابی"}]},{"w":"famine","p":"فمن","m":"قحطی","k":"فهیمه","s":[{"w":"drought","p":"د روت","m":"خشکسالی","k":"درو"}]},{"w":"revive","p":"ری وایو","m":"زنده کردن","k":"ریشه یابی","s":[{"w":"reactivate","p":"ری اکتیویت","m":"دوباره فعال کردن","k":"ریشه یابی"}]},{"w":"commence","p":"کامنس","m":"شروع کردن","k":"کمس","s":[{"w":"begin","p":"بیگین","m":"شروع کردن","k":"بگین"}]},{"w":"observant","p":"آب زرونت","m":"ناظر","k":"هم آوایی","s":[{"w":"alert","p":"الرت","m":"هوشیار، هوشدار","k":"آلبرت"}]},{"w":"identify","p":"آی دن تی فای","m":"شناسایی کردن","k":"ریشه یابی","s":[{"w":"distinguish","p":"دیس تین گو اش","m":"تشخیص دادن","k":"دوستان گوش"}]},{"w":"migrate","p":"مایگ ریت","m":"مهاجرت کردن","k":"هم آوایی","s":[{"w":"immigrate","p":"ای میگ ریت","m":"مهاجرت","k":"ریشه یابی"}]},{"w":"vessel","p":"وسل","m":"رگ، کشتی","k":"وصل","s":[{"w":"vein","p":"وین","m":"رگ، حالت","k":"ریشه یابی"},{"w":"ship","p":"شپ","m":"کشتی","k":"شب"}]},{"w":"persist","p":"پرسیست","m":"پافشاری کردن","k":"press","s":[{"w":"insist","p":"این سیست","m":"اصرار کردن","k":"این سیستم"}]},{"w":"hazy","p":"هی زی","m":"غبار آلود","k":"حوضی","s":[{"w":"misty","p":"میستی","m":"مه آلود","k":"می ایستی"}]},{"w":"gleam","p":"گلیم","m":"شعاع (نور)","k":"گلیم","s":[{"w":"ray","p":"ری","m":"شعاع (نور)","k":"ایکس ری"}]},{"w":"editor","p":"ادی تر","m":"ویراستار","k":"ریشه یابی","s":[{"w":"reviser","p":"ری وایزر","m":"ویراستار","k":"ریشه یابی"}]}]},{"id":14,"words":[{"w":"unruly","p":"آن رولی","m":"غیر قانونی، ناهنجار","k":"ریشه یابی","s":[{"w":"lawless","p":"لو لس","m":"بی قانون","k":"ریشه یابی"}]},{"w":"rival","p":"رای ول","m":"رقیب","k":"ای ول","s":[{"w":"opponent","p":"اپو ننت","m":"رقیب، مخالف","k":"پای ننه"}]},{"w":"violent","p":"وای لنت","m":"خشن","k":"وای وای","s":[{"w":"harsh","p":"هارش","m":"خشن","k":"هار"}]},{"w":"brutal","p":"بروتال","m":"بی رحم","k":"بروتل","s":[{"w":"cruel","p":"کرو ال","m":"ظالم","k":"کوره"}]},{"w":"opponent","p":"اپوننت","m":"رقیب، مخالف","k":"پای ننه","s":[{"w":"competitor","p":"کام پتی تر","m":"رقیب","k":"ریشه یابی"}]},{"w":"brawl","p":"براول","m":"دعوا","k":"برار","s":[{"w":"fight","p":"فایت","m":"جنگیدن، جنگ","k":"فایده"}]},{"w":"duplicate","p":"دوپ لی کیت","m":"کپی (کردن)","k":"ریشه یابی","s":[{"w":"photocopy","p":"فتو کپی","m":"فتوکپی (کردن)","k":"دخیل"}]},{"w":"vicious","p":"وی شس","m":"وحشی","k":"هم آوایی","s":[{"w":"savage","p":"س ویج","m":"وحشی","k":"سوا"}]},{"w":"whirling","p":"ورلینگ","m":"چرخش","k":"ریشه یابی","s":[{"w":"rotation","p":"ر تی شن","m":"چرخش","k":"رتیلشون"}]},{"w":"underdog","p":"آن در دگ","m":"مظلوم","k":"dog","s":[{"w":"oppressed","p":"اپ رسد","m":"مظلوم","k":"پرس"}]},{"w":"thrust","p":"ثر است","m":"پرتاب کردن","k":"تراس","s":[{"w":"throw","p":"ثرو","m":"پرتاب (کردن)","k":"هم آوایی"}]},{"w":"bewildered","p":"بی ویل درد","m":"گیج","k":"بی بی از درد","s":[{"w":"confused","p":"کان فیوزد","m":"گیج","k":"که فیوز"}]}]},{"id":15,"words":[{"w":"expand","p":"اکس پند","m":"گسترش دادن","k":"اسپند","s":[{"w":"develop","p":"دیو لپ","m":"توسعه دادن","k":"دیوه لپ"}]},{"w":"alter","p":"آل تر","m":"تغییر دادن","k":"آرتور","s":[{"w":"change","p":"چنج","m":"تغییر دادن، پول خرده","k":"چنجه"}]},{"w":"mature","p":"م چور","m":"پخته (بالغ)","k":"من چرا","s":[{"w":"adult","p":"ادالت","m":"بزرگسال","k":"عدالت"}]},{"w":"sacred","p":"سیک رید","m":"مقدس، جدی","k":"سعی کنید","s":[{"w":"holy","p":"هلی","m":"مقدس","k":"هالی"},{"w":"serious","p":"سریس","m":"جدی","k":"یه سریس"}]},{"w":"revise","p":"ری وایز","m":"بازبینی کردن","k":"ریشه یابی","s":[{"w":"edit","p":"ادیت","m":"ویرایش کردن","k":"بدبختی"}]},{"w":"pledge","p":"پلج","m":"قول شرف (دادن)","k":"پلاژ","s":[{"w":"promise","p":"پرامیس","m":"قول (دادن)","k":"برامیز"}]},{"w":"casual","p":"ک ژو آل","m":"غیر رسمی، اتفاقی، سطحی، بی تفاوت","k":"کژال غاصب گر","s":[{"w":"indifferent","p":"این دیف رنت","m":"بی تفاوت","k":"ریشه یابی"},{"w":"superficial","p":"سو پر فی شال","m":"سطحی","k":"سوپرفیش"},{"w":"accidental","p":"اک سی دن تال","m":"اتفاقی","k":"ریشه یابی"},{"w":"informal","p":"این فر مال","m":"غیر رسمی","k":"ریشه یابی"}]},{"w":"pursue","p":"پرسو","m":"تعقیب کردن","k":"پرسون پرسون","s":[{"w":"prosecute","p":"پرا س کیوت","m":"تعقیب کردن","k":"براسکوت"}]},{"w":"unanimous","p":"یون ن مس","m":"یکپارچه","k":"یونان و مصر","s":[{"w":"united","p":"یو نای تد","m":"متحد","k":"ریشه یابی"}]},{"w":"fortunate","p":"فرچ نیت","m":"خوشبخت","k":"پرچونه","s":[{"w":"lucky","p":"لاکی","m":"خوش شانس","k":"لوک"}]},{"w":"pioneer","p":"پای نیر","m":"پیشگام","k":"پایانی","s":[{"w":"leader","p":"لیدر","m":"هادی","k":"تور"}]},{"w":"innovative","p":"ای ن وی تیو","m":"نوآورانه","k":"این نو","s":[{"w":"inventive","p":"این ون تیو","m":"نوآورانه","k":"ریشه یابی"}]}]},{"id":16,"words":[{"w":"slender","p":"سلن در","m":"لاغر، ضعیف، کم","k":"اصلان","s":[{"w":"thin","p":"ثین","m":"لاغر، نازک","k":"سینی"},{"w":"weak","p":"ویک","m":"ضعیف","k":"ویکی"},{"w":"little","p":"لیتل","m":"کم، کوچک","k":"لیته"}]},{"w":"surpass","p":"سر پس","m":"بهتر بودن","k":"سپس","s":[{"w":"excel","p":"اکسل","m":"برتر بودن","k":"اکثر"}]},{"w":"vast","p":"وست","m":"وسیع","k":"هم آوایی","s":[{"w":"immense","p":"ای منس","m":"وسیع","k":"زیمنس"}]},{"w":"doubt","p":"دوت","m":"شک (کردن)","k":"داوود","s":[{"w":"hesitate","p":"هزی تیت","m":"مردد بودن","k":"حس"}]},{"w":"capacity","p":"ک پ س ت تی","m":"گنجایش","k":"که بسته","s":[{"w":"magnitude","p":"مگن تیود","m":"بزرگی","k":"مگه نه توت"}]},{"w":"penetrate","p":"پ ن تریت","m":"سوراخ کردن، نفوذ کردن","k":"pen","s":[{"w":"pierce","p":"پیرس","m":"سوراخ کردن، گوش خراش بودن","k":"پیریست"}]},{"w":"pierce","p":"پیرس","m":"سوراخ کردن، گوش خراش بودن","k":"پیریست","s":[{"w":"puncture","p":"پانک چر","m":"سوراخ کردن","k":"پانچ"}]},{"w":"accurate","p":"اکیو ریت","m":"دقیق","k":"کور","s":[{"w":"exact","p":"اگ زکت","m":"دقیق","k":"یک ضبط"}]},{"w":"microscope","p":"مایک رس کپ","m":"میکروسکوپ","k":"دخیل","s":[]},{"w":"grateful","p":"گریت فل","m":"سپاسگزار","k":"گریپ فروت","s":[{"w":"thankful","p":"تنک فل","m":"سپاسگزار","k":"ریشه یابی"}]},{"w":"cautious","p":"کاشس","m":"محتاط","k":"کاش","s":[{"w":"wary","p":"وری","m":"محتاط","k":"بری"}]},{"w":"confident","p":"کان فی دنت","m":"مطمئن","k":"کافی نت","s":[{"w":"sure","p":"شر","m":"مطمئن","k":"شوهر"}]}]},{"id":17,"words":[{"w":"appeal","p":"اپیل","m":"درخواست کردن، جذابیت","k":"پول","s":[{"w":"plea","p":"پلی","m":"درخواست","k":"ریشه لطفا"},{"w":"attractiveness","p":"ات رک تیونس","m":"جذابیت","k":"ریشه یابی"}]},{"w":"addict","p":"ادیکت","m":"معتاد، شیفته","k":"دیگه","s":[{"w":"follower","p":"فال ار","m":"دنباله رو","k":"فالو"}]},{"w":"wary","p":"وری","m":"محتاط","k":"بری","s":[{"w":"cautious","p":"کاشس","m":"محتاط","k":"کاش"}]},{"w":"aware","p":"اویر","m":"آگاه","k":"آواره","s":[{"w":"attentive","p":"اتن تیو","m":"متوجه","k":"ریشه یابی"}]},{"w":"misfortune","p":"میس فر چن","m":"بدبختی","k":"ریشه یابی","s":[{"w":"lucklessness","p":"لاک لس نس","m":"بدشانسی","k":"ریشه یابی"}]},{"w":"avoid","p":"اوید","m":"اجتناب کردن","k":"ا ووی","s":[{"w":"refrain","p":"رف رین","m":"اجتناب کردن","k":"رفتن"}]},{"w":"wretched","p":"ر چید","m":"بدبخت","k":"رشید","s":[{"w":"miserable","p":"میز ر بل","m":"بدبخت","k":"میذاره بره"}]},{"w":"keg","p":"کگ","m":"بشکه","k":"keg","s":[{"w":"barrel","p":"برل","m":"بشکه","k":"بهرام"}]},{"w":"nourish","p":"ن ریش","m":"تغذیه کردن","k":"ناهارش","s":[{"w":"feed","p":"فید","m":"غذا دادن","k":"food"}]},{"w":"harsh","p":"هارش","m":"خشن","k":"هار","s":[{"w":"rough","p":"راف","m":"خشن، زبر","k":"رافائل"}]},{"w":"quantity","p":"کو آن ت تی","m":"کمیت","k":"quality","s":[{"w":"amount","p":"ا مونت","m":"میزان","k":"ا مانتو"}]},{"w":"opt","p":"آپت","m":"انتخاب کردن","k":"آب","s":[{"w":"choose","p":"چوز","m":"انتخاب کردن","k":"جز"}]}]},{"id":18,"words":[{"w":"tragedy","p":"ترجدی","m":"تراژدی","k":"دخیل","s":[{"w":"calamity","p":"ک ل م تی","m":"مصیبت","k":"کله مهدی"}]},{"w":"pedestrian","p":"پ دس تری ین","m":"عابر پیاده","k":"پدر","s":[{"w":"walker","p":"واکر","m":"پیاده","k":"ریشه یابی"}]},{"w":"glance","p":"گلنس","m":"نگاه گذرا (انداختن)","k":"تو گلن","s":[{"w":"skim","p":"سکیم","m":"رویه گرفتن، سرخوردن، نگاه گذرا","k":"اسکیمو"}]},{"w":"budget","p":"با جیت","m":"بودجه","k":"دخیل","s":[{"w":"fund","p":"فاند","m":"بودجه (دادن)","k":"fun"}]},{"w":"nimble","p":"نیم بل","m":"فرز، زرنگ","k":"نیم بلا","s":[{"w":"agile","p":"اجایل","m":"فرز","k":"عجول"},{"w":"clever","p":"کل ور","m":"زرنگ","k":"کله ور"}]},{"w":"manipulate","p":"م نیپ یو لیت","m":"دستکاری کردن","k":"من این پولو","s":[{"w":"handle","p":"هندل","m":"کنترل کردن، دسته","k":"hand"}]},{"w":"reckless","p":"رک لس","m":"بی احتیاط","k":"ریشه یابی","s":[{"w":"careless","p":"کیر لس","m":"بی احتیاط","k":"ریشه یابی"}]},{"w":"horrid","p":"هارید","m":"ترسناک","k":"هاردی","s":[{"w":"lurid","p":"لرید","m":"ترسناک","k":"لورل"}]},{"w":"rave","p":"ریو","m":"بلند کردن صدا","k":"شهر ری","s":[{"w":"roar","p":"رور","m":"غرش (کردن)","k":"هم آوایی"}]},{"w":"economical","p":"اک نامی کال","m":"اقتصادی","k":"ریشه یابی","s":[{"w":"inexpensive","p":"این اکس پن سیو","m":"مقرون به صرفه","k":"ریشه یابی"}]},{"w":"lubricate","p":"لوب ری کیت","m":"روغن کاری کردن","k":"لو بره","s":[{"w":"grease","p":"گریس","m":"گریس کاری کردن","k":"دخیل"}]},{"w":"ingenious","p":"این جی نیس","m":"استادانه","k":"جینی","s":[{"w":"creative","p":"کری یی تیو","m":"خلاق","k":"ریشه یابی"}]}]},{"id":19,"words":[{"w":"harvest","p":"هار وست","m":"محصول، برداشت کردن","k":"هوس","s":[{"w":"product","p":"پر داکت","m":"تولید","k":"ریشه یابی"}]},{"w":"abundant","p":"ا بان دنت","m":"فراوان","k":"ا باند","s":[{"w":"plentiful","p":"پلن تی فل","m":"فراوان","k":"پنالتی وفول"}]},{"w":"uneasy","p":"آن ایزی","m":"ناآرام","k":"ease","s":[{"w":"restless","p":"رست لس","m":"بی قرار","k":"ریشه یابی"}]},{"w":"calculate","p":"کل کیو لیت","m":"محاسبه کردن","k":"ماشین حساب","s":[{"w":"estimate","p":"اس تی میت","m":"تخمین (زدن)","k":"از تیمت"}]},{"w":"absorb","p":"اب زرب","m":"جذب کردن","k":"ابزار","s":[{"w":"attract","p":"ات رکت","m":"جذب کردن","k":"از ترک"}]},{"w":"estimate","p":"اس تی میت","m":"تخمین (زدن)","k":"از تیمت","s":[{"w":"evaluate","p":"ای و لیو ایت","m":"ارزشیابی کردن","k":"ریشه یابی"}]},{"w":"morsel","p":"مرسل","m":"لقمه","k":"ماروسه","s":[{"w":"bit","p":"بت","m":"ذره","k":"یه ذره بید"}]},{"w":"quota","p":"کو تا","m":"سهمیه","k":"کتا","s":[{"w":"portion","p":"پرشن","m":"پرس","k":"هم آوایی"}]},{"w":"threat","p":"ثرت","m":"تهدید","k":"تو رو","s":[{"w":"menace","p":"م نیس","m":"خطر","k":"من نیز"}]},{"w":"ban","p":"بن","m":"منع کردن","k":"هم آوایی","s":[{"w":"forbid","p":"فربید","m":"ممنوع کردن","k":"بید"}]},{"w":"panic","p":"پنیک","m":"ترسیدن، ترس","k":"پنکه","s":[{"w":"fright","p":"فرایت","m":"ترس","k":"فرهاد"}]},{"w":"appropriate","p":"اپ رو پری ایت","m":"مناسب","k":"ابرو باید","s":[{"w":"suitable","p":"سوت بل","m":"مناسب","k":"سوت"}]}]},{"id":20,"words":[{"w":"emerge","p":"ای مرج","m":"خارج شدن (اضطراری)","k":"ریشه ی اضطراری","s":[{"w":"exit","p":"اگزیت","m":"خارج شدن، خروج","k":"اکست"}]},{"w":"jagged","p":"ج گید","m":"دندانه دندانه","k":"ژاکت","s":[{"w":"ragged","p":"ر گید","m":"موج دار","k":"رگت"}]},{"w":"linger","p":"لین گر","m":"باقی ماندن","k":"لنگر","s":[{"w":"stay","p":"ستی","m":"ماندن","k":"ایستایی"}]},{"w":"ambush","p":"ام بوش","m":"کمین، حمله","k":"عمه بوش","s":[{"w":"hiding","p":"های دینگ","m":"پنهانی","k":"هادی"},{"w":"attack","p":"اتک","m":"حمله (کردن)","k":"اتک"}]},{"w":"crafty","p":"کرفتی","m":"مکار","k":"که رفتی","s":[{"w":"devious","p":"دی ویس","m":"منحرف","k":"دیویس"}]},{"w":"defiant","p":"دی فا ینت","m":"سرکش","k":"دفاع","s":[{"w":"disobedient","p":"دیس ا ب دینت","m":"نافرمان","k":"ریشه یابی"}]},{"w":"vigor","p":"وی گر","m":"قدرت","k":"فیگور","s":[{"w":"power","p":"پاور","m":"قدرت","k":"قدرت ا... نوروزی"}]},{"w":"perish","p":"پ ریش","m":"نابود شدن","k":"پرش","s":[{"w":"vanish","p":"و نش","m":"ناپدید شدن","k":"ونش"}]},{"w":"fragile","p":"فرجایل","m":"شکستنی","k":"فرجه","s":[{"w":"breakable","p":"بری ک بل","m":"شکننده","k":"ریشه یابی"}]},{"w":"captive","p":"کپ تیو","m":"اسیر","k":"کفگیر","s":[{"w":"imprisoned","p":"ایم پری زند","m":"زندانی","k":"این پیرزنه"}]},{"w":"prosper","p":"پراس پر","m":"موفق بودن","k":"به راست بره","s":[{"w":"succeed","p":"ساک سید","m":"موفق شدن","k":"ساک سید"}]},{"w":"devour","p":"دی وور","m":"خوردن، خواندن","k":"دیوار","s":[{"w":"eat","p":"ایت","m":"خوردن","k":"ای طوری"},{"w":"read","p":"رید","m":"خواندن","k":"روم نمیشه بگم"}]}]},{"id":21,"words":[{"w":"plea","p":"پلی","m":"درخواست","k":"ریشه ی لطفا","s":[{"w":"request","p":"ری ک است","m":"درخواست (کردن)","k":"ریشه یابی"}]},{"w":"weary","p":"ویری","m":"خسته","k":"ویرویر","s":[{"w":"tired","p":"تایرد","m":"خسته","k":"تایر"}]},{"w":"collide","p":"ک لاید","m":"تصادف کردن","k":"که لایی","s":[{"w":"crash","p":"کرش","m":"تصادف شدید (کردن)","k":"کره ش"}]},{"w":"confirm","p":"کان فرم","m":"تایید کردن","k":"کافه","s":[{"w":"verify","p":"و رفای","m":"تصدیق کردن","k":"ور"}]},{"w":"verify","p":"و رفای","m":"تصدیق کردن","k":"ور","s":[{"w":"confirm","p":"کان فرم","m":"تایید کردن","k":"کافه"}]},{"w":"anticipate","p":"ان تی سی پیت","m":"پیش بینی کردن","k":"اندی و سپهر","s":[{"w":"predict","p":"پری دیکت","m":"پیش بینی کردن","k":"ریشه یابی"}]},{"w":"dilemma","p":"دل ما","m":"تنگنا","k":"دل ما","s":[{"w":"quandary","p":"کو آن دری","m":"سردرگمی","k":"کو آن دری"}]},{"w":"detour","p":"د تور","m":"بیراهه","k":"دو تور","s":[{"w":"bypass","p":"بای پس","m":"کنار گذر","k":"ریشه یابی"}]},{"w":"merit","p":"م ریت","m":"ارزش","k":"مهرت","s":[{"w":"worth","p":"ورث","m":"ارزش","k":"قرص"}]},{"w":"transmit","p":"ترنس میت","m":"ارسال کردن","k":"ترانزیت","s":[{"w":"transfer","p":"ترنس فر","m":"انتقال دادن","k":"ترانس"}]},{"w":"relieve","p":"ر لیو","m":"خلاص کردن","k":"رالی","s":[{"w":"release","p":"ر لیز","m":"ترخیص کردن، ترشح کردن","k":"رونیز"}]},{"w":"baffle","p":"ب فل","m":"گیج کردن","k":"بافور","s":[{"w":"bewilder","p":"بی ویل در","m":"گیج کردن","k":"ریشه گیج"}]}]},{"id":22,"words":[{"w":"warden","p":"ور دن","m":"رئیس زندان","k":"آوردین","s":[{"w":"prison boss","p":"پری زن باس","m":"رئیس زندان","k":"ریشه یابی"}]},{"w":"acknowledge","p":"اک نا لج","m":"اعتراف کردن","k":"knowledge","s":[{"w":"confess","p":"کان فس","m":"اعتراف کردن","k":"کافی ست"}]},{"w":"justice","p":"جاس تیس","m":"عدالت","k":"جاسوس","s":[{"w":"equity","p":"ای کواتی","m":"برابری","k":"یه کویتی"}]},{"w":"delinquent","p":"د لین کو انت","m":"مجرم","k":"دولنگ اون","s":[{"w":"culprit","p":"کال پریت","m":"مجرم، متهم","k":"کال"}]},{"w":"reject","p":"ری جکت","m":"رد کردن","k":"رژه","s":[{"w":"refuse","p":"ر فیوز","m":"رد کردن","k":"رفوزه"}]},{"w":"deprive","p":"دیپ رایو","m":"محروم کردن","k":"دو پراید","s":[{"w":"starve","p":"ستارو","m":"محروم کردن از غذا","k":"از تار"}]},{"w":"spouse","p":"سپوس","m":"همسر","k":"سپاس","s":[{"w":"partner","p":"پارت نر","m":"شریک","k":"پارت نر"}]},{"w":"vocation","p":"و کی شن","m":"شغل","k":"وا کی بشه","s":[{"w":"career","p":"ک ریر","m":"حرفه","k":"کار"}]},{"w":"unstable","p":"آن ستی بل","m":"بی ثبات","k":"ریشه یابی","s":[{"w":"erratic","p":"ای ر تیک","m":"نا منظم","k":"ایرادی"}]},{"w":"homicide","p":"هم ساید","m":"قتل","k":"حامد سایت","s":[{"w":"murder","p":"مر در","m":"قتل، کشتن","k":"مرده"}]},{"w":"penalize","p":"پی ن لایز","m":"جریمه کردن","k":"پینه دارها","s":[{"w":"punish","p":"پا نیش","m":"تنبیه کردن","k":"پا نشی"}]},{"w":"beneficiary","p":"ب ن فی شری","m":"وارث","k":"بنفشه","s":[{"w":"heir","p":"ار","m":"وارث","k":"ارث بر"}]}]},{"id":23,"words":[{"w":"reptile","p":"رپ تایل","m":"خزنده","k":"رپ تل","s":[{"w":"crawly","p":"کراو لی","m":"خزنده، شناگر کرال","k":"کرال"}]},{"w":"rarely","p":"رر لی","m":"خیلی کم","k":"ریشه یابی","s":[{"w":"scarcely","p":"سکرس لی","m":"خیلی کم","k":"ریشه یابی"}]},{"w":"forbid","p":"فر بید","m":"ممنوع کردن","k":"بید","s":[{"w":"prohibit","p":"پر هی بیت","m":"منع کردن","k":"پر رو"}]},{"w":"logical","p":"لا جی کال","m":"منطقی","k":"لجه که","s":[{"w":"rational","p":"رشنال","m":"منطقی","k":"راهش اینه"}]},{"w":"exhibit","p":"اک زی بیت","m":"نمایش (دادن)","k":"اگزی ها","s":[{"w":"display","p":"دیس پلی","m":"نمایش (دادن)","k":"play"}]},{"w":"proceed","p":"پر سید","m":"طی کردن","k":"پروسه","s":[{"w":"progress","p":"پراگ رس","m":"پیشرفت (کردن)","k":"پروژه"}]},{"w":"precaution","p":"پری کاشن","m":"احتیاط","k":"بره کارشون","s":[{"w":"caution","p":"کاشن","m":"احتیاط، هشدار","k":"کاش اون"}]},{"w":"extract","p":"اکس ترکت","m":"استخراج کردن","k":"اکس از ترک","s":[{"w":"remove","p":"ری موو","m":"بیرون کشیدن، پاک کردن","k":"ریشه یابی"}]},{"w":"prior","p":"پرایر","m":"قبلی","k":"Pre","s":[{"w":"previous","p":"پری ویس","m":"قبلی","k":"pre"}]},{"w":"embrace","p":"ام بریس","m":"در آغوش کشیدن","k":"این برس","s":[{"w":"hug","p":"هاگ","m":"بغل کردن","k":"حاج"}]},{"w":"valiant","p":"و لی انت","m":"شجاع","k":"ولی","s":[{"w":"gallant","p":"گالانت / گ لنت","m":"شجاع، مودب","k":"گالانت"}]},{"w":"partial","p":"پار شل","m":"ناقص","k":"ریشه یابی","s":[{"w":"defective","p":"د فک تیو","m":"ناقص","k":"ریشه یابی"}]}]},{"id":24,"words":[{"w":"fierce","p":"فیرس","m":"وحشی، شدید","k":"فرز","s":[{"w":"wild","p":"وایلد","m":"وحشی","k":"وای"},{"w":"intense","p":"این تنس","m":"شدید","k":"این ترس"}]},{"w":"detest","p":"دی تست","m":"متنفر بودن","k":"دو تست","s":[{"w":"hate","p":"هیت","m":"متنفر بودن","k":"هی تو"}]},{"w":"sneer","p":"سنیر","m":"نیش خند زدن","k":"هم آوایی","s":[{"w":"scoff","p":"سکاف","m":"مسخره کردن","k":"از گاو"}]},{"w":"scowl","p":"سکول","m":"اخم کردن","k":"اسکول","s":[{"w":"frown","p":"فرون","m":"اخم (کردن)","k":"فرعون"}]},{"w":"encourage","p":"ان کاریج","m":"تشویق کردن","k":"این کالج","s":[{"w":"hearten","p":"هارتن","m":"قوت قلب دادن","k":"ریشه یابی"}]},{"w":"consider","p":"کان سی در","m":"بررسی کردن","k":"کسی داره","s":[{"w":"check","p":"چک","m":"چک کردن","k":"دخیل"}]},{"w":"vermin","p":"ور من","m":"حشرات موذی","k":"این ور من","s":[{"w":"parasites","p":"پ ر سایتس","m":"انگل ها","k":"پریسا"}]},{"w":"wail","p":"ویل","m":"گریه زاری کردن","k":"واویلا","s":[{"w":"cry","p":"کرای","m":"گریه کردن","k":"هم آوایی"}]},{"w":"symbol","p":"سیم بل","m":"سمبل","k":"دخیل","s":[{"w":"logo","p":"لوگو","m":"لوگو","k":"دخیل"}]},{"w":"authority","p":"اثارتی","m":"اقتدار","k":"اسارتی","s":[{"w":"force","p":"فرس","m":"قدرت (دادن)","k":"فوری"}]},{"w":"neutral","p":"نوت رال","m":"بی طرف، خنثی","k":"نوترون","s":[{"w":"indistinct","p":"این دیس تینکت","m":"نامشخص","k":"ریشه یابی"}]},{"w":"trifle","p":"ترای فل","m":"کم","k":"ترافل","s":[{"w":"little","p":"لیتل","m":"کم، کوچک","k":"لیته"}]}]},{"id":25,"words":[{"w":"architect","p":"آر کی تکت","m":"معمار","k":"دخیل","s":[{"w":"builder","p":"بیل در","m":"سازنده","k":"ریشه یابی"}]},{"w":"matrimony","p":"مت ر مونی","m":"ازدواج","k":"میترا و مانی","s":[{"w":"marriage","p":"م ری ایج","m":"ازدواج","k":"مهریه"}]},{"w":"baggage","p":"ب گیج","m":"چمدان","k":"ریشه یابی","s":[{"w":"luggage","p":"لا گیج","m":"باروبندیل","k":"هم آوایی"}]},{"w":"squander","p":"سکو آن در","m":"اسراف کردن","k":"اسکندر","s":[{"w":"lavish","p":"ل وش","m":"اسراف کردن","k":"لواش"}]},{"w":"abroad","p":"اب رود","m":"خارج","k":"برو","s":[{"w":"overseas","p":"اور سیس","m":"خارج","k":"ریشه یابی"}]},{"w":"fugitive","p":"فیوج تیو","m":"فراری","k":"جت","s":[{"w":"escapee","p":"اس کیپی","m":"فراری","k":"ریشه یابی"}]},{"w":"calamity","p":"ک ل م تی","m":"مصیبت","k":"کله مهدی","s":[{"w":"disaster","p":"دی زس تر","m":"فاجعه","k":"د از دست"}]},{"w":"pauper","p":"پا پر","m":"فقیر","k":"پا برهنه","s":[{"w":"poor","p":"پور","m":"فقیر، بیچاره","k":"بی پولی"}]},{"w":"envy","p":"ان وی","m":"حسادت","k":"end","s":[{"w":"jealousy","p":"جلسی","m":"حسادت","k":"ریشه یابی"}]},{"w":"collapse","p":"ک لپس","m":"افتادن، جمع کردن","k":"کلاه پس","s":[{"w":"fall","p":"فال","m":"افتادن، پاییز، آبشار","k":"فال"},{"w":"collect","p":"کالکت","m":"جمع آوری کردن","k":"ریشه ی مجموعه"}]},{"w":"prosecute","p":"پرا س کیوت","m":"تعقیب کردن","k":"براسکوت","s":[{"w":"pursue","p":"پرسو","m":"تعقیب کردن","k":"پرسون پرسون"}]},{"w":"bigamy","p":"بی گ می","m":"دو همسری","k":"بگم این","s":[]}]},{"id":26,"words":[{"w":"possible","p":"پاس بل","m":"ممکن","k":"پاس","s":[{"w":"probable","p":"پرا ب بل","m":"ممکن","k":"بره بابل"}]},{"w":"compel","p":"کام پل","m":"مجبور کردن","k":"کم پول","s":[{"w":"enforce","p":"ان فرس","m":"مجبور کردن","k":"ریشه یابی"}]},{"w":"awkward","p":"اوک ورد","m":"ناجور، دستپاچه","k":"اکبر","s":[{"w":"unpleasant","p":"آن پلی زنت","m":"ناخوشایند","k":"آمپول زن"},{"w":"uncomfortable","p":"آن کامف ت بل","m":"ناراحت","k":"بیا ۴ تامیز"}]},{"w":"venture","p":"ون چر","m":"ریسک (کردن)","k":"ویلچر","s":[{"w":"risk","p":"ریسک","m":"ریسک (کردن)","k":"دخیل"}]},{"w":"awesome","p":"آو سم","m":"حیرت انگیز","k":"آسمان","s":[{"w":"amazing","p":"ا می زینگ","m":"حیرت انگیز","k":"عمه زینگ"}]},{"w":"guide","p":"گاید","m":"راهنمایی کردن","k":"قائد","s":[{"w":"conductor","p":"کان داک تر","m":"هادی (راهنما، رسانا)","k":"کوان دکتر"}]},{"w":"quench","p":"کو انچ","m":"خاموش کردن (آتش)","k":"کنج","s":[{"w":"cool","p":"کول","m":"خنک (کردن)","k":"کولر"}]},{"w":"betray","p":"بت ری","m":"خیانت کردن، فاش کردن","k":"بهتره","s":[{"w":"utter","p":"آتر","m":"گفتن، فاش کردن","k":"آتو"}]},{"w":"utter","p":"آتر","m":"گفتن، فاش کردن","k":"آتو","s":[{"w":"say","p":"سی","m":"گفتن","k":"سه"}]},{"w":"pacify","p":"پس فای","m":"آرام کردن","k":"بسه","s":[{"w":"soothe","p":"سوث","m":"آرام کردن","k":"سوسک"}]},{"w":"respond","p":"ریس پاند","m":"پاسخ دادن","k":"رئیس باند","s":[{"w":"reply","p":"ریپ لای","m":"پاسخ دادن","k":"رو پولا"}]},{"w":"beckon","p":"ب کن","m":"صدا زدن","k":"بکن بریم","s":[{"w":"call","p":"کال","m":"صدا زدن، نامیدن، تماس (گرفتن)","k":"با تماس صدا زدن"}]}]},{"id":27,"words":[{"w":"despite","p":"دیس پایت","m":"برخلاف","k":"دست و پات","s":[{"w":"against","p":"اگینست","m":"علیه","k":"اگه این سری"}]},{"w":"disrupt","p":"دیس راپت","m":"به هم ریختن","k":"دیس را","s":[{"w":"interrupt","p":"این ت راپت","m":"وقفه انداختن","k":"این تو راه"}]},{"w":"rash","p":"رش","m":"عجولانه، جوش، موج","k":"رشت","s":[{"w":"hurried","p":"هارید","m":"عجولانه","k":"ریشه یابی"},{"w":"pox","p":"پاکس","m":"آبله","k":"پاک"},{"w":"flood","p":"فلاد","m":"سیل","k":"فلوت"}]},{"w":"rapid","p":"ر پید","m":"سریع","k":"ریشه یابی","s":[{"w":"fast","p":"فست","m":"سریع","k":"فصل"}]},{"w":"exhaust","p":"اک زاوست","m":"(کامل) مصرف کردن، اگزوز","k":"اگزوز","s":[{"w":"use up","p":"یوز آپ","m":"مصرف کردن","k":"ریشه یابی"}]},{"w":"severity","p":"س و رتی","m":"سختگیری","k":"سور","s":[{"w":"violence","p":"وای لنس","m":"خشونت","k":"وای وای"}]},{"w":"feeble","p":"فی بل","m":"ضعیف، کم","k":"فیل","s":[{"w":"weak","p":"ویک","m":"ضعیف","k":"ویکی"},{"w":"little","p":"لیتل","m":"کم، کوچک","k":"لیته"}]},{"w":"unite","p":"یونایت","m":"متحد شدن","k":"ریشه یابی","s":[{"w":"merge","p":"مرج","m":"ادغام کردن","k":"مرجان"}]},{"w":"cease","p":"سیس","m":"توقف (کردن)","k":"ایست","s":[{"w":"halt","p":"هالت","m":"متوقف کردن","k":"حالت"}]},{"w":"thrifty","p":"ثریف تی","m":"صرفه جو","k":"هم آوایی","s":[{"w":"frugal","p":"فروگل","m":"صرفه جو","k":"فرودر گل"}]},{"w":"miserly","p":"مای زر لی","m":"خسیس","k":"مایه ذره","s":[{"w":"stingy","p":"ستین جی","m":"خسیس","k":"از تو اینجا"}]},{"w":"monarch","p":"ما نرک","m":"حاکم","k":"مونا","s":[{"w":"king","p":"کینگ","m":"شاه","k":"کی"}]}]},{"id":28,"words":[{"w":"outlaw","p":"اوت لو","m":"غیر قانونی کردن، یاغی","k":"ریشه یابی","s":[{"w":"bandit","p":"بن دیت","m":"یاغی","k":"ببندید"}]},{"w":"promote","p":"پر موت","m":"ارتقا دادن","k":"پر مو","s":[{"w":"elevate","p":"ال ویت","m":"ارتقا دادن","k":"آسانسور"}]},{"w":"undernourished","p":"آن در ن ریشد","m":"دچار سوء تغذیه","k":"ریشه یابی","s":[{"w":"malnourished","p":"مل ن ریشد","m":"دچار سوء تغذیه","k":"ریشه یابی"}]},{"w":"illustrate","p":"ای لس تریت","m":"روشن کردن","k":"این لوستره","s":[{"w":"depict","p":"دی پیکت","m":"به تصویر کشیدن","k":"ریشه یابی"}]},{"w":"disclose","p":"دیس کلوز","m":"آشکار کردن","k":"ریشه یابی","s":[{"w":"reveal","p":"ر ویل","m":"آشکار کردن","k":"ول کردن"}]},{"w":"excessive","p":"اک س سیو","m":"بسیار زیاد","k":"expensive","s":[{"w":"extreme","p":"اکس تریم","m":"بسیار زیاد","k":"اکس داریم"}]},{"w":"disaster","p":"دی زس تر","m":"فاجعه","k":"د از دست","s":[{"w":"calamity","p":"ک ل م تی","m":"مصیبت","k":"کله مهدی"}]},{"w":"censor","p":"سن سر","m":"سانسور (کردن)","k":"دخیل","s":[{"w":"cut","p":"کات","m":"بریدن","k":"cutter"}]},{"w":"culprit","p":"کال پریت","m":"مجرم، متهم","k":"کال","s":[{"w":"culpable","p":"کال پ بل","m":"مجرم","k":"کال"}]},{"w":"juvenile","p":"جو و نایل","m":"جوان، نوجوان، کودک","k":"هم آوایی","s":[{"w":"young","p":"یانگ","m":"جوان","k":"یانگوم"}]},{"w":"bait","p":"بیت","m":"تله (گذاشتن)","k":"بیت","s":[{"w":"temptation","p":"تم تی شن","m":"وسوسه","k":"ریشه یابی"}]},{"w":"insist","p":"این سیست","m":"اصرار کردن","k":"این سیستم","s":[{"w":"demand","p":"دی مند","m":"درخواست (کردن)","k":"دامن"}]}]},{"id":29,"words":[{"w":"toil","p":"تویل","m":"زحمت (کشیدن)","k":"توی","s":[{"w":"attempt","p":"اتمپت","m":"تلاش (کردن)","k":"ا توهم"}]},{"w":"blunder","p":"بلاندر","m":"اشتباه، تلو تلو خوردن","k":"قد بلند رو","s":[{"w":"mistake","p":"میس تیک","m":"اشتباه","k":"میز تکه"},{"w":"wobble","p":"وا بل","m":"تلوتلو خوردن","k":"وا بره"}]},{"w":"daze","p":"دیز","m":"گیج کردن","k":"دیزی","s":[{"w":"baffle","p":"ب فل","m":"گیج کردن","k":"بافور"}]},{"w":"mourn","p":"مرن","m":"عزاداری کردن","k":"مرد","s":[{"w":"wail","p":"ویل","m":"گریه زاری کردن","k":"واویلا"}]},{"w":"subside","p":"ساب ساید","m":"پایین آمدن","k":"ریشه یابی","s":[{"w":"descend","p":"دی سند","m":"پایین آمدن","k":"دیس"}]},{"w":"maim","p":"میم","m":"ناقص کردن","k":"میمون","s":[{"w":"disable","p":"دیس ای بل","m":"ناتوان (کردن)","k":"ریشه یابی"}]},{"w":"comprehend","p":"کام پری هند","m":"درک کردن","k":"ریشه یابی","s":[{"w":"perceive","p":"پر سیو","m":"درک کردن","k":"receive"}]},{"w":"commend","p":"کامند","m":"ستودن، سپردن","k":"کمند","s":[{"w":"acclaim","p":"اک لیم","m":"تحسین کردن","k":"اکرم"},{"w":"give","p":"گیو","m":"دادن","k":"گیوه"}]},{"w":"final","p":"فای نال","m":"پایانی","k":"دخیل","s":[{"w":"last","p":"لست","m":"آخر","k":"لثه"}]},{"w":"exempt","p":"اگ زمپت","m":"معاف کردن","k":"اگه زن","s":[{"w":"release","p":"ر لیز","m":"ترخیص کردن، ترشح کردن","k":"رونیز"}]},{"w":"vain","p":"وین","m":"مغرور، بیهوده","k":"این و این","s":[{"w":"proud","p":"پرود","m":"مغرور","k":"pride"},{"w":"absurd","p":"اب سرد","m":"عبث","k":"هم آوایی"}]},{"w":"repetition","p":"رپ تی شن","m":"تکرار","k":"ریشه یابی","s":[{"w":"frequency","p":"فری کو ان سی","m":"تکرار","k":"فرکانس"}]}]},{"id":30,"words":[{"w":"depict","p":"دی پیکت","m":"به تصویر کشیدن","k":"ریشه یابی","s":[{"w":"illustrate","p":"ای لس تریت","m":"روشن کردن","k":"این لوستره"}]},{"w":"mortal","p":"مرتال","m":"مهلک، خونی، فانی","k":"مرده","s":[{"w":"fatal","p":"فی تال","m":"مهلک","k":"فتحعلی"}]},{"w":"novel","p":"ناول","m":"رمان، نو","k":"نوئه","s":[{"w":"long story","p":"لانگ ستری","m":"داستان زندگی","k":"ریشه یابی"}]},{"w":"occupant","p":"آکیو پنت","m":"اشغالگر","k":"کوپه","s":[{"w":"inhabitant","p":"این هبی تنت","m":"ساکن","k":"ریشه یابی"}]},{"w":"appoint","p":"اپوینت","m":"تعیین کردن","k":"از پایین","s":[{"w":"determine","p":"د تر ماین","m":"تعیین کردن","k":"دو تا رومن"}]},{"w":"quarter","p":"کو آرتر","m":"اقامتگاه، ۱/۴","k":"کو آرتور","s":[{"w":"area","p":"آریا","m":"منطقه","k":"اریا"}]},{"w":"site","p":"سایت","m":"فضا، مکان","k":"دخیل","s":[{"w":"place","p":"پلیس","m":"مکان","k":"پله س"}]},{"w":"quote","p":"کوت","m":"نقل قول کردن","k":"ریشه یابی","s":[{"w":"recite","p":"ری سایت","m":"قرائت کردن، از حفظ خواندن","k":"روسایت"}]},{"w":"verse","p":"ورس","m":"بیت، مصرع، آیه","k":"هر ورس","s":[]},{"w":"morality","p":"م ر ل تی","m":"اخلاق","k":"مراد علی","s":[{"w":"ethics","p":"اثیکس","m":"(علم) اخلاق","k":"اتیکت"}]},{"w":"roam","p":"روم","m":"پرسه زدن","k":"رم","s":[{"w":"prowl","p":"پرول","m":"پرسه زدن","k":"هم آوایی"}]},{"w":"attract","p":"ات رکت","m":"جذب کردن","k":"از ترک","s":[{"w":"absorb","p":"اب زرب","m":"جذب کردن","k":"ابزار"}]}]},{"id":31,"words":[{"w":"commuter","p":"کا میو تر","m":"مسافر هر روزه","k":"کامیون","s":[{"w":"traveler","p":"ترا و لر","m":"مسافر","k":"ریشه یابی"}]},{"w":"confine","p":"کان فاین","m":"حبس کردن","k":"کفن","s":[{"w":"capture","p":"کپ چر","m":"اسیر کردن","k":"ریشه یابی"}]},{"w":"idle","p":"آی دل","m":"هدر دادن وقت","k":"آی دل غافل","s":[{"w":"waste","p":"ویست","m":"هدر دادن، زباله","k":"ویس و رامین"}]},{"w":"idol","p":"آی دل","m":"بت، قهرمان","k":"هم آوایی","s":[{"w":"god","p":"گاد","m":"الهه","k":"god"}]},{"w":"jest","p":"جست","m":"جک، شوخی (کردن)","k":"ژست","s":[{"w":"joke","p":"جک","m":"جوک","k":"دخیل"}]},{"w":"patriotic","p":"پت ریا تیک","m":"وطن پرست","k":"پترس","s":[{"w":"nationalist","p":"نش نالیست","m":"وطن پرست","k":"ریشه یابی"}]},{"w":"dispute","p":"دیس پیوت","m":"درگیری، بحث","k":"دزفول","s":[{"w":"debate","p":"دی بیت","m":"بحث، مشاجره","k":"دوبیت"}]},{"w":"valor","p":"ولر","m":"شجاعت","k":"ولر","s":[{"w":"courage","p":"کاریج","m":"شجاعت","k":"کارش"}]},{"w":"lunatic","p":"لون تیک","m":"دیوانه","k":"لونه تیک","s":[{"w":"loony","p":"لونی","m":"دیوانه","k":"هم آوایی"}]},{"w":"vein","p":"وین","m":"رگ، حالت","k":"ریشه یابی","s":[{"w":"vessel","p":"وسل","m":"رگ، کشتی","k":"وصل"},{"w":"mood","p":"مود","m":"حالت","k":"موت"}]},{"w":"uneventful","p":"آن ای ونت فل","m":"یکنواخت","k":"ریشه یابی","s":[{"w":"routine","p":"روتین","m":"یکنواخت","k":"دخیل"}]},{"w":"fertile","p":"فر تایل","m":"بارور","k":"فرت و فرت","s":[{"w":"productive","p":"پرداکتیو","m":"پرتولید","k":"ریشه یابی"}]}]},{"id":32,"words":[{"w":"refer","p":"ری فر","m":"ارجاع دادن","k":"ریشه رفرنس","s":[{"w":"send","p":"سند","m":"ارسال کردن","k":"سن"}]},{"w":"distress","p":"دیست رس","m":"رنج (دادن)","k":"ریشه یابی","s":[{"w":"torment","p":"تر منت","m":"شکنجه (دادن)","k":"تو رو من"}]},{"w":"diminish","p":"د می نیش","m":"کاهش یافتن","k":"دامناش","s":[{"w":"dwindle","p":"دو این دل","m":"کاهش یافتن","k":"تو این دل"}]},{"w":"maximum","p":"مک س مم","m":"حداکثر","k":"دخیل","s":[{"w":"highest","p":"هایست","m":"بالاترین","k":"ریشه یابی"}]},{"w":"flee","p":"فلی","m":"فرار کردن","k":"فلینگ","s":[{"w":"escape","p":"اس کیپ","m":"فرار کردن","k":"اسکیت"}]},{"w":"vulnerable","p":"وال ن ر بل","m":"آسیب پذیر","k":"وال نر بلا","s":[{"w":"defenseless","p":"دی فنس لس","m":"بی دفاع","k":"ریشه یابی"}]},{"w":"signify","p":"سیگ ن فای","m":"نشان دادن","k":"ریشه یابی","s":[{"w":"denote","p":"دی نت","m":"نشان دادن","k":"دینت"}]},{"w":"mythology","p":"میثا لجی","m":"اسطوره شناسی","k":"ریشه یابی","s":[{"w":"legend","p":"ل جند","m":"افسانه، راهنما","k":"لجن"}]},{"w":"colleague","p":"کالیگ","m":"همکار","k":"کالج","s":[{"w":"coworker","p":"کو ور کر","m":"همکار","k":"ریشه یابی"}]},{"w":"torment","p":"تر منت","m":"شکنجه (دادن)","k":"تو رومن","s":[{"w":"suffering","p":"ساف رینگ","m":"رنج","k":"سفری"}]},{"w":"provide","p":"پر واید","m":"فراهم کردن، شرط کردن","k":"برو وای","s":[{"w":"prepare","p":"پری پیر","m":"فراهم کردن","k":"پیر پیر"}]},{"w":"loyalty","p":"ل یل تی","m":"وفاداری","k":"لونت","s":[{"w":"faithfulness","p":"فیث فل نس","m":"وفاداری","k":"فلفل نیز"}]}]},{"id":33,"words":[{"w":"volunteer","p":"وا لن تیر","m":"داوطلب (شدن)","k":"واله تیر","s":[{"w":"willing","p":"وی لینگ","m":"مشتاق","k":"ریشه یابی"}]},{"w":"prejudice","p":"پرج دیس","m":"تعصب، لطمه زدن","k":"بره جدیست","s":[{"w":"bias","p":"بایس","m":"تعصب، پیش داوری","k":"بایست"},{"w":"injure","p":"این جر","m":"صدمه زدن","k":"اینجور"}]},{"w":"shrill","p":"شریل","m":"شدید، گوش خراش","k":"شیر","s":[{"w":"piercing","p":"پیرسینگ","m":"گوش خراش","k":"ریشه یابی"}]},{"w":"jolly","p":"جالی","m":"شاد","k":"چه عالی","s":[{"w":"happy","p":"هپی","m":"شاد","k":"هر پیر"}]},{"w":"witty","p":"ویتی","m":"شوخ","k":"بتی","s":[{"w":"jocular","p":"ج کیو لار","m":"شوخ","k":"ریشه یابی"}]},{"w":"hinder","p":"هین در","m":"مانع شدن","k":"این در","s":[{"w":"obstruct","p":"آبس تراکت","m":"سد کردن","k":"آب ایستاده"}]},{"w":"lecture","p":"لک چر","m":"کنفرانس","k":"لکه چرا","s":[{"w":"speech","p":"سپیچ","m":"سخنرانی","k":"از پیچ"}]},{"w":"abuse","p":"ابیوز","m":"سوء استفاده (کردن)","k":"ریشه یابی","s":[{"w":"misuse","p":"میس یوز","m":"سوء استفاده (کردن)","k":"ریشه یابی"}]},{"w":"mumble","p":"مام بل","m":"من من کردن","k":"هم آوایی","s":[{"w":"whisper","p":"ویس پر","m":"پچ پچ کردن، نجوا کردن","k":"ویز ویز"}]},{"w":"mute","p":"میوت","m":"ساکت","k":"میو میو","s":[{"w":"silent","p":"سای لنت","m":"ساکت","k":"هم آوایی"}]},{"w":"wad","p":"واد","m":"توده، پر کردن","k":"باد","s":[{"w":"pack","p":"پک","m":"بسته","k":"دخیل"}]},{"w":"retain","p":"ری تین","m":"حفظ کردن، استخدام کردن","k":"روتن","s":[{"w":"maintain","p":"مین تین","m":"نگهداری کردن","k":"میونتون"},{"w":"hire","p":"هایر","m":"استخدام کردن","k":"هایر"}]}]},{"id":34,"words":[{"w":"candidate","p":"کن دی دیت","m":"کاندیدا","k":"هم آوایی","s":[{"w":"nominee","p":"نام نی","m":"نامزد","k":"هم آوایی"}]},{"w":"precede","p":"پری سید","m":"مقدم بودن","k":"pre","s":[{"w":"priority","p":"پرای ر تی","m":"تقدم","k":"pre"}]},{"w":"adolescent","p":"ادل سنت","m":"نوجوان","k":"عبد الحسین","s":[{"w":"teenager","p":"تی نی جر","m":"نوجوان","k":"تینا"}]},{"w":"coeducational","p":"ک ا ج کی ش نال","m":"آموزش مختلط","k":"ریشه یابی","s":[]},{"w":"radical","p":"ر دی کال","m":"ریشه ای، افراطی","k":"راه","s":[{"w":"basic","p":"بی سیک","m":"پایه ای","k":"ریشه یابی"},{"w":"extremist","p":"اکس تر میست","m":"افراطی","k":"ریشه یابی"}]},{"w":"spontaneous","p":"سپن تی نس","m":"خود به خود","k":"اسب اون تونست","s":[{"w":"automatic","p":"آ ت م تیک","m":"خودکار","k":"دخیل"}]},{"w":"skim","p":"سکیم","m":"رویه گرفتن، سرخوردن، نگاه گذرا","k":"اسکیمو","s":[{"w":"glimpse","p":"گلیمپس","m":"نگاه گذرا","k":"گلیم پس"}]},{"w":"vaccinate","p":"وک سی نیت","m":"واکسن زدن","k":"دخیل","s":[]},{"w":"untidy","p":"آن تایدی","m":"نامرتب","k":"تاید","s":[{"w":"chaotic","p":"کیا تیک","m":"بی نظم","k":"کیا تیک"}]},{"w":"utensil","p":"یو تن سل","m":"وسیله","k":"هم آوایی","s":[]},{"w":"sensitive","p":"سن س تیو","m":"حساس","k":"ریشه یابی","s":[{"w":"delicate","p":"د لی کیت","m":"حساس","k":"دله که"}]},{"w":"temperate","p":"تم پ ریت","m":"معتدل","k":"تیم بره","s":[{"w":"moderate","p":"ما دریت","m":"معتدل","k":"مادرت"}]}]},{"id":35,"words":[{"w":"vague","p":"ویگ","m":"گنگ","k":"وی","s":[{"w":"ambiguous","p":"ام بی گو اس","m":"مبهم","k":"عمه بگو"}]},{"w":"elevate","p":"ال ویت","m":"ارتقا دادن","k":"آسانسور","s":[{"w":"promote","p":"پر موت","m":"ارتقا دادن","k":"پرمد"}]},{"w":"lottery","p":"لاتری","m":"بخت آزمایی","k":"لاتاری","s":[{"w":"raffle","p":"رفل","m":"قرعه کشی","k":"رفته"}]},{"w":"finance","p":"فای ننس","m":"امور مالی، تامین مالی کردن","k":"وای نسا","s":[{"w":"commerce","p":"کامرس","m":"تجارت","k":"کیومرث"},{"w":"support","p":"س پرت","m":"حمایت (کردن)","k":"دخیل"}]},{"w":"obtain","p":"آب تین","m":"به دست آوردن، حاکم بودن","k":"آب تنی","s":[{"w":"earn","p":"ارن","m":"به دست آوردن","k":"ایران"},{"w":"acquire","p":"اکو آیر","m":"به دست آوردن، خریدن","k":"از کوه های"}]},{"w":"cinema","p":"سینما","m":"سینما","k":"دخیل","s":[{"w":"movies","p":"موویز","m":"سینما، فیلم ها","k":"ریشه یابی"}]},{"w":"event","p":"ای ونت","m":"حادثه","k":"ای وانت","s":[{"w":"incident","p":"این سی دنت","m":"حادثه","k":"این cd"}]},{"w":"discard","p":"دیس کارد","m":"کنار گذاشتن","k":"دیس کارد","s":[{"w":"abandon","p":"ا بن دن","m":"رها کردن","k":"بند"}]},{"w":"soar","p":"سور","m":"اوج گرفتن","k":"هم آوایی","s":[{"w":"rise","p":"رایز","m":"بالارفتن","k":"راضیه"}]},{"w":"subsequent","p":"ساب س کو انت","m":"بعدی","k":"سکانس","s":[{"w":"consequent","p":"کان س کو انت","m":"بعدی","k":"هم آوایی"}]},{"w":"relate","p":"ری لیت","m":"ارتباط داشتن، تعریف کردن","k":"رله","s":[{"w":"contact","p":"کان تکت","m":"تماس، ارتباط، برخورد","k":"کتک"},{"w":"narrate","p":"ن ریت","m":"روایت کردن","k":"نره"}]},{"w":"stationary","p":"ستی شنری","m":"ثابت","k":"ریشه یابی","s":[{"w":"stable","p":"ستی بل","m":"ثابت","k":"ریشه یابی"}]}]},{"id":36,"words":[{"w":"prompt","p":"پرامپت","m":"سریع، باعث شدن، متن رساندن","k":"پدرام","s":[{"w":"hasty","p":"هیس تی","m":"سریع","k":"هستی"},{"w":"lead to","p":"لید تو","m":"باعث شدن","k":"ریشه یابی"}]},{"w":"hasty","p":"هیس تی","m":"سریع","k":"هستی","s":[{"w":"quick","p":"کوایک","m":"سریع","k":"کوئک کوئک"}]},{"w":"scorch","p":"سکرچ","m":"خشک کردن، سوزاندن","k":"اسکاج","s":[{"w":"dry up","p":"درای آپ","m":"خشک کردن","k":"ریشه یابی"},{"w":"burn","p":"برن","m":"سوختن","k":"برن"}]},{"w":"tempest","p":"تم پیست","m":"طوفان","k":"تو این پیست","s":[{"w":"storm","p":"سترم","m":"طوفان","k":"از تو رم"}]},{"w":"soothe","p":"سوث","m":"آرام کردن","k":"سوسک","s":[{"w":"calm","p":"کام","m":"آرام (کردن)","k":"کاملا"}]},{"w":"sympathetic","p":"سیم پ ث تیک","m":"همدرد","k":"سیم و پتو","s":[]},{"w":"redeem","p":"ر دیم","m":"آزاد کردن، وفا کردن","k":"ردیم","s":[{"w":"parole","p":"پ رول","m":"آزادی مشروط","k":"برو"}]},{"w":"resume","p":"رزمی","m":"ادامه دادن، سابقه کاری","k":"رزومه","s":[{"w":"continue","p":"کان تی نیو","m":"ادامه دادن","k":"کو آنتو نیو"}]},{"w":"harmony","p":"هار منی","m":"هماهنگی","k":"دخیل","s":[{"w":"unity","p":"یون تی","m":"اتحاد","k":"ریشه یابی"}]},{"w":"refrain","p":"رف رین","m":"اجتناب کردن","k":"رفتن","s":[{"w":"refuse","p":"رفیوز","m":"رد کردن","k":"رفوزه"}]},{"w":"illegal","p":"ای ل گال","m":"غیر قانونی","k":"الگانس","s":[{"w":"unruly","p":"آن رولی","m":"غیر قانونی، ناهنجار","k":"ریشه یابی"}]},{"w":"narcotic","p":"نارک تیک","m":"مخدر","k":"نیکوتین","s":[{"w":"calming","p":"کامینگ","m":"آرام بخش","k":"ریشه یابی"}]}]},{"id":37,"words":[{"w":"heir","p":"ار","m":"وارث","k":"ارث بر","s":[{"w":"beneficiary","p":"ب ن فی شری","m":"وارث","k":"بنفشه"}]},{"w":"majestic","p":"م جس تیک","m":"مجلل","k":"مجلسی","s":[{"w":"kingly","p":"کینگ لی","m":"شاهانه","k":"ریشه یابی"}]},{"w":"dwindle","p":"دو این دل","m":"کاهش یافتن","k":"تو این دل","s":[{"w":"reduce","p":"ر دیوس","m":"کاهش دادن","k":"رادیوست"}]},{"w":"surplus","p":"سر پلاس","m":"اضافی","k":"پلاس","s":[{"w":"extra","p":"اکس ترا","m":"اضافی","k":"اکس دارا"}]},{"w":"traitor","p":"تری تر","m":"خائن","k":"ترور تو","s":[{"w":"betrayer","p":"بت ریر","m":"خائن","k":"ریشه یابی"}]},{"w":"deliberate","p":"دلی بریت","m":"عمدی، محتاطانه، بررسی کردن","k":"دلبرت","s":[{"w":"calculated","p":"کل کیو لی تد","m":"حساب شده","k":"ریشه یابی"},{"w":"cautious","p":"کاشس","m":"محتاط","k":"کاش"},{"w":"consider","p":"کان سیدر","m":"بررسی کردن","k":"کسی داره"}]},{"w":"vandal","p":"ون دل","m":"خرابکار","k":"بنده","s":[{"w":"trouble maker","p":"ترابل میکر","m":"مشکل ساز","k":"ریشه یابی"}]},{"w":"drought","p":"دروت","m":"خشکسالی","k":"درو","s":[{"w":"dryness","p":"درای نس","m":"خشکی","k":"ریشه یابی"}]},{"w":"abide","p":"اباید","m":"تحمل کردن","k":"باید","s":[{"w":"endure","p":"ان دیور","m":"تحمل کردن","k":"این دوری"}]},{"w":"unify","p":"یون فای","m":"متحد کردن","k":"ریشه یابی","s":[{"w":"unite","p":"یو نایت","m":"متحد شدن","k":"ریشه یابی"}]},{"w":"summit","p":"سامیت","m":"قله، اوج","k":"صمد","s":[{"w":"peak","p":"پیک","m":"اوج، قله","k":"دخیل"}]},{"w":"heed","p":"هید","m":"توجه کردن","k":"ناهید","s":[{"w":"attention","p":"اتن شن","m":"توجه","k":"عطاشون"}]}]},{"id":38,"words":[{"w":"biography","p":"با یا گرفی","m":"زندگی نامه","k":"دخیل","s":[{"w":"life story","p":"لایف ستری","m":"داستان زندگی","k":"ریشه یابی"}]},{"w":"drench","p":"درنچ","m":"خیس کردن","k":"برنج","s":[{"w":"soak","p":"سوک","m":"خیس کردن","k":"صبح که"}]},{"w":"swarm","p":"سو ارم","m":"گروه، پر بودن","k":"سرم","s":[{"w":"crowd","p":"کرود","m":"شلوغی","k":"کراوات"}]},{"w":"wobble","p":"وابل","m":"تلو تلو خوردن","k":"وا بره","s":[{"w":"blunder","p":"بلان در","m":"اشتباه، تلو تلو خوردن","k":"قد بلنده رو"}]},{"w":"tumult","p":"تو مالت","m":"غرش، سروصدا","k":"تو مالی","s":[{"w":"noise","p":"نویز","m":"سروصدا","k":"نازی"}]},{"w":"kneel","p":"نیل","m":"زانو زدن","k":"نیل","s":[{"w":"bend","p":"بند","m":"خم (کردن)، تعظیم کردن","k":"بنده"}]},{"w":"dejected","p":"د جک تید","m":"مایوس","k":"د جک دید","s":[{"w":"disappointed","p":"دیس اپین تد","m":"ناامید","k":"ریشه یابی"}]},{"w":"obedient","p":"ا ب دی انت","m":"مطیع","k":"عبیدا...","s":[{"w":"docile","p":"د سایل","m":"مطیع","k":"دو سال"}]},{"w":"recede","p":"ر سید","m":"تو رفتگی، دور شدن","k":"رسید","s":[{"w":"go back","p":"گو بک","m":"برگشتن","k":"ریشه یابی"}]},{"w":"tyrant","p":"تای رنت","m":"حاکم (ظالم)","k":"طاهره","s":[{"w":"monarch","p":"ما نرک","m":"حاکم","k":"مونا"}]},{"w":"charity","p":"چ رتی","m":"(موسسه) خیریه","k":"چاره ته","s":[{"w":"goodness","p":"گود نس","m":"خوبی","k":"ریشه یابی"}]},{"w":"verdict","p":"ور دیکت","m":"رای (قاضی)","k":"وردی که","s":[{"w":"idea","p":"آی دیا","m":"ایده","k":"ریشه یابی"}]}]},{"id":39,"words":[{"w":"unearth","p":"آنرث","m":"استخراج کردن","k":"آن ارث","s":[{"w":"dig up","p":"دیگ آپ","m":"کندن","k":"از دیگ آب"}]},{"w":"depart","p":"دی پارت","m":"حرکت کردن، رحلت کردن، تغییر کردن","k":"از part به part","s":[{"w":"leave","p":"لیو","m":"ترک کردن، مرخصی، برگ درخت","k":"لیف"},{"w":"die","p":"دای","m":"مردن","k":"دایی"},{"w":"change","p":"چنج","m":"تغییر دادن، پول خرده","k":"چنجه"}]},{"w":"coincide","p":"کوین ساید","m":"منطبق بودن","k":"کو این سایت","s":[{"w":"correspond","p":"کارس پاند","m":"مطابق بودن","k":"کره اسبان"}]},{"w":"cancel","p":"کن سل","m":"لغو کردن","k":"دخیل","s":[{"w":"abolish","p":"ا با لش","m":"لغو کردن","k":"بالش"}]},{"w":"debtor","p":"دتر","m":"بدهکار، مدیون","k":"دکتر","s":[{"w":"borrower","p":"با رار","m":"مقروض","k":"ریشه یابی"}]},{"w":"legible","p":"ل ج بل","m":"خوانا","k":"لج بل","s":[{"w":"readable","p":"رید بل","m":"خوانا","k":"ریشه یابی"}]},{"w":"placard","p":"پل کارد","m":"اعلامیه","k":"دخیل","s":[{"w":"poster","p":"پس تر","m":"اعلامیه","k":"دخیل"}]},{"w":"contagious","p":"کان تی جس","m":"مسری","k":"ریشه یابی","s":[{"w":"epidemic","p":"ا پی د میک","m":"همه گیر","k":"اپیدمی"}]},{"w":"clergy","p":"کلر جی","m":"روحانیون","k":"کل هرچی","s":[{"w":"churchmen","p":"چرچ من","m":"روحانیون مسیحی","k":"ریشه یابی"}]},{"w":"customary","p":"کاس ت مری","m":"مرسوم","k":"ریشه یابی","s":[{"w":"usual","p":"یو ژو آل","m":"معمول","k":"یه جور"}]},{"w":"transparent","p":"ترنس پرنت","m":"شفاف","k":"ترنس و پر","s":[{"w":"translucent","p":"ترنس لو سنت","m":"نیمه شفاف","k":"هم آوایی"}]},{"w":"scald","p":"سکلد","m":"با آبگرم شستن، سوزاندن","k":"cold","s":[{"w":"burn","p":"برن","m":"سوختن","k":"برن"}]}]},{"id":40,"words":[{"w":"epidemic","p":"اپی د میک","m":"همه گیر","k":"اپیدمی","s":[{"w":"contagious","p":"کان تی جس","m":"مسری","k":"ریشه یابی"}]},{"w":"obesity","p":"ا بیس تی","m":"چاقی (مرض)","k":"او بیست سی تا","s":[{"w":"fatness","p":"فت نس","m":"چاقی","k":"ریشه یابی"}]},{"w":"magnify","p":"مگن فای","m":"بزرگ کردن، مبالغه کردن","k":"ریشه یابی","s":[{"w":"maximize","p":"مک س مایز","m":"بزرگنمایی","k":"ریشه یابی"}]},{"w":"chiropractor","p":"کایرو پرک تر","m":"طبیب مفصلی","k":"کاری رو که براتو","s":[]},{"w":"obstacle","p":"آبس تی کل","m":"سد، مانع","k":"آبس دیگه","s":[{"w":"obstruction","p":"آبس تراک شن","m":"انسداد","k":"ریشه یابی"}]},{"w":"ventilate","p":"ون تی لیت","m":"تهویه کردن، مطرح کردن","k":"وان و تویلت","s":[{"w":"aerate","p":"اریت","m":"تهویه کردن","k":"عرت"},{"w":"discuss","p":"دیس کاس","m":"بحث کردن","k":"دیس کاسه"}]},{"w":"jeopardize","p":"ج پر دایز","m":"خطر کردن","k":"جبهه","s":[{"w":"endanger","p":"ان دن جر","m":"خطر کردن","k":"ریشه یابی"}]},{"w":"negative","p":"ن گ تیو","m":"منفی","k":"دخیل","s":[{"w":"minus","p":"مای نس","m":"منها","k":"مایونز"}]},{"w":"pension","p":"پن شن","m":"مستمری (دادن)","k":"پنج تومن","s":[{"w":"annuity","p":"انیویتی","m":"درآمد سالانه","k":"ریشه یابی"}]},{"w":"vital","p":"وای تال","m":"حیاتی، مهلک","k":"وایتکس","s":[{"w":"essential","p":"ا سن شال","m":"ضروری","k":"شال"},{"w":"mortal","p":"مر تال","m":"مهلک، خونی، فانی","k":"مرده"}]},{"w":"municipal","p":"میو نی س پل","m":"شهری","k":"میون سه پل","s":[{"w":"civic","p":"سی ویک","m":"شهری","k":"ریشه یابی"}]},{"w":"oral","p":"ارال","m":"شفاهی، دهانی، بیانی","k":"او را","s":[{"w":"spoken","p":"سپو کن","m":"گفته شده","k":"ریشه یابی"}]}]},{"id":41,"words":[{"w":"complacent","p":"کام پلی سنت","m":"خودخواه، بی خیال","k":"کم پلیس","s":[{"w":"selfish","p":"سل فیش","m":"خودخواه","k":"ریشه یابی"},{"w":"indifferent","p":"این دی فرنت","m":"بی تفاوت","k":"ریشه یابی"}]},{"w":"wasp","p":"واسپ","m":"زنبور","k":"واستا","s":[{"w":"bee","p":"بی","m":"زنبور (عسل)","k":"بیا"}]},{"w":"rehabilitate","p":"ری ا بی لی تیت","m":"بازسازی کردن، بازتوانی کردن","k":"بیلتو","s":[{"w":"renovate","p":"رین ویت","m":"بازسازی کردن","k":"رنوئه"}]},{"w":"parole","p":"پ رول","m":"آزادی مشروط","k":"برو","s":[{"w":"conditional freedom","p":"کان دی شنال فریدم","m":"آزادی مشروط","k":"ریشه یابی"}]},{"w":"vertical","p":"ور تی کال","m":"عمودی","k":"مرتیکه","s":[{"w":"upright","p":"آپ رایت","m":"عمودی","k":"ریشه یابی"}]},{"w":"multitude","p":"مال ت تیود","m":"فراوانی","k":"ریشه یابی","s":[{"w":"abundance","p":"ا بان دنس","m":"فراوانی","k":"باند"}]},{"w":"nominate","p":"نا می نیت","m":"نامزد کردن","k":"هم آوایی","s":[{"w":"assign","p":"اساین","m":"نسبت دادن","k":"عصا"}]},{"w":"potential","p":"پ تن شال","m":"پتانسیل","k":"دخیل","s":[{"w":"ability","p":"ابی لی تی","m":"توانایی","k":"یه بلیطی"}]},{"w":"morgue","p":"مرگ","m":"سردخانه، آرشیو نشریات","k":"مرگیده","s":[{"w":"mortuary","p":"مر چری","m":"سردخانه","k":"مرده شور"}]},{"w":"preoccupied","p":"پریا کیو پاید","m":"(دل) مشغول","k":"پریا کیو","s":[]},{"w":"upholstery","p":"آپ هول ستری","m":"رویه (مبل)","k":"پلی استیری","s":[{"w":"skin","p":"سکین","m":"پوست","k":"از کی این"}]},{"w":"indifference","p":"این دی فرنس","m":"بی تفاوتی","k":"ریشه یابی","s":[{"w":"snub","p":"سناب","m":"بی محلی (کردن)","k":"اسناد"}]}]},{"id":42,"words":[{"w":"maintain","p":"مین تین","m":"نگهداری کردن","k":"میونتون","s":[{"w":"uphold","p":"آپ هلد","m":"نگهداری کردن","k":"آب حوض"}]},{"w":"snub","p":"سناب","m":"بی محلی (کردن)","k":"اسناد","s":[{"w":"ignore","p":"ایگ نر","m":"نادیده گرفتن","k":"no"}]},{"w":"endure","p":"ان دیور","m":"تحمل کردن","k":"این دوری","s":[{"w":"bear","p":"بیر","m":"تحمل کردن، محصول دادن","k":"بیار"}]},{"w":"wrath","p":"رث","m":"خشم","k":"راس","s":[{"w":"rage","p":"ریج","m":"خشم","k":"رگ"}]},{"w":"expose","p":"اکس پوز","m":"نمایش دادن","k":"بز","s":[{"w":"exhibit","p":"اگ زی بیت","m":"نمایش (دادن)","k":"اگزی ها"}]},{"w":"legend","p":"ل جند","m":"افسانه، راهنما","k":"لجن","s":[{"w":"fiction","p":"فیک شن","m":"خیالی، افسانه","k":"فکرشی"}]},{"w":"ponder","p":"پان در","m":"تعمق کردن","k":"پاندا","s":[{"w":"consider","p":"کان سی در","m":"بررسی کردن","k":"کسی داره"}]},{"w":"resign","p":"ری زاین","m":"رضایت دادن، استعفا دادن","k":"هم آوایی","s":[{"w":"accept","p":"اک سپت","m":"پذیرفتن","k":"عکستو"},{"w":"leave","p":"لیو","m":"ترک کردن، مرخصی، برگ درخت","k":"لیف"}]},{"w":"drastic","p":"درس تیک","m":"اساسی","k":"درس","s":[{"w":"basic","p":"بی سیک","m":"پایه ای","k":"ریشه یابی"}]},{"w":"wharf","p":"ورف","m":"اسکله","k":"برف","s":[{"w":"pier","p":"پیر","m":"اسکله","k":"پیتر"}]},{"w":"amend","p":"امند","m":"اصلاح کردن","k":"عمه","s":[{"w":"reform","p":"رفرم","m":"اصلاح (کردن)","k":"ریشه یابی"}]},{"w":"ballot","p":"بلت","m":"برگه رای","k":"بلیط","s":[{"w":"poll","p":"پول","m":"نظر سنجی","k":"پل"}]}]}];
+
+    // Flatten quick index for search & quizzes
+    const ALL_WORDS = [];
+    LESSONS.forEach((lesson) => {
+      lesson.words.forEach((w, idx) => {
+        ALL_WORDS.push({
+          id: `${lesson.id}-${idx}`,
+          lessonId: lesson.id,
+          wordIdx: idx,
+          ...w
+        });
+      });
+    });
+
+    // =========================================================================
+    // STATE MANAGEMENT (LocalStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'coding504_pwa_state_v1';
+
+    function defaultState() {
+      return {
+        learned: {}, // key: "lessonId-wordIdx" -> true
+        reviewCount: 0,
+        xp: 0,
+        lastLessonId: 1,
+        selectedReviewLessons: [1],
+        settings: {
+          dark: false,
+          audioMode: 'smart',
+          accent: 'us'
+        }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          ...def,
+          ...parsed,
+          learned: parsed.learned && typeof parsed.learned === 'object' ? parsed.learned : {},
+          selectedReviewLessons: Array.isArray(parsed.selectedReviewLessons) && parsed.selectedReviewLessons.length
+            ? parsed.selectedReviewLessons
+            : [1],
+          settings: { ...def.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function toFaNum(n) {
+      return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    // =========================================================================
+    // TOAST & CUSTOM MODAL DIALOGS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalBox = document.getElementById('modalBox');
+    let isModalOpen = false;
+
+    function openModal(html, pushHist = true) {
+      modalBox.innerHTML = html;
+      modalOverlay.classList.add('open');
+      isModalOpen = true;
+      if (pushHist) {
+        history.pushState({ view: currentScreen, modal: true }, '');
+      }
+    }
+
+    function closeModal(fromPopState = false) {
+      if (!isModalOpen) return;
+      modalOverlay.classList.remove('open');
+      isModalOpen = false;
+      if (!fromPopState && history.state && history.state.modal) {
+        history.back();
+      }
+    }
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // =========================================================================
+    // DUAL-LAYER SMART PRONUNCIATION ENGINE (ONLINE NATURAL + OFFLINE FALLBACK)
+    // =========================================================================
+    const audioUrlCache = new Map();
+    let activeAudio = null;
+    let cachedVoices = [];
+
+    function refreshVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function stopAllAudio() {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (e) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      document.querySelectorAll('.speaking').forEach(b => b.classList.remove('speaking'));
+    }
+
+    function speakOffline(text, slow, btnEl) {
+      if (!('speechSynthesis' in window)) {
+        showToast('مرورگر شما از پخش صوت آفلاین پشتیبانی نمی‌کند.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const wantLang = state.settings.accent === 'uk' ? 'en-GB' : 'en-US';
+        utter.lang = wantLang;
+        utter.rate = slow ? 0.62 : 0.94;
+        if (!cachedVoices.length) refreshVoices();
+        const voice =
+          cachedVoices.find(v => v.lang && v.lang.toLowerCase() === wantLang.toLowerCase()) ||
+          cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (voice) utter.voice = voice;
+
+        if (btnEl) btnEl.classList.add('speaking');
+        utter.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+        utter.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (btnEl) btnEl.classList.remove('speaking');
+      }
+    }
+
+    async function resolveDictionaryAudioUrl(cleanWord, accent) {
+      const cacheKey = `${accent}:${cleanWord.toLowerCase()}`;
+      if (audioUrlCache.has(cacheKey)) return audioUrlCache.get(cacheKey);
+
+      // Single word: try Free Dictionary API for native human audio first
+      if (!cleanWord.includes(' ')) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 2200);
+          const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`, {
+            signal: ctrl.signal
+          });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            const phonetics = [];
+            (data || []).forEach(entry => {
+              (entry.phonetics || []).forEach(p => {
+                if (p.audio && p.audio.startsWith('http')) phonetics.push(p.audio);
+              });
+            });
+            if (phonetics.length) {
+              const pref = accent === 'uk' ? '-uk' : '-us';
+              const picked = phonetics.find(u => u.toLowerCase().includes(pref)) || phonetics[0];
+              audioUrlCache.set(cacheKey, picked);
+              return picked;
+            }
+          }
+        } catch (e) {
+          // Fall through to secondary online pronunciation source
+        }
+      }
+
+      // Secondary reliable online pronunciation (works for phrases too)
+      const type = accent === 'uk' ? 1 : 2;
+      const fallbackUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanWord)}&type=${type}`;
+      audioUrlCache.set(cacheKey, fallbackUrl);
+      return fallbackUrl;
+    }
+
+    async function speakWord(word, slow = false, btnEl = null) {
+      const cleanWord = String(word || '').trim();
+      if (!cleanWord) return;
+      stopAllAudio();
+
+      const useOnline = state.settings.audioMode === 'smart' && navigator.onLine;
+      if (!useOnline) {
+        speakOffline(cleanWord, slow, btnEl);
+        return;
+      }
+
+      if (btnEl) btnEl.classList.add('speaking');
+      try {
+        const url = await resolveDictionaryAudioUrl(cleanWord, state.settings.accent);
+        const audio = new Audio(url);
+        activeAudio = audio;
+        audio.playbackRate = slow ? 0.68 : 1.0;
+
+        let settled = false;
+        const fallback = () => {
+          if (settled) return;
+          settled = true;
+          if (btnEl) btnEl.classList.remove('speaking');
+          speakOffline(cleanWord, slow, btnEl);
+        };
+
+        audio.onended = () => {
+          settled = true;
+          if (btnEl) btnEl.classList.remove('speaking');
+        };
+        audio.onerror = fallback;
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(fallback);
+        }
+      } catch (e) {
+        if (btnEl) btnEl.classList.remove('speaking');
+        speakOffline(cleanWord, slow, btnEl);
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION + NATIVE ANDROID BACK BUTTON SUPPORT
+    // =========================================================================
+    let currentScreen = 'progress';
+    let currentTab = 'progress';
+
+    function switchScreen(screenName, { pushHist = true, tabName = null } = {}) {
+      stopAllAudio();
+      currentScreen = screenName;
+      if (tabName) currentTab = tabName;
+      else if (['progress', 'lessons', 'review', 'settings'].includes(screenName)) {
+        currentTab = screenName;
+      }
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`screen-${screenName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === currentTab);
+      });
+
+      // Scroll cleanly to top on every navigation
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (screenName === 'progress') renderProgressScreen();
+      if (screenName === 'lessons') renderLessonsScreen();
+      if (screenName === 'review') renderReviewSetup();
+      if (screenName === 'settings') renderSettingsScreen();
+
+      if (pushHist) {
+        history.pushState({ view: screenName, tab: currentTab, modal: false }, '');
+      }
+    }
+
+    // Initialize base history entry
+    history.replaceState({ view: 'progress', tab: 'progress', modal: false }, '');
+
+    window.addEventListener('popstate', (e) => {
+      if (isModalOpen) {
+        closeModal(true);
+        return;
+      }
+      const st = e.state;
+      if (!st || !st.view) {
+        if (currentScreen !== 'progress') {
+          switchScreen('progress', { pushHist: false });
+        }
+        return;
+      }
+      if (st.view === 'study') {
+        renderStudyWord();
+      }
+      switchScreen(st.view, { pushHist: false, tabName: st.tab });
+    });
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        if (currentScreen === tab) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        switchScreen(tab);
+      });
+    });
+
+    // =========================================================================
+    // TAB 1: PROGRESS DASHBOARD
+    // =========================================================================
+    function getLessonLearnedCount(lessonId) {
+      let count = 0;
+      for (let i = 0; i < 12; i++) {
+        if (state.learned[`${lessonId}-${i}`]) count++;
+      }
+      return count;
+    }
+
+    function getStats() {
+      const learnedCount = Object.keys(state.learned).filter(k => state.learned[k]).length;
+      let completedLessons = 0;
+      let nextLessonId = 1;
+      let foundIncomplete = false;
+      for (let id = 1; id <= 42; id++) {
+        const c = getLessonLearnedCount(id);
+        if (c >= 12) completedLessons++;
+        else if (!foundIncomplete) {
+          nextLessonId = id;
+          foundIncomplete = true;
+        }
+      }
+      return {
+        learnedCount,
+        completedLessons,
+        percent: Math.round((learnedCount / 504) * 100),
+        nextLessonId
+      };
+    }
+
+    function renderProgressScreen() {
+      const stats = getStats();
+      document.getElementById('headerXp').textContent = toFaNum(state.xp);
+      document.getElementById('heroPercent').textContent = `${toFaNum(stats.percent)}%`;
+      document.getElementById('heroSub').textContent = `${toFaNum(stats.learnedCount)} از ۵۰۴ لغت یاد گرفته شده`;
+      document.getElementById('heroCompletedLessons').textContent = `${toFaNum(stats.completedLessons)} درس تکمیل‌شده`;
+      document.getElementById('heroBar').style.width = `${stats.percent}%`;
+
+      document.getElementById('statLearned').textContent = toFaNum(stats.learnedCount);
+      document.getElementById('statLessons').textContent = toFaNum(stats.completedLessons);
+      document.getElementById('statReviews').textContent = toFaNum(state.reviewCount);
+      document.getElementById('statXp').textContent = toFaNum(state.xp);
+
+      const continueId = getLessonLearnedCount(state.lastLessonId) < 12 ? state.lastLessonId : stats.nextLessonId;
+      const btnText = stats.learnedCount === 0
+        ? 'شروع یادگیری از درس ۱'
+        : (stats.learnedCount >= 504 ? 'مرور دوباره از درس ۱ 🎉' : `ادامه یادگیری از درس ${toFaNum(continueId)}`);
+      document.getElementById('continueStudyText').textContent = btnText;
+      document.getElementById('continueStudyBtn').onclick = () => openLessonStudy(continueId, 0);
+
+      const mapEl = document.getElementById('lessonMapGrid');
+      mapEl.innerHTML = '';
+      LESSONS.forEach(lesson => {
+        const c = getLessonLearnedCount(lesson.id);
+        const tile = document.createElement('button');
+        tile.className = 'map-tile' + (c >= 12 ? ' completed' : (c > 0 ? ' in-progress' : ''));
+        tile.innerHTML = `<span>${toFaNum(lesson.id)}</span><small>${toFaNum(c)}/۱۲</small>`;
+        tile.onclick = () => openLessonStudy(lesson.id, 0);
+        mapEl.appendChild(tile);
+      });
+    }
+
+    // =========================================================================
+    // TAB 2: LESSONS LIST & GLOBAL SEARCH
+    // =========================================================================
+    let lessonFilter = 'all';
+
+    document.getElementById('lessonFilters').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      lessonFilter = chip.dataset.filter;
+      document.querySelectorAll('#lessonFilters .chip').forEach(c => c.classList.toggle('active', c === chip));
+      renderLessonsCards();
+    });
+
+    const searchInput = document.getElementById('globalSearch');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchResultsWrap = document.getElementById('searchResultsWrap');
+    const lessonsListContainer = document.getElementById('lessonsListContainer');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('visible', q.length > 0);
+      if (!q) {
+        searchResultsWrap.style.display = 'none';
+        lessonsListContainer.style.display = 'block';
+        return;
+      }
+      lessonsListContainer.style.display = 'none';
+      searchResultsWrap.style.display = 'block';
+      renderSearchResults(q);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+      searchResultsWrap.style.display = 'none';
+      lessonsListContainer.style.display = 'block';
+    });
+
+    function renderSearchResults(q) {
+      const hits = [];
+      ALL_WORDS.forEach(item => {
+        const mainMatch =
+          item.w.toLowerCase().includes(q) ||
+          item.m.includes(q) ||
+          item.k.toLowerCase().includes(q) ||
+          item.p.includes(q);
+        const synMatch = (item.s || []).some(s =>
+          s.w.toLowerCase().includes(q) ||
+          s.m.includes(q) ||
+          s.k.toLowerCase().includes(q)
+        );
+        if (mainMatch || synMatch) hits.push(item);
+      });
+
+      if (!hits.length) {
+        searchResultsWrap.innerHTML = `<div class="empty-state">موردی برای «${escapeHtml(q)}» پیدا نشد.</div>`;
+        return;
+      }
+
+      searchResultsWrap.innerHTML = `<div style="font-size:12.5px; color:var(--text-light); margin-bottom:8px; font-weight:700;">${toFaNum(hits.length)} نتیجه پیدا شد:</div>`;
+      hits.slice(0, 60).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'search-result-item';
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:800; color:var(--primary); font-size:16px;" class="ltr">${escapeHtml(item.w)}</div>
+            <div style="font-size:13px; font-weight:700;">${escapeHtml(item.m)}</div>
+            <div style="font-size:11.5px; color:var(--key-text);">🔑 کد: ${escapeHtml(item.k)}</div>
+          </div>
+          <div style="text-align:left; flex-shrink:0;">
+            <span class="learned-tag ${state.learned[item.id] ? 'yes' : ''}">درس ${toFaNum(item.lessonId)}</span>
+          </div>
+        `;
+        div.onclick = () => openLessonStudy(item.lessonId, item.wordIdx);
+        searchResultsWrap.appendChild(div);
+      });
+    }
+
+    function renderLessonsScreen() {
+      if (searchInput.value.trim()) {
+        renderSearchResults(searchInput.value.trim().toLowerCase());
+      } else {
+        renderLessonsCards();
+      }
+    }
+
+    function renderLessonsCards() {
+      const wrap = document.getElementById('lessonsCardsWrap');
+      wrap.innerHTML = '';
+      let shown = 0;
+
+      LESSONS.forEach(lesson => {
+        const c = getLessonLearnedCount(lesson.id);
+        const isDone = c >= 12;
+        if (lessonFilter === 'done' && !isDone) return;
+        if (lessonFilter === 'todo' && isDone) return;
+        shown++;
+
+        const preview = lesson.words.slice(0, 4).map(w => w.w).join(' • ');
+        const pct = Math.round((c / 12) * 100);
+
+        const card = document.createElement('div');
+        card.className = 'lesson-card';
+        card.innerHTML = `
+          <div class="lesson-badge ${isDone ? 'done' : ''}">
+            <span>${toFaNum(lesson.id)}</span>
+          </div>
+          <div class="lesson-info">
+            <div class="lesson-title-row">
+              <span class="lesson-name">درس ${toFaNum(lesson.id)}</span>
+              <span class="lesson-count">${toFaNum(c)} از ۱۲ ${isDone ? '✅' : ''}</span>
+            </div>
+            <div class="lesson-preview ltr">${escapeHtml(preview)} ...</div>
+            <div class="mini-bar"><div class="mini-bar-fill ${isDone ? 'done' : ''}" style="width:${pct}%"></div></div>
+          </div>
+        `;
+        card.onclick = () => openLessonStudy(lesson.id, 0);
+        wrap.appendChild(card);
+      });
+
+      if (!shown) {
+        wrap.innerHTML = `<div class="empty-state">درسی در این فیلتر وجود ندارد.</div>`;
+      }
+    }
+
+    // =========================================================================
+    // SUB-SCREEN: STEP-BY-STEP WORD STUDY
+    // =========================================================================
+    let activeLessonId = 1;
+    let activeWordIdx = 0;
+
+    function openLessonStudy(lessonId, wordIdx = 0) {
+      activeLessonId = lessonId;
+      activeWordIdx = wordIdx;
+      state.lastLessonId = lessonId;
+      saveState();
+      renderStudyWord();
+      switchScreen('study', { tabName: 'lessons' });
+    }
+
+    function renderStudyWord() {
+      const lesson = LESSONS[activeLessonId - 1];
+      const word = lesson.words[activeWordIdx];
+      const key = `${activeLessonId}-${activeWordIdx}`;
+      const isLearned = !!state.learned[key];
+
+      document.getElementById('studyLessonTitle').textContent = `درس ${toFaNum(activeLessonId)} از ۴۲`;
+      document.getElementById('studyWordIndex').textContent = `کلمه ${toFaNum(activeWordIdx + 1)} از ۱۲`;
+
+      const badge = document.getElementById('studyLearnedBadge');
+      badge.textContent = isLearned ? 'یاد گرفته شده ✅' : 'در حال یادگیری';
+      badge.className = 'learned-tag' + (isLearned ? ' yes' : '');
+
+      document.getElementById('studyWordEn').textContent = word.w;
+      document.getElementById('studyWordPron').textContent = `تلفظ: ${word.p}`;
+      document.getElementById('studyWordMeaning').textContent = word.m;
+      document.getElementById('studyWordKey').textContent = word.k;
+
+      // Audio buttons
+      const normalBtn = document.getElementById('studySpeakNormal');
+      const slowBtn = document.getElementById('studySpeakSlow');
+      normalBtn.onclick = () => speakWord(word.w, false, normalBtn);
+      slowBtn.onclick = () => speakWord(word.w, true, slowBtn);
+
+      // Progress dots (1..12)
+      const dotsWrap = document.getElementById('studyDots');
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < 12; i++) {
+        const dot = document.createElement('div');
+        const dotLearned = !!state.learned[`${activeLessonId}-${i}`];
+        dot.className = 'study-dot' + (i === activeWordIdx ? ' current' : (dotLearned ? ' learned' : ''));
+        dot.title = lesson.words[i].w;
+        dot.onclick = () => {
+          activeWordIdx = i;
+          renderStudyWord();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        dotsWrap.appendChild(dot);
+      }
+
+      // Synonyms on the SAME screen
+      const syns = word.s || [];
+      document.getElementById('studySynCount').textContent = syns.length ? `${toFaNum(syns.length)} مترادف` : '';
+      const synWrap = document.getElementById('studySynonymsList');
+      synWrap.innerHTML = '';
+      if (!syns.length) {
+        synWrap.innerHTML = `<div style="font-size:13px; color:var(--text-light); text-align:center; padding:8px;">مترادفی برای این واژه در دفترچه ثبت نشده است.</div>`;
+      } else {
+        syns.forEach(s => {
+          const item = document.createElement('div');
+          item.className = 'syn-item';
+          item.innerHTML = `
+            <div class="syn-top">
+              <div class="syn-word ltr">${escapeHtml(s.w)}</div>
+              <div class="syn-audio-group">
+                <button class="mini-audio-btn" data-syn-audio="normal" title="تلفظ عادی">🔊</button>
+                <button class="mini-audio-btn" data-syn-audio="slow" title="تلفظ آهسته">🐢</button>
+              </div>
+            </div>
+            <div style="font-size:14px; font-weight:800; color:var(--text);">${escapeHtml(s.m)}</div>
+            <div class="syn-meta-grid">
+              <span class="syn-pill">🗣️ ${escapeHtml(s.p)}</span>
+              <span class="syn-pill key">🔑 کد: ${escapeHtml(s.k)}</span>
+            </div>
+          `;
+          const btnNorm = item.querySelector('[data-syn-audio="normal"]');
+          const btnSlow = item.querySelector('[data-syn-audio="slow"]');
+          btnNorm.onclick = () => speakWord(s.w, false, btnNorm);
+          btnSlow.onclick = () => speakWord(s.w, true, btnSlow);
+          synWrap.appendChild(item);
+        });
+      }
+
+      // Toggle Learned Button
+      const toggleBtn = document.getElementById('studyToggleLearnedBtn');
+      if (isLearned) {
+        toggleBtn.className = 'btn btn-success btn-block';
+        toggleBtn.textContent = '✅ یاد گرفته شده (برای برداشتن تیک لمس کنید)';
+      } else {
+        toggleBtn.className = 'btn btn-soft btn-block';
+        toggleBtn.textContent = '☑️ علامت‌گذاری به عنوان یادگرفته‌شده (+۱۰ امتیاز)';
+      }
+      toggleBtn.onclick = () => {
+        if (state.learned[key]) {
+          delete state.learned[key];
+          showToast('از لیست یادگرفته‌شده‌ها برداشته شد');
+        } else {
+          state.learned[key] = true;
+          state.xp += 10;
+          showToast('آفرین! +۱۰ امتیاز ذخیره شد ⭐');
+        }
+        saveState();
+        document.getElementById('headerXp').textContent = toFaNum(state.xp);
+        renderStudyWord();
+      };
+
+      // Prev / Next buttons
+      const prevBtn = document.getElementById('studyPrevBtn');
+      const nextBtn = document.getElementById('studyNextBtn');
+      prevBtn.disabled = activeWordIdx === 0;
+      prevBtn.style.opacity = activeWordIdx === 0 ? '0.45' : '1';
+      prevBtn.onclick = () => {
+        if (activeWordIdx > 0) {
+          activeWordIdx--;
+          renderStudyWord();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      if (activeWordIdx < 11) {
+        nextBtn.textContent = 'کلمه بعدی ←';
+        nextBtn.onclick = () => {
+          activeWordIdx++;
+          renderStudyWord();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      } else {
+        nextBtn.textContent = 'پایان درس 🎉';
+        nextBtn.onclick = () => showLessonCompleteModal();
+      }
+    }
+
+    document.getElementById('studyBackBtn').onclick = () => switchScreen('lessons');
+
+    document.getElementById('studyOverviewBtn').onclick = () => {
+      const lesson = LESSONS[activeLessonId - 1];
+      let rows = '';
+      lesson.words.forEach((w, idx) => {
+        const isL = !!state.learned[`${activeLessonId}-${idx}`];
+        rows += `
+          <div class="overview-word-row" data-jump-idx="${idx}">
+            <div>
+              <div style="font-weight:800; color:var(--primary);" class="ltr">${toFaNum(idx + 1)}. ${escapeHtml(w.w)}</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">${escapeHtml(w.m)} • 🔑 ${escapeHtml(w.k)}</div>
+            </div>
+            <div>${isL ? '✅' : '⬜'}</div>
+          </div>
+        `;
+      });
+
+      openModal(`
+        <div class="modal-title">
+          <span>📋 ۱۲ لغت درس ${toFaNum(activeLessonId)}</span>
+          <button class="btn btn-outline btn-sm" id="closeModalBtn">بستن</button>
+        </div>
+        <div>${rows}</div>
+      `);
+
+      document.getElementById('closeModalBtn').onclick = () => closeModal();
+      modalBox.querySelectorAll('[data-jump-idx]').forEach(row => {
+        row.onclick = () => {
+          activeWordIdx = Number(row.dataset.jumpIdx);
+          closeModal();
+          renderStudyWord();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+    };
+
+    function showLessonCompleteModal() {
+      const learnedInLesson = getLessonLearnedCount(activeLessonId);
+      const hasNext = activeLessonId < 42;
+      openModal(`
+        <div style="text-align:center; padding:8px 0;">
+          <div style="font-size:44px; margin-bottom:6px;">🎉</div>
+          <h3 style="margin:0 0 6px; font-size:18px;">درس ${toFaNum(activeLessonId)} به پایان رسید!</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin:0 0 16px;">
+            شما تا الان ${toFaNum(learnedInLesson)} از ۱۲ لغت این درس را علامت یادگیری زده‌اید.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            ${learnedInLesson < 12 ? `<button class="btn btn-success btn-block" id="markAllLessonBtn">✅ علامت‌گذاری هر ۱۲ لغت به عنوان یادگرفته‌شده</button>` : ''}
+            <button class="btn btn-primary btn-block" id="quizThisLessonBtn">🧠 آزمون سریع همین درس</button>
+            ${hasNext ? `<button class="btn btn-soft btn-block" id="goNextLessonBtn">➡️ رفتن به درس ${toFaNum(activeLessonId + 1)}</button>` : ''}
+            <button class="btn btn-outline btn-block" id="backLessonsModalBtn">بازگشت به فهرست درس‌ها</button>
+          </div>
+        </div>
+      `);
+
+      const markAllBtn = document.getElementById('markAllLessonBtn');
+      if (markAllBtn) {
+        markAllBtn.onclick = () => {
+          let added = 0;
+          for (let i = 0; i < 12; i++) {
+            const k = `${activeLessonId}-${i}`;
+            if (!state.learned[k]) { state.learned[k] = true; added++; }
+          }
+          state.xp += added * 10;
+          saveState();
+          document.getElementById('headerXp').textContent = toFaNum(state.xp);
+          showToast(`هر ۱۲ لغت درس ${toFaNum(activeLessonId)} ثبت شد! 🏆`);
+          closeModal();
+          renderStudyWord();
+        };
+      }
+
+      document.getElementById('quizThisLessonBtn').onclick = () => {
+        state.selectedReviewLessons = [activeLessonId];
+        saveState();
+        closeModal();
+        startQuiz('mixed');
+      };
+
+      const nextBtn = document.getElementById('goNextLessonBtn');
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          closeModal();
+          openLessonStudy(activeLessonId + 1, 0);
+        };
+      }
+
+      document.getElementById('backLessonsModalBtn').onclick = () => {
+        closeModal();
+        switchScreen('lessons');
+      };
+    }
+
+    // =========================================================================
+    // TAB 3: REVIEW & GAMES SETUP + LESSON SELECTOR
+    // =========================================================================
+    function renderReviewSetup() {
+      const grid = document.getElementById('reviewLessonSelector');
+      grid.innerHTML = '';
+      const selSet = new Set(state.selectedReviewLessons);
+
+      for (let i = 1; i <= 42; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'sel-pill' + (selSet.has(i) ? ' selected' : '');
+        btn.textContent = toFaNum(i);
+        btn.onclick = () => {
+          if (selSet.has(i)) selSet.delete(i);
+          else selSet.add(i);
+          state.selectedReviewLessons = Array.from(selSet).sort((a, b) => a - b);
+          saveState();
+          renderReviewSetup();
+        };
+        grid.appendChild(btn);
+      }
+
+      const pool = buildSelectedPool(document.getElementById('includeSynonymsCheck').checked);
+      const badge = document.getElementById('selectedSummaryBadge');
+      if (!state.selectedReviewLessons.length) {
+        badge.textContent = 'هیچ درسی انتخاب نشده';
+      } else {
+        badge.textContent = `${toFaNum(state.selectedReviewLessons.length)} درس (${toFaNum(pool.length)} واژه)`;
+      }
+    }
+
+    document.getElementById('includeSynonymsCheck').addEventListener('change', renderReviewSetup);
+
+    document.getElementById('selAllBtn').onclick = () => {
+      state.selectedReviewLessons = Array.from({ length: 42 }, (_, i) => i + 1);
+      saveState();
+      renderReviewSetup();
+    };
+
+    document.getElementById('selLearnedBtn').onclick = () => {
+      const list = [];
+      for (let i = 1; i <= 42; i++) {
+        if (getLessonLearnedCount(i) > 0) list.push(i);
+      }
+      if (!list.length) {
+        showToast('هنوز درسی را علامت یادگیری نزده‌اید؛ درس ۱ انتخاب شد.');
+        state.selectedReviewLessons = [1];
+      } else {
+        state.selectedReviewLessons = list;
+      }
+      saveState();
+      renderReviewSetup();
+    };
+
+    document.getElementById('selRange1Btn').onclick = () => {
+      state.selectedReviewLessons = [1,2,3,4,5,6,7,8,9,10];
+      saveState();
+      renderReviewSetup();
+    };
+
+    document.getElementById('selRange2Btn').onclick = () => {
+      state.selectedReviewLessons = [11,12,13,14,15,16,17,18,19,20];
+      saveState();
+      renderReviewSetup();
+    };
+
+    document.getElementById('selClearBtn').onclick = () => {
+      state.selectedReviewLessons = [];
+      saveState();
+      renderReviewSetup();
+    };
+
+    function buildSelectedPool(includeSyns) {
+      const pool = [];
+      const seen = new Set();
+      state.selectedReviewLessons.forEach(lessonId => {
+        const lesson = LESSONS[lessonId - 1];
+        if (!lesson) return;
+        lesson.words.forEach((w, idx) => {
+          const key = `m:${w.w.toLowerCase()}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            pool.push({
+              w: w.w, p: w.p, m: w.m, k: w.k, s: w.s || [],
+              lessonId, isSyn: false, learnKey: `${lessonId}-${idx}`
+            });
+          }
+          if (includeSyns && w.s) {
+            w.s.forEach(syn => {
+              const sk = `s:${syn.w.toLowerCase()}`;
+              if (!seen.has(sk)) {
+                seen.add(sk);
+                pool.push({
+                  w: syn.w, p: syn.p, m: syn.m, k: syn.k, s: [{ w: w.w, p: w.p, m: w.m, k: w.k }],
+                  lessonId, isSyn: true, learnKey: null
+                });
+              }
+            });
+          }
+        });
+      });
+      return pool;
+    }
+
+    document.querySelectorAll('.mode-card').forEach(btn => {
+      btn.addEventListener('click', () => startQuiz(btn.dataset.mode));
+    });
+
+    // =========================================================================
+    // QUIZ & GAMES ENGINE (MIXED, MATCHING, FLASHCARDS, LISTENING)
+    // =========================================================================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let quizSession = null;
+
+    function startQuiz(mode, customItems = null) {
+      if (!customItems && !state.selectedReviewLessons.length) {
+        showToast('لطفاً ابتدا حداقل یک درس را انتخاب کنید!');
+        return;
+      }
+
+      const includeSyns = document.getElementById('includeSynonymsCheck').checked;
+      const desiredCount = Number(document.getElementById('quizCountSelect').value) || 15;
+      const pool = customItems || buildSelectedPool(includeSyns);
+
+      if (pool.length < 4) {
+        showToast('حداقل ۴ واژه برای شروع تمرین لازم است.');
+        return;
+      }
+
+      const items = shuffle(pool).slice(0, Math.min(desiredCount, pool.length));
+      const modeNames = {
+        mixed: '🧠 آزمون درهم هوشمند',
+        match: '🧩 بازی وصل کردنی',
+        flashcard: '🃏 فلش‌کارت کدینگ',
+        listening: '🎧 آزمون شنیداری'
+      };
+
+      quizSession = {
+        mode,
+        title: modeNames[mode] || 'مرور',
+        pool,
+        items,
+        index: 0,
+        score: 0,
+        streak: 0,
+        correct: 0,
+        wrong: 0,
+        mistakes: [],
+        answered: false,
+        // For matching game
+        matchRound: 0,
+        matchRoundsTotal: Math.ceil(items.length / 5),
+        // For flashcards
+        flipped: false,
+        hintShown: false
+      };
+
+      document.getElementById('quizHeaderTitle').textContent = quizSession.title;
+      switchScreen('quiz', { tabName: 'review' });
+      renderCurrentQuizStep();
+    }
+
+    document.getElementById('quizExitBtn').onclick = () => {
+      stopAllAudio();
+      switchScreen('review');
+    };
+
+    function updateQuizHeader(progressRatio) {
+      document.getElementById('quizProgressFill').style.width = `${Math.min(100, Math.round(progressRatio * 100))}%`;
+      document.getElementById('quizScoreBadge').textContent = `امتیاز: ${toFaNum(quizSession.score)}`;
+    }
+
+    function renderCurrentQuizStep() {
+      const s = quizSession;
+      if (!s) return;
+
+      if (s.mode === 'mixed' || s.mode === 'listening') {
+        if (s.index >= s.items.length) return finishQuiz();
+        renderChoiceQuestion();
+      } else if (s.mode === 'match') {
+        if (s.matchRound >= s.matchRoundsTotal) return finishQuiz();
+        renderMatchRound();
+      } else if (s.mode === 'flashcard') {
+        if (s.index >= s.items.length) return finishQuiz();
+        renderFlashcardStep();
+      }
+    }
+
+    function pickDistractors(target, count, field) {
+      const others = shuffle(quizSession.pool.filter(x => x.w !== target.w && x[field] !== target[field]));
+      const fallback = others.length < count
+        ? shuffle(ALL_WORDS.filter(x => x.w !== target.w && x[field] !== target[field]))
+        : [];
+      const combined = [...others, ...fallback];
+      const unique = [];
+      const usedVals = new Set([target[field]]);
+      for (const item of combined) {
+        if (!usedVals.has(item[field])) {
+          usedVals.add(item[field]);
+          unique.push(item);
+        }
+        if (unique.length >= count) break;
+      }
+      return unique;
+    }
+
+    function renderChoiceQuestion() {
+      const s = quizSession;
+      const item = s.items[s.index];
+      s.answered = false;
+      updateQuizHeader(s.index / s.items.length);
+
+      let qType = 'en2fa';
+      if (s.mode === 'listening') {
+        qType = 'listen';
+      } else {
+        const types = ['en2fa', 'fa2en'];
+        if (item.k && !['ریشه یابی', 'دخیل', 'هم آوایی', 'دخیل در فارسی'].includes(item.k)) {
+          types.push('key2en');
+        }
+        if (item.s && item.s.length) {
+          types.push('syn2en');
+        }
+        qType = types[Math.floor(Math.random() * types.length)];
+      }
+
+      let badgeText = '';
+      let promptHtml = '';
+      let answerField = 'm';
+      let isOptionLtr = false;
+
+      if (qType === 'en2fa') {
+        badgeText = `سوال ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • معنی لغت چیست؟`;
+        promptHtml = `
+          <div class="quiz-prompt ltr" style="color:var(--primary);">${escapeHtml(item.w)}</div>
+          <div style="margin-top:8px;">
+            <button class="btn btn-soft btn-sm" id="qSpeakBtn">🔊 پخش تلفظ</button>
+          </div>
+        `;
+        answerField = 'm';
+      } else if (qType === 'fa2en') {
+        badgeText = `سوال ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • معادل انگلیسی کدام است؟`;
+        promptHtml = `<div class="quiz-prompt">${escapeHtml(item.m)}</div>`;
+        answerField = 'w';
+        isOptionLtr = true;
+      } else if (qType === 'key2en') {
+        badgeText = `سوال ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • این کد حفظی مربوط به کدام لغت است؟`;
+        promptHtml = `
+          <div style="font-size:13px; color:var(--key-text); font-weight:800;">🔑 کد حفظی:</div>
+          <div class="quiz-prompt" style="color:var(--key-text);">${escapeHtml(item.k)}</div>
+          <div style="font-size:13px; color:var(--text-muted);">معنی: ${escapeHtml(item.m)}</div>
+        `;
+        answerField = 'w';
+        isOptionLtr = true;
+      } else if (qType === 'syn2en') {
+        const syn = item.s[0];
+        badgeText = `سوال ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • مترادف این واژه کدام است؟`;
+        promptHtml = `
+          <div class="quiz-prompt ltr" style="color:var(--primary);">${escapeHtml(syn.w)}</div>
+          <div style="font-size:13px; color:var(--text-muted);">(${escapeHtml(syn.m)})</div>
+        `;
+        answerField = 'w';
+        isOptionLtr = true;
+      } else if (qType === 'listen') {
+        badgeText = `سوال ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • گوش بده و معنی درست را انتخاب کن`;
+        promptHtml = `
+          <div style="display:flex; justify-content:center; gap:10px; margin:14px 0 6px;">
+            <button class="audio-btn" id="qSpeakBtn">🔊 پخش صدا</button>
+            <button class="audio-btn slow" id="qSpeakSlowBtn">🐢 پخش آهسته</button>
+          </div>
+          <div style="font-size:12px; color:var(--text-light);">درس ${toFaNum(item.lessonId)}</div>
+        `;
+        answerField = 'm';
+      }
+
+      const distractors = pickDistractors(item, 3, answerField);
+      const options = shuffle([item, ...distractors]);
+
+      const body = document.getElementById('quizBody');
+      body.innerHTML = `
+        <div class="quiz-q-card">
+          <div class="quiz-badge">${badgeText} ${s.streak >= 2 ? `• 🔥 ${toFaNum(s.streak)}` : ''}</div>
+          ${promptHtml}
+        </div>
+        <div class="quiz-options" id="quizOptionsWrap"></div>
+        <div class="feedback-banner" id="quizFeedback"></div>
+        <button class="btn btn-primary btn-block" id="quizNextBtn" style="display:none; margin-top:12px;">سوال بعدی ←</button>
+      `;
+
+      const qSpeak = document.getElementById('qSpeakBtn');
+      if (qSpeak) qSpeak.onclick = () => speakWord(item.w, false, qSpeak);
+      const qSpeakSlow = document.getElementById('qSpeakSlowBtn');
+      if (qSpeakSlow) qSpeakSlow.onclick = () => speakWord(item.w, true, qSpeakSlow);
+
+      if (qType === 'listen') {
+        setTimeout(() => speakWord(item.w, false, qSpeak), 250);
+      }
+
+      const optWrap = document.getElementById('quizOptionsWrap');
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt' + (isOptionLtr ? ' ltr' : '');
+        btn.textContent = opt[answerField];
+        btn.onclick = () => {
+          if (s.answered) return;
+          s.answered = true;
+          const isCorrect = opt.w === item.w;
+          const allBtns = optWrap.querySelectorAll('.quiz-opt');
+          allBtns.forEach(b => {
+            if (b.textContent === item[answerField]) b.classList.add('correct');
+          });
+          const fb = document.getElementById('quizFeedback');
+          if (isCorrect) {
+            s.correct++;
+            s.streak++;
+            s.score += 10 + Math.min(10, s.streak * 2);
+            fb.className = 'feedback-banner show ok';
+            fb.innerHTML = `✅ آفرین! <strong>${escapeHtml(item.w)}</strong> = ${escapeHtml(item.m)} (🔑 کد: ${escapeHtml(item.k)})`;
+          } else {
+            btn.classList.add('wrong');
+            s.wrong++;
+            s.streak = 0;
+            if (!s.mistakes.some(m => m.w === item.w)) s.mistakes.push(item);
+            fb.className = 'feedback-banner show err';
+            fb.innerHTML = `❌ پاسخ درست: <strong>${escapeHtml(item.w)}</strong> = ${escapeHtml(item.m)} (تلفظ: ${escapeHtml(item.p)} • 🔑 کد: ${escapeHtml(item.k)})`;
+          }
+          speakWord(item.w, false);
+          updateQuizHeader((s.index + 1) / s.items.length);
+          const nextBtn = document.getElementById('quizNextBtn');
+          nextBtn.style.display = 'flex';
+          nextBtn.textContent = s.index + 1 < s.items.length ? 'سوال بعدی ←' : 'مشاهده نتیجه 🎉';
+          nextBtn.onclick = () => {
+            s.index++;
+            renderCurrentQuizStep();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+        };
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function renderMatchRound() {
+      const s = quizSession;
+      const start = s.matchRound * 5;
+      const roundItems = s.items.slice(start, start + 5);
+      updateQuizHeader(s.matchRound / s.matchRoundsTotal);
+
+      const leftList = shuffle(roundItems);
+      const rightList = shuffle(roundItems);
+      let selEn = null;
+      let selFa = null;
+      let matchedCount = 0;
+
+      const body = document.getElementById('quizBody');
+      body.innerHTML = `
+        <div class="card" style="text-align:center; padding:12px;">
+          <div style="font-weight:800; font-size:14px; color:var(--primary);">راند ${toFaNum(s.matchRound + 1)} از ${toFaNum(s.matchRoundsTotal)}</div>
+          <div style="font-size:12px; color:var(--text-muted);">یک لغت انگلیسی و معنی فارسی همتای آن را لمس کن</div>
+        </div>
+        <div class="match-board">
+          <div class="match-col" id="matchColEn"></div>
+          <div class="match-col" id="matchColFa"></div>
+        </div>
+      `;
+
+      const colEn = document.getElementById('matchColEn');
+      const colFa = document.getElementById('matchColFa');
+
+      function checkPair() {
+        if (!selEn || !selFa) return;
+        const enBtn = selEn;
+        const faBtn = selFa;
+        selEn = null;
+        selFa = null;
+
+        if (enBtn.dataset.word === faBtn.dataset.word) {
+          enBtn.classList.remove('selected');
+          faBtn.classList.remove('selected');
+          enBtn.classList.add('matched');
+          faBtn.classList.add('matched');
+          matchedCount++;
+          s.correct++;
+          s.score += 12;
+          updateQuizHeader((s.matchRound + matchedCount / roundItems.length) / s.matchRoundsTotal);
+          if (matchedCount >= roundItems.length) {
+            setTimeout(() => {
+              s.matchRound++;
+              renderCurrentQuizStep();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 450);
+          }
+        } else {
+          s.wrong++;
+          const origItem = roundItems.find(x => x.w === enBtn.dataset.word);
+          if (origItem && !s.mistakes.some(m => m.w === origItem.w)) s.mistakes.push(origItem);
+          enBtn.classList.remove('selected');
+          faBtn.classList.remove('selected');
+          enBtn.classList.add('wrong-shake');
+          faBtn.classList.add('wrong-shake');
+          setTimeout(() => {
+            enBtn.classList.remove('wrong-shake');
+            faBtn.classList.remove('wrong-shake');
+          }, 360);
+        }
+      }
+
+      leftList.forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'match-tile ltr';
+        b.dataset.word = item.w;
+        b.textContent = item.w;
+        b.onclick = () => {
+          speakWord(item.w, false);
+          if (selEn) selEn.classList.remove('selected');
+          selEn = b;
+          b.classList.add('selected');
+          checkPair();
+        };
+        colEn.appendChild(b);
+      });
+
+      rightList.forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'match-tile';
+        b.dataset.word = item.w;
+        b.textContent = item.m;
+        b.onclick = () => {
+          if (selFa) selFa.classList.remove('selected');
+          selFa = b;
+          b.classList.add('selected');
+          checkPair();
+        };
+        colFa.appendChild(b);
+      });
+    }
+
+    function renderFlashcardStep() {
+      const s = quizSession;
+      const item = s.items[s.index];
+      s.flipped = false;
+      s.hintShown = false;
+      updateQuizHeader(s.index / s.items.length);
+
+      const body = document.getElementById('quizBody');
+      function drawCard() {
+        const synsHtml = (item.s || []).length
+          ? `<div style="margin-top:10px; font-size:12.5px; color:var(--text-muted);">مترادف: ${item.s.map(x => `<strong class="ltr">${escapeHtml(x.w)}</strong> (${escapeHtml(x.m)})`).join('، ')}</div>`
+          : '';
+
+        body.innerHTML = `
+          <div style="text-align:center; font-size:12.5px; color:var(--text-light); font-weight:700; margin-bottom:10px;">
+            کارت ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • برای برگرداندن کارت را لمس کن
+          </div>
+          <div class="flashcard" id="fcBox">
+            ${!s.flipped ? `
+              <div class="quiz-badge">درس ${toFaNum(item.lessonId)}</div>
+              <div class="english-word ltr" style="font-size:34px;">${escapeHtml(item.w)}</div>
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <button class="btn btn-soft btn-sm" id="fcSpeakBtn">🔊 تلفظ</button>
+                <button class="btn btn-outline btn-sm" id="fcHintBtn">🔑 راهنمای کد</button>
+              </div>
+              ${s.hintShown ? `<div class="flashcard-hint">🔑 کد حفظی: ${escapeHtml(item.k)}</div>` : ''}
+              <div style="margin-top:18px; font-size:12px; color:var(--text-light);">👆 لمس برای نمایش معنی</div>
+            ` : `
+              <div class="english-word ltr" style="font-size:26px;">${escapeHtml(item.w)}</div>
+              <div class="persian-pron" style="margin-bottom:10px;">${escapeHtml(item.p)}</div>
+              <div style="font-size:22px; font-weight:900; margin-bottom:10px;">${escapeHtml(item.m)}</div>
+              <div class="flashcard-hint">🔑 کد حفظی: ${escapeHtml(item.k)}</div>
+              ${synsHtml}
+            `}
+          </div>
+          <div class="study-nav-row">
+            <button class="btn btn-danger" id="fcAgainBtn">🔄 دوباره بپرس</button>
+            <button class="btn btn-success" id="fcKnownBtn">✅ بلد بودم</button>
+          </div>
+        `;
+
+        document.getElementById('fcBox').onclick = (e) => {
+          if (e.target.closest('button')) return;
+          s.flipped = !s.flipped;
+          drawCard();
+        };
+
+        const spBtn = document.getElementById('fcSpeakBtn');
+        if (spBtn) spBtn.onclick = (e) => { e.stopPropagation(); speakWord(item.w, false, spBtn); };
+
+        const hBtn = document.getElementById('fcHintBtn');
+        if (hBtn) hBtn.onclick = (e) => { e.stopPropagation(); s.hintShown = true; drawCard(); };
+
+        document.getElementById('fcAgainBtn').onclick = () => {
+          s.wrong++;
+          if (!s.mistakes.some(m => m.w === item.w)) s.mistakes.push(item);
+          s.index++;
+          renderCurrentQuizStep();
+        };
+
+        document.getElementById('fcKnownBtn').onclick = () => {
+          s.correct++;
+          s.score += 10;
+          if (item.learnKey && !state.learned[item.learnKey]) {
+            state.learned[item.learnKey] = true;
+          }
+          s.index++;
+          renderCurrentQuizStep();
+        };
+      }
+      drawCard();
+    }
+
+    function finishQuiz() {
+      const s = quizSession;
+      updateQuizHeader(1);
+      state.reviewCount++;
+      state.xp += s.score;
+      saveState();
+      document.getElementById('headerXp').textContent = toFaNum(state.xp);
+
+      const totalAttempts = s.correct + s.wrong;
+      const acc = totalAttempts ? Math.round((s.correct / totalAttempts) * 100) : 100;
+
+      let mistakesHtml = '';
+      if (s.mistakes.length) {
+        mistakesHtml = `
+          <div class="card" style="text-align:right; margin-top:14px;">
+            <div class="section-title"><span>📌 لغات نیازمند مرور بیشتر (${toFaNum(s.mistakes.length)})</span></div>
+            ${s.mistakes.map(m => `
+              <div class="syn-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-weight:800; color:var(--primary);" class="ltr">${escapeHtml(m.w)}</div>
+                  <div style="font-size:13px; font-weight:700;">${escapeHtml(m.m)}</div>
+                  <div style="font-size:11.5px; color:var(--key-text);">🔑 کد: ${escapeHtml(m.k)} • 🗣️ ${escapeHtml(m.p)}</div>
+                </div>
+                <button class="mini-audio-btn" onclick="speakWord('${escapeJs(m.w)}', false, this)">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      document.getElementById('quizBody').innerHTML = `
+        <div class="card" style="text-align:center; padding:24px 16px;">
+          <div style="font-size:52px; margin-bottom:6px;">${acc >= 80 ? '🏆' : (acc >= 50 ? '👏' : '💪')}</div>
+          <h2 style="margin:0 0 6px; font-size:20px;">مرور با موفقیت تمام شد!</h2>
+          <p style="font-size:13.5px; color:var(--text-muted); margin:0 0 16px;">
+            دقت پاسخ‌دهی: <strong>${toFaNum(acc)}%</strong> • امتیاز کسب‌شده: <strong>+${toFaNum(s.score)} XP</strong>
+          </p>
+          <div class="stats-grid" style="margin-bottom:16px;">
+            <div class="stat-card">
+              <div class="stat-value" style="color:var(--success);">${toFaNum(s.correct)}</div>
+              <div class="stat-name">پاسخ درست</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" style="color:var(--danger);">${toFaNum(s.wrong)}</div>
+              <div class="stat-name">نیازمند مرور</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            ${s.mistakes.length >= 4 ? `<button class="btn btn-primary btn-block" id="retryMistakesBtn">🔄 مرور دوباره اشتباهات</button>` : ''}
+            <button class="btn btn-soft btn-block" id="playAgainBtn">🎮 شروع مجدد همین تمرین</button>
+            <button class="btn btn-outline btn-block" id="backReviewMenuBtn">بازگشت به منوی مرور</button>
+          </div>
+        </div>
+        ${mistakesHtml}
+      `;
+
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      if (retryBtn) retryBtn.onclick = () => startQuiz(s.mode, s.mistakes);
+      document.getElementById('playAgainBtn').onclick = () => startQuiz(s.mode);
+      document.getElementById('backReviewMenuBtn').onclick = () => switchScreen('review');
+    }
+
+    // =========================================================================
+    // TAB 4: SETTINGS, NETWORK STATUS, PWA INSTALL & BACKUP/RESTORE
+    // =========================================================================
+    function updateNetworkBadge() {
+      const badge = document.getElementById('netStatusBadge');
+      if (!badge) return;
+      if (navigator.onLine) {
+        badge.className = 'net-badge online';
+        badge.textContent = '● آنلاین — تلفظ طبیعی فعال';
+      } else {
+        badge.className = 'net-badge offline';
+        badge.textContent = '● آفلاین — حالت بدون اینترنت';
+      }
+    }
+    window.addEventListener('online', updateNetworkBadge);
+    window.addEventListener('offline', updateNetworkBadge);
+
+    function applyDarkMode() {
+      document.body.classList.toggle('dark', !!state.settings.dark);
+      document.getElementById('darkToggleHeader').textContent = state.settings.dark ? '☀️' : '🌙';
+      const cb = document.getElementById('darkModeCheckbox');
+      if (cb) cb.checked = !!state.settings.dark;
+    }
+
+    document.getElementById('darkToggleHeader').onclick = () => {
+      state.settings.dark = !state.settings.dark;
+      saveState();
+      applyDarkMode();
+    };
+
+    document.getElementById('darkModeCheckbox').onchange = (e) => {
+      state.settings.dark = e.target.checked;
+      saveState();
+      applyDarkMode();
+    };
+
+    function renderSettingsScreen() {
+      updateNetworkBadge();
+      document.getElementById('audioModeSelect').value = state.settings.audioMode;
+      document.getElementById('accentSelect').value = state.settings.accent;
+      document.getElementById('darkModeCheckbox').checked = !!state.settings.dark;
+    }
+
+    document.getElementById('audioModeSelect').onchange = (e) => {
+      state.settings.audioMode = e.target.value;
+      saveState();
+      showToast('تنظیمات پخش صدا ذخیره شد');
+    };
+
+    document.getElementById('accentSelect').onchange = (e) => {
+      state.settings.accent = e.target.value;
+      audioUrlCache.clear();
+      saveState();
+      showToast('لهجه تلفظ تغییر کرد');
+    };
+
+    document.getElementById('testAudioNormalBtn').onclick = function () {
+      speakWord('extraordinary', false, this);
+    };
+
+    document.getElementById('testAudioSlowBtn').onclick = function () {
+      speakWord('extraordinary', true, this);
+    };
+
+    // PWA Install Prompt
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('pwaInstallBox').style.display = 'block';
+    });
+
+    document.getElementById('pwaInstallBtn').onclick = async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('اپلیکیشن با موفقیت نصب شد! 🎉');
+        document.getElementById('pwaInstallBox').style.display = 'none';
+      }
+      deferredInstallPrompt = null;
+    };
+
+    // Backup & Restore (File + Copy/Paste Text like CourseTime)
+    function makeBackupString() {
+      return JSON.stringify({
+        app: 'coding504-pwa',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: state
+      }, null, 2);
+    }
+
+    function applyImportedData(rawText) {
+      try {
+        const parsed = JSON.parse(rawText.trim());
+        const incoming = parsed.data ? parsed.data : parsed;
+        if (!incoming || typeof incoming !== 'object' || !incoming.learned) {
+          throw new Error('invalid');
+        }
+        const def = defaultState();
+        state = {
+          ...def,
+          ...incoming,
+          settings: { ...def.settings, ...(incoming.settings || {}) }
+        };
+        saveState();
+        applyDarkMode();
+        renderProgressScreen();
+        renderSettingsScreen();
+        showToast('اطلاعات با موفقیت بازیابی شد! ✅');
+        return true;
+      } catch (e) {
+        showToast('فرمت فایل یا متن پشتیبان معتبر نیست ❌');
+        return false;
+      }
+    }
+
+    document.getElementById('exportFileBtn').onclick = () => {
+      const blob = new Blob([makeBackupString()], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `504-coding-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('فایل پشتیبان دانلود شد ⬇️');
+    };
+
+    const importFileInput = document.getElementById('importFileInput');
+    document.getElementById('importFileBtn').onclick = () => importFileInput.click();
+    importFileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => applyImportedData(reader.result);
+      reader.readAsText(file, 'utf-8');
+      importFileInput.value = '';
+    };
+
+    document.getElementById('copyBackupBtn').onclick = async () => {
+      const txt = makeBackupString();
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('متن پشتیبان در حافظه کپی شد 📋');
+      } catch (e) {
+        openModal(`
+          <div class="modal-title"><span>📋 متن پشتیبان</span></div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin:0;">متن زیر را کامل انتخاب و کپی کنید:</p>
+          <textarea class="modal-textarea" readonly id="copyFallbackArea">${escapeHtml(txt)}</textarea>
+          <div class="modal-actions">
+            <button class="btn btn-primary btn-sm" id="selectCopyBtn">انتخاب همه</button>
+            <button class="btn btn-outline btn-sm" id="closeCopyBtn">بستن</button>
+          </div>
+        `);
+        document.getElementById('selectCopyBtn').onclick = () => {
+          const area = document.getElementById('copyFallbackArea');
+          area.select();
+          document.execCommand('copy');
+          showToast('کپی شد ✅');
+        };
+        document.getElementById('closeCopyBtn').onclick = () => closeModal();
+      }
+    };
+
+    document.getElementById('pasteBackupBtn').onclick = () => {
+      openModal(`
+        <div class="modal-title"><span>📝 بازیابی از متن پشتیبان</span></div>
+        <p style="font-size:12.5px; color:var(--text-muted); margin:0;">متن JSON پشتیبان را در کادر زیر پیست (Paste) کنید:</p>
+        <textarea class="modal-textarea" id="pasteInputArea" placeholder='{"app":"coding504-pwa",...}'></textarea>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" id="cancelPasteBtn">انصراف</button>
+          <button class="btn btn-primary btn-sm" id="confirmPasteBtn">بازیابی اطلاعات</button>
+        </div>
+      `);
+      document.getElementById('cancelPasteBtn').onclick = () => closeModal();
+      document.getElementById('confirmPasteBtn').onclick = () => {
+        const val = document.getElementById('pasteInputArea').value;
+        if (applyImportedData(val)) closeModal();
+      };
+    };
+
+    document.getElementById('resetProgressBtn').onclick = () => {
+      openModal(`
+        <div class="modal-title" style="color:var(--danger);"><span>⚠️ پاک کردن کامل پیشرفت</span></div>
+        <p style="font-size:13.5px; color:var(--text-muted); margin:0 0 12px;">
+          آیا مطمئن هستید؟ تمام کلمات یادگرفته‌شده، تعداد مرورها و امتیازات شما پاک می‌شود. پیشنهاد می‌کنیم قبل از حذف، یک پشتیبان بگیرید.
+        </p>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" id="cancelResetBtn">انصراف</button>
+          <button class="btn btn-danger btn-sm" id="confirmResetBtn">بله، پاک شود</button>
+        </div>
+      `);
+      document.getElementById('cancelResetBtn').onclick = () => closeModal();
+      document.getElementById('confirmResetBtn').onclick = () => {
+        const keepSettings = { ...state.settings };
+        state = defaultState();
+        state.settings = keepSettings;
+        saveState();
+        closeModal();
+        renderProgressScreen();
+        showToast('کل پیشرفت ریست شد');
+      };
+    };
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // =========================================================================
+    // INIT & SERVICE WORKER REGISTRATION
+    // =========================================================================
+    applyDarkMode();
+    updateNetworkBadge();
+    renderProgressScreen();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

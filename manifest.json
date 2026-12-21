@@ -1,0 +1,27 @@
+{
+  "name": "۵۰۴ با کدینگ",
+  "short_name": "۵۰۴ کدینگ",
+  "description": "اپلیکیشن آموزش و مرور لغات ۵۰۴ واژه همراه با کدینگ حفظی، مترادف‌ها، تلفظ هوشمند و بازی‌های تمرینی",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "theme_color": "#1d4ed8",
+  "background_color": "#f0f7ff",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
