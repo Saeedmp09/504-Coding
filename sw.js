@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coding504-v1.0.0';
+const CACHE_NAME = 'coding504-v1.1.0';
 const APP_SHELL = [
   './',
   './index.html',
@@ -30,15 +30,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-
-  // Skip external audio & dictionary APIs so offline fallback is instant
-  if (
-    url.hostname.includes('dictionaryapi.dev') ||
-    url.hostname.includes('youdao.com') ||
-    url.hostname.includes('translate.google')
-  ) {
-    return;
-  }
 
   // Cache Google Fonts (Vazirmatn) for offline Persian typography
   if (

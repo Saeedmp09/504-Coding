@@ -1248,24 +1248,16 @@
       margin-top: 2px;
     }
 
-    .net-badge {
+    .offline-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 5px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-    }
-
-    .net-badge.online {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .net-badge.offline {
-      background: var(--key-bg);
-      color: var(--key-text);
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
     .switch {
@@ -1670,7 +1662,7 @@
           <div class="mode-icon">🧠</div>
           <div>
             <div class="mode-title">آزمون درهم هوشمند</div>
-            <div class="mode-desc">ترکیب پرسش‌های معنی، لغت انگلیسی، تشخیص از روی کد حفظی و مترادف‌ها با امتیاز و ردیف پاسخ درست</div>
+            <div class="mode-desc">ترکیب پرسش‌های معنی فارسی، معادل انگلیسی و مترادف‌ها (با نمایش کد حفظی در پاسخ برای تثبیت بهتر)</div>
           </div>
         </button>
 
@@ -1678,7 +1670,7 @@
           <div class="mode-icon">🧩</div>
           <div>
             <div class="mode-title">بازی وصل کردنی (جفت‌سازی لغات)</div>
-            <div class="mode-desc">هر لغت انگلیسی را به معنی فارسی درستش وصل کن؛ در راندهای ۵ تایی پرهیجان</div>
+            <div class="mode-desc">هر لغت انگلیسی را به معنی فارسی درستش وصل کن؛ در راندهای ۵ تایی بدون تداخل هم‌معنی‌ها</div>
           </div>
         </button>
 
@@ -1686,7 +1678,7 @@
           <div class="mode-icon">🃏</div>
           <div>
             <div class="mode-title">فلش‌کارت کدینگ</div>
-            <div class="mode-desc">مرور سریع با کارت‌های دوطرفه، راهنمای کد حفظی، پخش صدا و تفکیک کلمات نیازمند مرور دوباره</div>
+            <div class="mode-desc">مرور سریع با کارت‌های دوطرفه، راهنمای کد حفظی، پخش فوری صدا و تفکیک کلمات نیازمند مرور دوباره</div>
           </div>
         </button>
 
@@ -1694,7 +1686,7 @@
           <div class="mode-icon">🎧</div>
           <div>
             <div class="mode-title">آزمون شنیداری (تقویت گوش)</div>
-            <div class="mode-desc">تلفظ لغت پخش می‌شود (عادی و آهسته) و باید معنی یا لغت درست را تشخیص دهی</div>
+            <div class="mode-desc">تلفظ لغت به‌صورت فوری پخش می‌شود (عادی و آهسته) و باید معنی درست را تشخیص دهی</div>
           </div>
         </button>
       </div>
@@ -1719,25 +1711,14 @@
     <section id="screen-settings" class="screen">
       <div class="card">
         <div class="section-title">
-          <span>🔊 تنظیمات تلفظ هوشمند</span>
-          <span class="net-badge online" id="netStatusBadge">● آنلاین</span>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">حالت پخش صدا</div>
-            <div class="setting-sub">در حالت هوشمند با اینترنت تلفظ طبیعی دیکشنری پخش می‌شود و بدون نت خودکار آفلاین کار می‌کند.</div>
-          </div>
-          <select id="audioModeSelect" class="select-small">
-            <option value="smart">هوشمند (آنلاین + آفلاین)</option>
-            <option value="offline">فقط آفلاین (گوشی)</option>
-          </select>
+          <span>🔊 تنظیمات تلفظ</span>
+          <span class="offline-pill">⚡ آفلاین و فوری</span>
         </div>
 
         <div class="setting-row">
           <div>
             <div class="setting-label">لهجه تلفظ</div>
-            <div class="setting-sub">انتخاب بین لهجه آمریکایی و بریتانیایی</div>
+            <div class="setting-sub">پخش فوری با موتور صوتی داخلی دستگاه بدون نیاز به اینترنت</div>
           </div>
           <select id="accentSelect" class="select-small">
             <option value="us">آمریکایی (US)</option>
@@ -1770,7 +1751,7 @@
         </div>
 
         <div style="margin-top:12px; font-size:12px; color:var(--text-muted); background:var(--bg-subtle); padding:10px 12px; border-radius:12px; border:1px solid var(--border-soft);">
-          <strong>راهنمای نصب آفلاین:</strong> در کروم اندروید از منوی سه‌نقطه گزینه <strong>Add to Home screen / Install app</strong> و در سافاری آیفون دکمه <strong>Share ← Add to Home Screen</strong> را بزنید تا بدون اینترنت هم اجرا شود.
+          <strong>راهنمای نصب آفلاین:</strong> در کروم اندروید از منوی سه‌نقطه گزینه <strong>Add to Home screen / Install app</strong> و در سافاری آیفون دکمه <strong>Share ← Add to Home Screen</strong> را بزنید تا کاملاً بدون اینترنت اجرا شود.
         </div>
       </div>
 
@@ -1846,6 +1827,83 @@
     });
 
     // =========================================================================
+    // SEMANTIC CONFLICT DETECTOR (PREVENTS SYNONYM / SHARED-MEANING AMBIGUITY)
+    // =========================================================================
+    const STRIP_VERB_SUFFIXES = [
+      ' کردن', ' بودن', ' شدن', ' دادن', ' داشتن', ' زدن',
+      ' انداختن', ' گرفتن', ' آوردن', ' کشیدن', ' رفتن', ' آمدن',
+      ' یافتن', ' خوردن', ' ماندن', ' گذاشتن'
+    ];
+
+    function extractMeanings(meaningStr) {
+      const res = new Set();
+      if (!meaningStr) return res;
+      const cleaned = String(meaningStr)
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/\u200c/g, ' ')
+        .replace(/[()\[\]«»]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const parts = cleaned.split(/[،,./؛;]+/).map(p => p.trim()).filter(Boolean);
+      for (const p of parts) {
+        res.add(p);
+        for (const suf of STRIP_VERB_SUFFIXES) {
+          if (p.endsWith(suf) && p.length > suf.length + 1) {
+            res.add(p.slice(0, -suf.length).trim());
+          }
+        }
+      }
+      return res;
+    }
+
+    const SYN_GRAPH = new Map();
+    const WORD_MEANINGS = new Map();
+
+    function registerWordSemantics(wordStr, meaningStr) {
+      const key = String(wordStr || '').trim().toLowerCase();
+      if (!key) return key;
+      if (!SYN_GRAPH.has(key)) SYN_GRAPH.set(key, new Set());
+      if (!WORD_MEANINGS.has(key)) WORD_MEANINGS.set(key, new Set());
+      const mSet = WORD_MEANINGS.get(key);
+      for (const m of extractMeanings(meaningStr)) mSet.add(m);
+      return key;
+    }
+
+    LESSONS.forEach((lesson) => {
+      lesson.words.forEach((w) => {
+        const wk = registerWordSemantics(w.w, w.m);
+        (w.s || []).forEach((s) => {
+          const sk = registerWordSemantics(s.w, s.m);
+          if (wk && sk && wk !== sk) {
+            SYN_GRAPH.get(wk).add(sk);
+            SYN_GRAPH.get(sk).add(wk);
+          }
+        });
+      });
+    });
+
+    function areItemsConflicting(itemA, itemB) {
+      if (!itemA || !itemB) return false;
+      const wa = String(itemA.w || '').trim().toLowerCase();
+      const wb = String(itemB.w || '').trim().toLowerCase();
+      if (!wa || !wb || wa === wb) return true;
+
+      // Direct synonym link in dataset
+      const synA = SYN_GRAPH.get(wa);
+      if (synA && synA.has(wb)) return true;
+
+      // Any overlapping normalized Persian meaning
+      const mA = new Set([...extractMeanings(itemA.m), ...(WORD_MEANINGS.get(wa) || [])]);
+      const mB = new Set([...extractMeanings(itemB.m), ...(WORD_MEANINGS.get(wb) || [])]);
+      for (const m of mA) {
+        if (mB.has(m)) return true;
+      }
+      return false;
+    }
+
+    // =========================================================================
     // STATE MANAGEMENT (LocalStorage)
     // =========================================================================
     const STORAGE_KEY = 'coding504_pwa_state_v1';
@@ -1859,7 +1917,6 @@
         selectedReviewLessons: [1],
         settings: {
           dark: false,
-          audioMode: 'smart',
           accent: 'us'
         }
       };
@@ -1880,7 +1937,10 @@
           selectedReviewLessons: Array.isArray(parsed.selectedReviewLessons) && parsed.selectedReviewLessons.length
             ? parsed.selectedReviewLessons
             : [1],
-          settings: { ...def.settings, ...(parsed.settings || {}) }
+          settings: {
+            dark: !!(parsed.settings && parsed.settings.dark),
+            accent: (parsed.settings && parsed.settings.accent === 'uk') ? 'uk' : 'us'
+          }
         };
       } catch (e) {
         return defaultState();
@@ -1936,10 +1996,8 @@
     });
 
     // =========================================================================
-    // DUAL-LAYER SMART PRONUNCIATION ENGINE (ONLINE NATURAL + OFFLINE FALLBACK)
+    // INSTANT 100% OFFLINE PRONUNCIATION ENGINE (WEB SPEECH API)
     // =========================================================================
-    const audioUrlCache = new Map();
-    let activeAudio = null;
     let cachedVoices = [];
 
     function refreshVoices() {
@@ -1953,34 +2011,36 @@
     }
 
     function stopAllAudio() {
-      if (activeAudio) {
-        try {
-          activeAudio.pause();
-          activeAudio.currentTime = 0;
-        } catch (e) {}
-        activeAudio = null;
-      }
       if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
       }
       document.querySelectorAll('.speaking').forEach(b => b.classList.remove('speaking'));
     }
 
-    function speakOffline(text, slow, btnEl) {
+    function speakWord(word, slow = false, btnEl = null) {
+      const cleanWord = String(word || '').trim();
+      if (!cleanWord) return;
+      stopAllAudio();
+
       if (!('speechSynthesis' in window)) {
-        showToast('مرورگر شما از پخش صوت آفلاین پشتیبانی نمی‌کند.');
+        showToast('مرورگر شما از پخش صوت پشتیبانی نمی‌کند.');
         return;
       }
+
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
+        const utter = new SpeechSynthesisUtterance(cleanWord);
         const wantLang = state.settings.accent === 'uk' ? 'en-GB' : 'en-US';
         utter.lang = wantLang;
-        utter.rate = slow ? 0.62 : 0.94;
+        utter.rate = slow ? 0.62 : 0.95;
+
         if (!cachedVoices.length) refreshVoices();
         const voice =
           cachedVoices.find(v => v.lang && v.lang.toLowerCase() === wantLang.toLowerCase()) ||
-          cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+          cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(wantLang.slice(0, 2).toLowerCase()));
         if (voice) utter.voice = voice;
 
         if (btnEl) btnEl.classList.add('speaking');
@@ -1989,88 +2049,6 @@
         window.speechSynthesis.speak(utter);
       } catch (e) {
         if (btnEl) btnEl.classList.remove('speaking');
-      }
-    }
-
-    async function resolveDictionaryAudioUrl(cleanWord, accent) {
-      const cacheKey = `${accent}:${cleanWord.toLowerCase()}`;
-      if (audioUrlCache.has(cacheKey)) return audioUrlCache.get(cacheKey);
-
-      // Single word: try Free Dictionary API for native human audio first
-      if (!cleanWord.includes(' ')) {
-        try {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 2200);
-          const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`, {
-            signal: ctrl.signal
-          });
-          clearTimeout(timer);
-          if (res.ok) {
-            const data = await res.json();
-            const phonetics = [];
-            (data || []).forEach(entry => {
-              (entry.phonetics || []).forEach(p => {
-                if (p.audio && p.audio.startsWith('http')) phonetics.push(p.audio);
-              });
-            });
-            if (phonetics.length) {
-              const pref = accent === 'uk' ? '-uk' : '-us';
-              const picked = phonetics.find(u => u.toLowerCase().includes(pref)) || phonetics[0];
-              audioUrlCache.set(cacheKey, picked);
-              return picked;
-            }
-          }
-        } catch (e) {
-          // Fall through to secondary online pronunciation source
-        }
-      }
-
-      // Secondary reliable online pronunciation (works for phrases too)
-      const type = accent === 'uk' ? 1 : 2;
-      const fallbackUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanWord)}&type=${type}`;
-      audioUrlCache.set(cacheKey, fallbackUrl);
-      return fallbackUrl;
-    }
-
-    async function speakWord(word, slow = false, btnEl = null) {
-      const cleanWord = String(word || '').trim();
-      if (!cleanWord) return;
-      stopAllAudio();
-
-      const useOnline = state.settings.audioMode === 'smart' && navigator.onLine;
-      if (!useOnline) {
-        speakOffline(cleanWord, slow, btnEl);
-        return;
-      }
-
-      if (btnEl) btnEl.classList.add('speaking');
-      try {
-        const url = await resolveDictionaryAudioUrl(cleanWord, state.settings.accent);
-        const audio = new Audio(url);
-        activeAudio = audio;
-        audio.playbackRate = slow ? 0.68 : 1.0;
-
-        let settled = false;
-        const fallback = () => {
-          if (settled) return;
-          settled = true;
-          if (btnEl) btnEl.classList.remove('speaking');
-          speakOffline(cleanWord, slow, btnEl);
-        };
-
-        audio.onended = () => {
-          settled = true;
-          if (btnEl) btnEl.classList.remove('speaking');
-        };
-        audio.onerror = fallback;
-
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(fallback);
-        }
-      } catch (e) {
-        if (btnEl) btnEl.classList.remove('speaking');
-        speakOffline(cleanWord, slow, btnEl);
       }
     }
 
@@ -2096,7 +2074,6 @@
         btn.classList.toggle('active', btn.dataset.tab === currentTab);
       });
 
-      // Scroll cleanly to top on every navigation
       window.scrollTo({ top: 0, behavior: 'instant' });
 
       if (screenName === 'progress') renderProgressScreen();
@@ -2109,7 +2086,6 @@
       }
     }
 
-    // Initialize base history entry
     history.replaceState({ view: 'progress', tab: 'progress', modal: false }, '');
 
     window.addEventListener('popstate', (e) => {
@@ -2363,13 +2339,11 @@
       document.getElementById('studyWordMeaning').textContent = word.m;
       document.getElementById('studyWordKey').textContent = word.k;
 
-      // Audio buttons
       const normalBtn = document.getElementById('studySpeakNormal');
       const slowBtn = document.getElementById('studySpeakSlow');
       normalBtn.onclick = () => speakWord(word.w, false, normalBtn);
       slowBtn.onclick = () => speakWord(word.w, true, slowBtn);
 
-      // Progress dots (1..12)
       const dotsWrap = document.getElementById('studyDots');
       dotsWrap.innerHTML = '';
       for (let i = 0; i < 12; i++) {
@@ -2385,7 +2359,6 @@
         dotsWrap.appendChild(dot);
       }
 
-      // Synonyms on the SAME screen
       const syns = word.s || [];
       document.getElementById('studySynCount').textContent = syns.length ? `${toFaNum(syns.length)} مترادف` : '';
       const synWrap = document.getElementById('studySynonymsList');
@@ -2418,7 +2391,6 @@
         });
       }
 
-      // Toggle Learned Button
       const toggleBtn = document.getElementById('studyToggleLearnedBtn');
       if (isLearned) {
         toggleBtn.className = 'btn btn-success btn-block';
@@ -2441,7 +2413,6 @@
         renderStudyWord();
       };
 
-      // Prev / Next buttons
       const prevBtn = document.getElementById('studyPrevBtn');
       const nextBtn = document.getElementById('studyNextBtn');
       prevBtn.disabled = activeWordIdx === 0;
@@ -2640,7 +2611,7 @@
         const lesson = LESSONS[lessonId - 1];
         if (!lesson) return;
         lesson.words.forEach((w, idx) => {
-          const key = `m:${w.w.toLowerCase()}`;
+          const key = w.w.toLowerCase();
           if (!seen.has(key)) {
             seen.add(key);
             pool.push({
@@ -2650,7 +2621,7 @@
           }
           if (includeSyns && w.s) {
             w.s.forEach(syn => {
-              const sk = `s:${syn.w.toLowerCase()}`;
+              const sk = syn.w.toLowerCase();
               if (!seen.has(sk)) {
                 seen.add(sk);
                 pool.push({
@@ -2670,7 +2641,7 @@
     });
 
     // =========================================================================
-    // QUIZ & GAMES ENGINE (MIXED, MATCHING, FLASHCARDS, LISTENING)
+    // QUIZ & GAMES ENGINE (CONFLICT-FREE DISTRACTORS & ROUNDS, NO KEYWORD QUIZ)
     // =========================================================================
     function shuffle(arr) {
       const a = arr.slice();
@@ -2679,6 +2650,35 @@
         [a[i], a[j]] = [a[j], a[i]];
       }
       return a;
+    }
+
+    function buildConflictFreeMatchRounds(pool, desiredCount) {
+      const remaining = shuffle(pool);
+      const maxTotal = Math.min(desiredCount, remaining.length);
+      const rounds = [];
+      let totalUsed = 0;
+
+      while (remaining.length > 0 && totalUsed < maxTotal) {
+        const round = [];
+        const targetSize = Math.min(5, maxTotal - totalUsed);
+        for (let i = 0; i < remaining.length && round.length < targetSize; ) {
+          const cand = remaining[i];
+          const conflicts = round.some(existing => areItemsConflicting(existing, cand));
+          if (!conflicts) {
+            round.push(cand);
+            remaining.splice(i, 1);
+            totalUsed++;
+          } else {
+            i++;
+          }
+        }
+        if (round.length >= 2) {
+          rounds.push(round);
+        } else {
+          break;
+        }
+      }
+      return rounds;
     }
 
     let quizSession = null;
@@ -2699,6 +2699,13 @@
       }
 
       const items = shuffle(pool).slice(0, Math.min(desiredCount, pool.length));
+      const matchRounds = mode === 'match' ? buildConflictFreeMatchRounds(pool, desiredCount) : [];
+
+      if (mode === 'match' && !matchRounds.length) {
+        showToast('واژه‌های غیرهم‌معنی کافی برای بازی وصل کردنی موجود نیست.');
+        return;
+      }
+
       const modeNames = {
         mixed: '🧠 آزمون درهم هوشمند',
         match: '🧩 بازی وصل کردنی',
@@ -2718,10 +2725,11 @@
         wrong: 0,
         mistakes: [],
         answered: false,
-        // For matching game
+        // Matching game rounds (guaranteed conflict-free per round)
+        matchRounds,
         matchRound: 0,
-        matchRoundsTotal: Math.ceil(items.length / 5),
-        // For flashcards
+        matchRoundsTotal: matchRounds.length,
+        // Flashcards
         flipped: false,
         hintShown: false
       };
@@ -2757,22 +2765,25 @@
       }
     }
 
-    function pickDistractors(target, count, field) {
-      const others = shuffle(quizSession.pool.filter(x => x.w !== target.w && x[field] !== target[field]));
-      const fallback = others.length < count
-        ? shuffle(ALL_WORDS.filter(x => x.w !== target.w && x[field] !== target[field]))
-        : [];
-      const combined = [...others, ...fallback];
-      const unique = [];
-      const usedVals = new Set([target[field]]);
-      for (const item of combined) {
-        if (!usedVals.has(item[field])) {
-          usedVals.add(item[field]);
-          unique.push(item);
-        }
-        if (unique.length >= count) break;
+    function pickDistractors(target, count, field, extraExclude = []) {
+      const forbidden = [target, ...extraExclude];
+      const candidates = [...shuffle(quizSession.pool), ...shuffle(ALL_WORDS)];
+      const picked = [];
+      const usedLabels = new Set([String(target[field] || '').trim().toLowerCase()]);
+
+      for (const cand of candidates) {
+        if (picked.length >= count) break;
+        const label = String(cand[field] || '').trim().toLowerCase();
+        if (!label || usedLabels.has(label)) continue;
+
+        // Must NOT conflict semantically or synonymously with target, prompt synonym, or other chosen distractors
+        if (forbidden.some(f => areItemsConflicting(f, cand))) continue;
+        if (picked.some(p => areItemsConflicting(p, cand))) continue;
+
+        usedLabels.add(label);
+        picked.push(cand);
       }
-      return unique;
+      return picked;
     }
 
     function renderChoiceQuestion() {
@@ -2785,11 +2796,10 @@
       if (s.mode === 'listening') {
         qType = 'listen';
       } else {
+        // Strictly semantic questions only (NO coding-keyword guessing questions)
         const types = ['en2fa', 'fa2en'];
-        if (item.k && !['ریشه یابی', 'دخیل', 'هم آوایی', 'دخیل در فارسی'].includes(item.k)) {
-          types.push('key2en');
-        }
-        if (item.s && item.s.length) {
+        const validSyns = (item.s || []).filter(syn => syn.w && syn.w.toLowerCase() !== item.w.toLowerCase());
+        if (validSyns.length) {
           types.push('syn2en');
         }
         qType = types[Math.floor(Math.random() * types.length)];
@@ -2799,6 +2809,7 @@
       let promptHtml = '';
       let answerField = 'm';
       let isOptionLtr = false;
+      let extraExclude = [];
 
       if (qType === 'en2fa') {
         badgeText = `سوال ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • معنی لغت چیست؟`;
@@ -2814,17 +2825,10 @@
         promptHtml = `<div class="quiz-prompt">${escapeHtml(item.m)}</div>`;
         answerField = 'w';
         isOptionLtr = true;
-      } else if (qType === 'key2en') {
-        badgeText = `سوال ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • این کد حفظی مربوط به کدام لغت است؟`;
-        promptHtml = `
-          <div style="font-size:13px; color:var(--key-text); font-weight:800;">🔑 کد حفظی:</div>
-          <div class="quiz-prompt" style="color:var(--key-text);">${escapeHtml(item.k)}</div>
-          <div style="font-size:13px; color:var(--text-muted);">معنی: ${escapeHtml(item.m)}</div>
-        `;
-        answerField = 'w';
-        isOptionLtr = true;
       } else if (qType === 'syn2en') {
-        const syn = item.s[0];
+        const validSyns = (item.s || []).filter(syn => syn.w && syn.w.toLowerCase() !== item.w.toLowerCase());
+        const syn = validSyns[Math.floor(Math.random() * validSyns.length)];
+        extraExclude = [syn];
         badgeText = `سوال ${toFaNum(s.index + 1)} از ${toFaNum(s.items.length)} • مترادف این واژه کدام است؟`;
         promptHtml = `
           <div class="quiz-prompt ltr" style="color:var(--primary);">${escapeHtml(syn.w)}</div>
@@ -2844,7 +2848,7 @@
         answerField = 'm';
       }
 
-      const distractors = pickDistractors(item, 3, answerField);
+      const distractors = pickDistractors(item, 3, answerField, extraExclude);
       const options = shuffle([item, ...distractors]);
 
       const body = document.getElementById('quizBody');
@@ -2864,7 +2868,7 @@
       if (qSpeakSlow) qSpeakSlow.onclick = () => speakWord(item.w, true, qSpeakSlow);
 
       if (qType === 'listen') {
-        setTimeout(() => speakWord(item.w, false, qSpeak), 250);
+        setTimeout(() => speakWord(item.w, false, qSpeak), 150);
       }
 
       const optWrap = document.getElementById('quizOptionsWrap');
@@ -2875,7 +2879,7 @@
         btn.onclick = () => {
           if (s.answered) return;
           s.answered = true;
-          const isCorrect = opt.w === item.w;
+          const isCorrect = opt.w.toLowerCase() === item.w.toLowerCase();
           const allBtns = optWrap.querySelectorAll('.quiz-opt');
           allBtns.forEach(b => {
             if (b.textContent === item[answerField]) b.classList.add('correct');
@@ -2912,8 +2916,7 @@
 
     function renderMatchRound() {
       const s = quizSession;
-      const start = s.matchRound * 5;
-      const roundItems = s.items.slice(start, start + 5);
+      const roundItems = s.matchRounds[s.matchRound];
       updateQuizHeader(s.matchRound / s.matchRoundsTotal);
 
       const leftList = shuffle(roundItems);
@@ -2958,7 +2961,7 @@
               s.matchRound++;
               renderCurrentQuizStep();
               window.scrollTo({ top: 0, behavior: 'smooth' });
-            }, 450);
+            }, 400);
           }
         } else {
           s.wrong++;
@@ -2971,7 +2974,7 @@
           setTimeout(() => {
             enBtn.classList.remove('wrong-shake');
             faBtn.classList.remove('wrong-shake');
-          }, 360);
+          }, 340);
         }
       }
 
@@ -3141,22 +3144,8 @@
     }
 
     // =========================================================================
-    // TAB 4: SETTINGS, NETWORK STATUS, PWA INSTALL & BACKUP/RESTORE
+    // TAB 4: SETTINGS, PWA INSTALL & BACKUP/RESTORE
     // =========================================================================
-    function updateNetworkBadge() {
-      const badge = document.getElementById('netStatusBadge');
-      if (!badge) return;
-      if (navigator.onLine) {
-        badge.className = 'net-badge online';
-        badge.textContent = '● آنلاین — تلفظ طبیعی فعال';
-      } else {
-        badge.className = 'net-badge offline';
-        badge.textContent = '● آفلاین — حالت بدون اینترنت';
-      }
-    }
-    window.addEventListener('online', updateNetworkBadge);
-    window.addEventListener('offline', updateNetworkBadge);
-
     function applyDarkMode() {
       document.body.classList.toggle('dark', !!state.settings.dark);
       document.getElementById('darkToggleHeader').textContent = state.settings.dark ? '☀️' : '🌙';
@@ -3177,21 +3166,12 @@
     };
 
     function renderSettingsScreen() {
-      updateNetworkBadge();
-      document.getElementById('audioModeSelect').value = state.settings.audioMode;
       document.getElementById('accentSelect').value = state.settings.accent;
       document.getElementById('darkModeCheckbox').checked = !!state.settings.dark;
     }
 
-    document.getElementById('audioModeSelect').onchange = (e) => {
-      state.settings.audioMode = e.target.value;
-      saveState();
-      showToast('تنظیمات پخش صدا ذخیره شد');
-    };
-
     document.getElementById('accentSelect').onchange = (e) => {
       state.settings.accent = e.target.value;
-      audioUrlCache.clear();
       saveState();
       showToast('لهجه تلفظ تغییر کرد');
     };
@@ -3223,11 +3203,11 @@
       deferredInstallPrompt = null;
     };
 
-    // Backup & Restore (File + Copy/Paste Text like CourseTime)
+    // Backup & Restore (File + Copy/Paste Text)
     function makeBackupString() {
       return JSON.stringify({
         app: 'coding504-pwa',
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
         data: state
       }, null, 2);
@@ -3244,7 +3224,10 @@
         state = {
           ...def,
           ...incoming,
-          settings: { ...def.settings, ...(incoming.settings || {}) }
+          settings: {
+            dark: !!(incoming.settings && incoming.settings.dark),
+            accent: (incoming.settings && incoming.settings.accent === 'uk') ? 'uk' : 'us'
+          }
         };
         saveState();
         applyDarkMode();
@@ -3365,7 +3348,6 @@
     // INIT & SERVICE WORKER REGISTRATION
     // =========================================================================
     applyDarkMode();
-    updateNetworkBadge();
     renderProgressScreen();
 
     if ('serviceWorker' in navigator) {
