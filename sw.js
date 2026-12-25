@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coding504-v2.2.0';
+const CACHE_NAME = 'coding504-v2.3.0';
 const STREAK_STATE_URL = './__streak_state.json';
 const APP_SHELL = [
   "./",
@@ -27,8 +27,8 @@ const APP_SHELL = [
   "./char-girl-manto-spring.webp",
   "./char-girl-office.webp",
   "./city-map.webp",
-  "./data-504.js",
-  "./data-city.js",
+  "./data-504.js?v=6.1",
+  "./data-city.js?v=6.1",
   "./icon-192.png",
   "./icon-512.png",
   "./index.html",
@@ -84,16 +84,37 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const net = fetch(req).then((res) => {
+    const isCode = req.mode === 'navigate' ||
+      url.pathname.endsWith('/') ||
+      url.pathname.endsWith('.html') ||
+      url.pathname.endsWith('.js') ||
+      url.pathname.endsWith('.json');
+
+    if (isCode) {
+      // Network-First for code so GitHub Pages updates apply immediately with zero version mismatch!
+      event.respondWith(
+        fetch(req, { cache: 'no-cache' }).then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
           return res;
-        }).catch(() => cached);
-        return cached || net;
+        }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+      );
+      return;
+    }
+
+    // Cache-First for images (WebP / PNG) for instant offline rendering
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        });
       })
     );
   }

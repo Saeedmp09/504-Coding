@@ -1083,8 +1083,8 @@
   <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
   <div class="toast" id="toastEl"></div>
 
-  <script src="./data-504.js"></script>
-  <script src="./data-city.js"></script>
+  <script src="./data-504.js?v=6.1"></script>
+  <script src="./data-city.js?v=6.1"></script>
   <script>
     // =========================================================================
     // DATA REFERENCES & SEMANTIC CONFLICT DETECTOR
@@ -1097,6 +1097,46 @@
     const ROOM_THEMES = window.ROOM_THEMES || [];
     const FURNITURE_CATALOG = window.FURNITURE_CATALOG || [];
     const DEFAULT_IDIOMS = window.DEFAULT_IDIOMS || [];
+
+    if (typeof window.renderFurnitureGraphic !== 'function') {
+      window.renderFurnitureGraphic = function(it) {
+        if (!it) return '';
+        if (it.img) return `<img src="${it.img}" alt="${it.name||''}" draggable="false" style="width:100%;height:auto;display:block;pointer-events:none;">`;
+        if (it.sheet && Array.isArray(it.box)) {
+          const [x, y, w, h] = it.box;
+          return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" style="display:block;overflow:hidden;pointer-events:none;"><image href="${it.sheet}" xlink:href="${it.sheet}" x="0" y="0" width="900" height="900"/></svg>`;
+        }
+        return '';
+      };
+    }
+    if (typeof window.renderCharacterFigure !== 'function') {
+      window.renderCharacterFigure = function(outfit, equippedAccObj, isWardrobePreview) {
+        if (!outfit) return '';
+        const anc = outfit.anchor || { fx: 47, eyeY: 10, eyeW: 32, neckY: 18, neckW: 28, headY: 2, headW: 42 };
+        const eq = equippedAccObj || {};
+        let overlays = '';
+        ['neck', 'eyes', 'head'].forEach(slot => {
+          const accId = eq[slot];
+          if (!accId) return;
+          const acc = (window.ACCESSORIES || []).find(a => a.id === accId);
+          if (!acc || !Array.isArray(acc.box)) return;
+          let topPct = anc.eyeY, widthPct = anc.eyeW;
+          if (slot === 'neck') { topPct = anc.neckY; widthPct = anc.neckW; }
+          else if (slot === 'head') { topPct = anc.headY; widthPct = anc.headW; }
+          topPct = Number((topPct + (acc.yOff || 0)).toFixed(2));
+          widthPct = Number((widthPct * (acc.sMul || 1)).toFixed(2));
+          const [x, y, w, h] = acc.box;
+          overlays += `<div class="char-acc-layer" style="left:${anc.fx}%; top:${topPct}%; width:${widthPct}%;">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" style="width:100%;height:auto;display:block;overflow:hidden;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(15,23,42,0.3));"><image href="${acc.sheet}" xlink:href="${acc.sheet}" x="0" y="0" width="900" height="900"/></svg>
+          </div>`;
+        });
+        return `<div class="char-figure-wrap ${isWardrobePreview ? 'wardrobe-fig' : ''}">
+          <img src="${outfit.img}" alt="${outfit.name||''}" draggable="false" class="char-base-img">
+          ${overlays}
+        </div>`;
+      };
+    }
+
 
     const ALL_WORDS = [];
     LESSONS.forEach((lesson) => {
@@ -1156,7 +1196,7 @@
     // STATE MANAGEMENT (100% BACKWARD COMPATIBLE WITH V1/V2/V3)
     // =========================================================================
     const STORAGE_KEY = 'coding504_pwa_state_v1';
-    const SW_CACHE_NAME = 'coding504-v2.2.0';
+    const SW_CACHE_NAME = 'coding504-v2.3.0';
     const STREAK_STATE_URL = './__streak_state.json';
 
     function defaultState() {
@@ -2552,10 +2592,18 @@
 
     function renderCityRoot() {
       const root = document.getElementById('cityRoot');
-      if (!state.city.created) { renderCharacterSetup(root); return; }
-      if (cityUi.view === 'wardrobe') { renderWardrobeView(root); return; }
-      if (cityUi.view === 'location') { renderLocationRoomView(root); return; }
-      renderCityMapView(root);
+      if (!root) return;
+      try {
+        if (!state.city.created) { renderCharacterSetup(root); return; }
+        if (cityUi.view === 'wardrobe') { renderWardrobeView(root); return; }
+        if (cityUi.view === 'location') { renderLocationRoomView(root); return; }
+        renderCityMapView(root);
+      } catch (err) {
+        console.error('City render error:', err);
+        showToast('خطا در بارگذاری صفحه؛ لطفاً یک‌بار صفحه را رفرش کن');
+        cityUi.view = 'map';
+        try { renderCityMapView(root); } catch (e2) {}
+      }
     }
 
     function renderCharacterSetup(root) {
@@ -3383,8 +3431,13 @@
     setTimeout(checkAndSendStreakNotification, 2000);
 
     if ('serviceWorker' in navigator) {
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!swReloading) { swReloading = true; window.location.reload(); }
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then(() => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          try { reg.update(); } catch (e) {}
           syncStreakToSwCache();
           if (state.notifications.enabled) registerPeriodicSyncIfSupported();
         }).catch(() => {});
