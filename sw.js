@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coding504-v2.1.0';
+const CACHE_NAME = 'coding504-v2.2.0';
 const STREAK_STATE_URL = './__streak_state.json';
 const APP_SHELL = [
   "./",
@@ -13,12 +13,18 @@ const APP_SHELL = [
   "./car-benz-g.webp",
   "./car-benz-maybach.webp",
   "./car-veloster.webp",
+  "./char-boy-blazer.webp",
   "./char-boy-casual.webp",
   "./char-boy-doctor.webp",
+  "./char-boy-olive.webp",
   "./char-boy-suit.webp",
   "./char-girl-casual.webp",
+  "./char-girl-doctor-hijab.webp",
   "./char-girl-doctor.webp",
   "./char-girl-dress.webp",
+  "./char-girl-maghnaeh.webp",
+  "./char-girl-manto-emerald.webp",
+  "./char-girl-manto-spring.webp",
   "./char-girl-office.webp",
   "./city-map.webp",
   "./data-504.js",
@@ -27,6 +33,7 @@ const APP_SHELL = [
   "./icon-512.png",
   "./index.html",
   "./manifest.json",
+  "./sheet-accessories.webp",
   "./sheet-bedroom.webp",
   "./sheet-cafe-bt.webp",
   "./sheet-cafe-hl.webp",

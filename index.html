@@ -690,6 +690,53 @@
       border-radius: 12px; padding: 8px 11px; font-size: 11.5px; font-weight: 700; margin-bottom: 10px; line-height: 1.55;
     }
 
+  
+    /* v6: Character + Wearable Accessories Layering */
+    .char-figure-wrap { position: relative; display: inline-block; width: 100%; line-height: 0; }
+    .char-figure-wrap.wardrobe-fig { width: auto; height: 245px; }
+    .char-figure-wrap .char-base-img { width: 100%; height: auto; display: block; pointer-events: none; }
+    .char-figure-wrap.wardrobe-fig .char-base-img { height: 245px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(15,23,42,0.22)); }
+    .stage-char .char-base-img { filter: drop-shadow(0 8px 10px rgba(15,23,42,0.35)); }
+    .char-acc-layer { position: absolute; transform: translate(-50%, -50%); pointer-events: none; z-index: 4; }
+    .stage-char-breathe { animation: charBreathe 3.2s ease-in-out infinite; transform-origin: center bottom; }
+
+    /* v6: Wallpaper Texture Layer + Live Preview Banner */
+    .room-wall-pattern {
+      position: absolute; left: 0; right: 0; top: 0; height: 74%;
+      background-repeat: repeat; background-size: 68px auto;
+      pointer-events: none; mix-blend-mode: multiply;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 72%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 72%, rgba(0,0,0,0) 100%);
+      transition: opacity 0.25s ease;
+    }
+    .preview-banner {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
+      border-radius: 14px; padding: 9px 12px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.25);
+    }
+    .theme-preview-btn {
+      cursor: pointer; position: relative; width: 100%; border: 1.5px solid var(--border-soft);
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+    .theme-preview-btn:active { transform: scale(0.97); }
+    .theme-preview-btn.previewing { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.22); }
+    .theme-preview-pill {
+      background: rgba(255,255,255,0.92); color: #0f172a; padding: 3px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    }
+
+    /* v6: Rotation & Perspective Sliders Panel */
+    .transform-panel {
+      width: 100%; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .slider-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; }
+    .slider-row label { min-width: 82px; color: var(--text-muted); }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--primary); height: 6px; cursor: pointer; }
+    .slider-val { min-width: 40px; text-align: left; direction: ltr; font-size: 11px; color: var(--primary); font-weight: 900; }
+    .wardrobe-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 11px; }
+
   </style>
 </head>
 <body>
@@ -1046,6 +1093,7 @@
     const CITY_LOCATIONS = window.CITY_LOCATIONS || [];
     const LEVEL_THRESHOLDS = window.LEVEL_THRESHOLDS || [0,600,1300,2100,3000,4100,5400,6900,8600,10500];
     const OUTFITS = window.OUTFITS || [];
+    const ACCESSORIES = window.ACCESSORIES || [];
     const ROOM_THEMES = window.ROOM_THEMES || [];
     const FURNITURE_CATALOG = window.FURNITURE_CATALOG || [];
     const DEFAULT_IDIOMS = window.DEFAULT_IDIOMS || [];
@@ -1108,7 +1156,7 @@
     // STATE MANAGEMENT (100% BACKWARD COMPATIBLE WITH V1/V2/V3)
     // =========================================================================
     const STORAGE_KEY = 'coding504_pwa_state_v1';
-    const SW_CACHE_NAME = 'coding504-v2.1.0';
+    const SW_CACHE_NAME = 'coding504-v2.2.0';
     const STREAK_STATE_URL = './__streak_state.json';
 
     function defaultState() {
@@ -1131,6 +1179,8 @@
           name: '',
           outfitId: 'girl_casual',
           ownedOutfits: ['girl_casual', 'boy_casual'],
+          ownedAccessories: [],
+          equippedAccessories: { eyes: null, neck: null, head: null },
           ownedThemes: ['theme_default'],
           ownedItems: [],
           roomThemes: {},
@@ -1188,6 +1238,10 @@
           name: typeof stCity.name === 'string' ? stCity.name : '',
           outfitId: typeof stCity.outfitId === 'string' && ownedOutfits.includes(stCity.outfitId) ? stCity.outfitId : defaultOutfit,
           ownedOutfits,
+          ownedAccessories: Array.isArray(stCity.ownedAccessories) ? Array.from(new Set(stCity.ownedAccessories)) : [],
+          equippedAccessories: (stCity.equippedAccessories && typeof stCity.equippedAccessories === 'object')
+            ? { eyes: stCity.equippedAccessories.eyes || null, neck: stCity.equippedAccessories.neck || null, head: stCity.equippedAccessories.head || null }
+            : { eyes: null, neck: null, head: null },
           ownedThemes,
           ownedItems: Array.isArray(stCity.ownedItems) ? Array.from(new Set(stCity.ownedItems)) : [],
           roomThemes: stCity.roomThemes && typeof stCity.roomThemes === 'object' ? stCity.roomThemes : {},
@@ -2432,7 +2486,11 @@
       locId: 'home',
       roomId: 'home_living',
       panelTab: 'shop', // 'shop' | 'inv' | 'themes'
-      selectedObj: null // { type: 'item', id } | { type: 'char' } | null
+      wardrobeTab: 'outfits', // 'outfits' | 'accessories'
+      selectedObj: null, // { type: 'item', id } | { type: 'char' } | null
+      showTransform: false,
+      previewThemeId: null,
+      themeCat: 'همه'
     };
 
     function getOutfitById(id) {
@@ -2617,18 +2675,65 @@
     function renderWardrobeView(root) {
       const curOutfit = getOutfitById(state.city.outfitId);
       const genderOutfits = OUTFITS.filter(o => o.gender === state.city.gender);
+      const genderAccs = ACCESSORIES.filter(a => a.gender === 'all' || a.gender === state.city.gender);
+      const eqAcc = state.city.equippedAccessories || { eyes: null, neck: null, head: null };
+      const eqCount = Object.values(eqAcc).filter(Boolean).length;
+
+      let gridHtml = '';
+      if (cityUi.wardrobeTab === 'outfits') {
+        gridHtml = `
+          <div class="section-title" style="padding:0 2px;"><span>🛍️ استایل‌ها و لباس‌ها (${toFaNum(genderOutfits.length)} مدل)</span></div>
+          <div class="shop-grid">
+            ${genderOutfits.map(o => {
+              const owned = state.city.ownedOutfits.includes(o.id);
+              const equipped = state.city.outfitId === o.id;
+              return `<div class="shop-card ${owned ? 'owned' : ''}">
+                <div class="shop-preview" style="height:125px;"><img src="${o.img}" alt="${escapeHtml(o.name)}" style="max-height:115px;"></div>
+                <div class="shop-name">${escapeHtml(o.name)}</div>
+                <div style="font-size:11px; color:var(--text-muted); line-height:1.45;">${escapeHtml(o.desc)}</div>
+                <button class="btn btn-sm btn-block ${equipped ? 'btn-success' : (owned ? 'btn-soft' : 'btn-primary')}" data-outfit-id="${o.id}">
+                  ${equipped ? '✅ پوشیده شده' : (owned ? 'پوشیدن این استایل' : `خرید • ${toFaNum(o.price.toLocaleString('en-US'))} 🪙`)}
+                </button>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else {
+        gridHtml = `
+          <div class="section-title" style="padding:0 2px;">
+            <span>👓 فروشگاه اکسسوری‌ها (قابل ترکیب با هر لباسی)</span>
+            ${eqCount > 0 ? '<button class="ctrl-chip danger" id="clearAllAccBtn">برداشتن همه</button>' : ''}
+          </div>
+          <div class="shop-grid">
+            ${genderAccs.map(a => {
+              const owned = (state.city.ownedAccessories || []).includes(a.id);
+              const equipped = eqAcc[a.slot] === a.id;
+              return `<div class="shop-card ${owned ? 'owned' : ''}">
+                <div class="shop-preview">${window.renderFurnitureGraphic(a)}</div>
+                <div><span class="opt-car-badge" style="background:var(--primary-soft); color:var(--primary);">دسته: ${escapeHtml(a.slotLabel)}</span></div>
+                <div class="shop-name">${escapeHtml(a.name)}</div>
+                <div class="shop-meta">
+                  <span>قابل ترکیب</span>
+                  <span style="color:var(--coin-text);">🪙 ${toFaNum(a.price.toLocaleString('en-US'))}</span>
+                </div>
+                <button class="btn btn-sm btn-block ${equipped ? 'btn-danger' : (owned ? 'btn-soft' : 'btn-primary')}" data-acc-id="${a.id}">
+                  ${equipped ? '✕ برداشتن از شخصیت' : (owned ? '✨ پوشیدن اکسسوری' : `خرید • ${toFaNum(a.price.toLocaleString('en-US'))} 🪙`)}
+                </button>
+              </div>`;
+            }).join('')}
+          </div>`;
+      }
 
       root.innerHTML = `
         <div class="sub-topbar">
           <button class="btn btn-outline btn-sm" id="wardrobeBackBtn">→ نقشه شهر</button>
-          <div style="font-weight:800; font-size:14px;">👗 کمد لباس و استایل</div>
+          <div style="font-weight:800; font-size:14px;">👗 کمد لباس و اکسسوری</div>
           <div class="learned-tag yes">🪙 ${toFaNum(state.coins.toLocaleString('en-US'))}</div>
         </div>
 
         <div class="wardrobe-stage">
-          <img src="${curOutfit.img}" alt="${escapeHtml(curOutfit.name)}">
+          ${window.renderCharacterFigure(curOutfit, eqAcc, true)}
           <div style="font-size:15.5px; font-weight:900; margin-top:6px;">${escapeHtml(state.city.name)}</div>
-          <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(curOutfit.name)}</div>
+          <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(curOutfit.name)}${eqCount ? ` • ${toFaNum(eqCount)} اکسسوری فعال` : ''}</div>
         </div>
 
         <div class="card">
@@ -2643,59 +2748,90 @@
           </div>
         </div>
 
-        <div class="section-title" style="padding:0 2px;"><span>🛍️ فروشگاه استایل، مو و آرایش</span></div>
-        <div class="shop-grid">
-          ${genderOutfits.map(o => {
-            const owned = state.city.ownedOutfits.includes(o.id);
-            const equipped = state.city.outfitId === o.id;
-            return `<div class="shop-card ${owned ? 'owned' : ''}">
-              <div class="shop-preview" style="height:125px;"><img src="${o.img}" alt="${escapeHtml(o.name)}" style="max-height:115px;"></div>
-              <div class="shop-name">${escapeHtml(o.name)}</div>
-              <div style="font-size:11px; color:var(--text-muted); line-height:1.45;">${escapeHtml(o.desc)}</div>
-              <button class="btn btn-sm btn-block ${equipped ? 'btn-success' : (owned ? 'btn-soft' : 'btn-primary')}" data-outfit-id="${o.id}">
-                ${equipped ? '✅ پوشیده شده' : (owned ? 'پوشیدن این استایل' : `خرید • ${toFaNum(o.price.toLocaleString('en-US'))} 🪙`)}
-              </button>
-            </div>`;
-          }).join('')}
-        </div>`;
+        <div class="wardrobe-tabs">
+          <button class="subtab-btn ${cityUi.wardrobeTab==='outfits'?'active':''}" data-wtab="outfits">👗 لباس و استایل (${toFaNum(genderOutfits.length)})</button>
+          <button class="subtab-btn ${cityUi.wardrobeTab==='accessories'?'active':''}" data-wtab="accessories">👓 اکسسوری‌ها (${toFaNum(genderAccs.length)})</button>
+        </div>
+
+        ${gridHtml}`;
 
       document.getElementById('wardrobeBackBtn').onclick = () => { cityUi.view = 'map'; renderCityRoot(); };
+      root.querySelectorAll('[data-wtab]').forEach(b => b.onclick = () => { cityUi.wardrobeTab = b.dataset.wtab; renderCityRoot(); });
       document.getElementById('swGirlBtn').onclick = () => {
         if (state.city.gender === 'girl') return;
         state.city.gender = 'girl';
-        const firstGirl = state.city.ownedOutfits.find(id => id.startsWith('girl_')) || 'girl_casual';
-        state.city.outfitId = firstGirl;
+        state.city.outfitId = state.city.ownedOutfits.find(id => id.startsWith('girl_')) || 'girl_casual';
         saveState(); renderCityRoot();
       };
       document.getElementById('swBoyBtn').onclick = () => {
         if (state.city.gender === 'boy') return;
         state.city.gender = 'boy';
-        const firstBoy = state.city.ownedOutfits.find(id => id.startsWith('boy_')) || 'boy_casual';
-        state.city.outfitId = firstBoy;
+        state.city.outfitId = state.city.ownedOutfits.find(id => id.startsWith('boy_')) || 'boy_casual';
+        // Remove girl-only equipped accessories when switching to boy
+        ['eyes','neck','head'].forEach(sl => {
+          const aid = state.city.equippedAccessories[sl];
+          const acc = ACCESSORIES.find(x => x.id === aid);
+          if (acc && acc.gender === 'girl') state.city.equippedAccessories[sl] = null;
+        });
         saveState(); renderCityRoot();
       };
       document.getElementById('saveCharNameBtn').onclick = () => {
         const v = document.getElementById('wardrobeNameInput').value.trim();
         if (v) { state.city.name = v; saveState(); showToast('نام شخصیت ذخیره شد ✅'); renderCityRoot(); }
       };
+      const clrAccBtn = document.getElementById('clearAllAccBtn');
+      if (clrAccBtn) clrAccBtn.onclick = () => {
+        state.city.equippedAccessories = { eyes: null, neck: null, head: null };
+        saveState(); showToast('همه اکسسوری‌ها برداشته شدند'); renderCityRoot();
+      };
       root.querySelectorAll('[data-outfit-id]').forEach(btn => {
         btn.onclick = () => {
-          const oid = btn.dataset.outfitId;
-          const o = OUTFITS.find(x => x.id === oid);
+          const oid = btn.dataset.outfitId, o = OUTFITS.find(x => x.id === oid);
           if (!o) return;
           if (state.city.ownedOutfits.includes(oid)) {
             state.city.outfitId = oid; saveState(); showToast(`${o.name} انتخاب شد ✨`); renderCityRoot();
           } else {
             if (state.coins < o.price) { showToast(`سکه کافی نیست! به ${toFaNum((o.price - state.coins).toLocaleString('en-US'))} سکه دیگر نیاز داری 🪙`); return; }
-            state.coins -= o.price;
-            state.city.ownedOutfits.push(oid);
-            state.city.outfitId = oid;
+            state.coins -= o.price; state.city.ownedOutfits.push(oid); state.city.outfitId = oid;
+            saveState(); updateHeaderBadges(); showToast(`🎉 ${o.name} خریداری و پوشیده شد!`); renderCityRoot();
+          }
+        };
+      });
+      root.querySelectorAll('[data-acc-id]').forEach(btn => {
+        btn.onclick = () => {
+          const aid = btn.dataset.accId, a = ACCESSORIES.find(x => x.id === aid);
+          if (!a) return;
+          if (!Array.isArray(state.city.ownedAccessories)) state.city.ownedAccessories = [];
+          if (!state.city.equippedAccessories) state.city.equippedAccessories = { eyes: null, neck: null, head: null };
+          const owned = state.city.ownedAccessories.includes(aid);
+          if (owned) {
+            if (state.city.equippedAccessories[a.slot] === aid) {
+              state.city.equippedAccessories[a.slot] = null;
+              showToast(`${a.name} برداشته شد`);
+            } else {
+              state.city.equippedAccessories[a.slot] = aid;
+              showToast(`✨ ${a.name} روی شخصیت قرار گرفت!`);
+            }
+            saveState(); renderCityRoot();
+          } else {
+            if (state.coins < a.price) { showToast(`سکه کافی نیست! به ${toFaNum((a.price - state.coins).toLocaleString('en-US'))} سکه دیگر نیاز داری 🪙`); return; }
+            state.coins -= a.price;
+            state.city.ownedAccessories.push(aid);
+            state.city.equippedAccessories[a.slot] = aid;
             saveState(); updateHeaderBadges();
-            showToast(`🎉 ${o.name} خریداری و پوشیده شد!`);
+            showToast(`🎉 ${a.name} خریداری و پوشیده شد!`);
             renderCityRoot();
           }
         };
       });
+    }
+
+    function buildItemTransformCss(p) {
+      const flip = p.flip ? -1 : 1;
+      const rot = Number(p.rot) || 0;
+      const skewX = Number(p.skewX) || 0;
+      const tilt = Number(p.tilt) || 1;
+      return `scaleX(${flip}) rotate(${rot}deg) skewX(${skewX}deg) scaleY(${tilt})`;
     }
 
     function renderLocationRoomView(root) {
@@ -2703,30 +2839,85 @@
       const room = loc.rooms.find(r => r.id === cityUi.roomId) || loc.rooms[0];
       cityUi.roomId = room.id;
       const lvInfo = getLocationLevelInfo(loc.id);
-      const theme = getThemeById(state.city.roomThemes[room.id] || 'theme_default');
+
+      const savedThemeId = state.city.roomThemes[room.id] || 'theme_default';
+      const activeThemeId = cityUi.previewThemeId || savedThemeId;
+      const theme = getThemeById(activeThemeId);
+      const isPreviewing = !!cityUi.previewThemeId;
       const bgFilter = theme.id === 'theme_default' ? (room.defaultFilter || 'none') : theme.filter;
+      const wallPattern = theme.wallPattern && theme.wallPattern !== 'none' ? theme.wallPattern : 'none';
+      const wallOp = theme.wallOp || 0;
+
       const placed = getRoomPlaced(room.id);
       const charPos = ensureRoomCharPos(room.id);
       const outfit = getOutfitById(state.city.outfitId);
 
-      // Selected item toolbar
+      // Live Preview Banner if user clicked preview on any wallpaper
+      let previewBannerHtml = '';
+      if (isPreviewing) {
+        const pOwned = state.city.ownedThemes.includes(theme.id);
+        previewBannerHtml = `
+          <div class="preview-banner">
+            <div style="font-size:12px; font-weight:800;">👁️ در حال پیش‌نمایش: «${escapeHtml(theme.name)}»</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-gold btn-sm" style="min-height:30px; padding:4px 10px;" id="applyPreviewThemeBtn">
+                ${pOwned ? '✅ اعمال روی اتاق' : `خرید • ${toFaNum(theme.price.toLocaleString('en-US'))} 🪙`}
+              </button>
+              <button class="btn btn-outline btn-sm" style="min-height:30px; padding:4px 10px; background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" id="closePreviewThemeBtn">✕ بستن</button>
+            </div>
+          </div>`;
+      }
+
+      // Selected item / character toolbar + Free Rotation & Perspective sliders
       let ctrlHtml = '';
       if (cityUi.selectedObj) {
         const isChar = cityUi.selectedObj.type === 'char';
+        const targetObj = isChar ? charPos : placed.find(p => p.id === cityUi.selectedObj.id);
         const selLabel = isChar ? `👤 ${state.city.name}` : (getItemById(cityUi.selectedObj.id)?.name || 'وسیله');
+        let slidersHtml = '';
+        if (!isChar && targetObj && cityUi.showTransform) {
+          const rot = Number(targetObj.rot) || 0;
+          const skewX = Number(targetObj.skewX) || 0;
+          const tiltPct = Math.round((Number(targetObj.tilt) || 1) * 100);
+          slidersHtml = `
+            <div class="transform-panel">
+              <div class="slider-row">
+                <label for="slRot">🔄 چرخش آزاد</label>
+                <input type="range" id="slRot" min="-180" max="180" step="3" value="${rot}">
+                <span class="slider-val" id="slRotVal">${rot}°</span>
+              </div>
+              <div class="slider-row">
+                <label for="slSkew">📐 زاویه کف</label>
+                <input type="range" id="slSkew" min="-40" max="40" step="2" value="${skewX}">
+                <span class="slider-val" id="slSkewVal">${skewX}°</span>
+              </div>
+              <div class="slider-row">
+                <label for="slTilt">⬇️ پرسپکتیو</label>
+                <input type="range" id="slTilt" min="55" max="125" step="5" value="${tiltPct}">
+                <span class="slider-val" id="slTiltVal">${tiltPct}%</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:2px;">
+                <span style="font-size:10.5px; color:var(--text-light);">مناسب برای تنظیم فرش و مبلمان روی زاویه کف اتاق</span>
+                <button class="ctrl-chip" id="ctrlResetTransform">↺ ریست زاویه</button>
+              </div>
+            </div>`;
+        }
         ctrlHtml = `
           <div class="stage-controls">
             <div style="font-size:12px; font-weight:800; color:var(--primary);">${escapeHtml(selLabel)}</div>
             <div class="stage-controls-btns">
-              <button class="ctrl-chip" id="ctrlFlip">↔️ چرخش</button>
+              <button class="ctrl-chip" id="ctrlFlip">↔️ قرینه</button>
+              ${!isChar ? '<button class="ctrl-chip" id="ctrlRotL">↺ -۱۵°</button><button class="ctrl-chip" id="ctrlRotR">↻ +۱۵°</button>' : ''}
               <button class="ctrl-chip" id="ctrlBigger">➕</button>
               <button class="ctrl-chip" id="ctrlSmaller">➖</button>
               <button class="ctrl-chip" id="ctrlFront">⬆️ جلو</button>
               <button class="ctrl-chip" id="ctrlBack">⬇️ عقب</button>
+              ${!isChar ? `<button class="ctrl-chip" style="${cityUi.showTransform ? 'background:var(--primary); color:#fff;' : ''}" id="ctrlToggleTransform">🎛️ پرسپکتیو</button>` : ''}
               ${isChar
                 ? `<button class="ctrl-chip danger" id="ctrlHideChar">${charPos.hidden ? '👁️ نمایش' : '🙈 مخفی'}</button>`
                 : `<button class="ctrl-chip danger" id="ctrlStore">📦 انبار</button>`}
             </div>
+            ${slidersHtml}
           </div>`;
       }
 
@@ -2742,7 +2933,7 @@
         const wPct = Math.round((it.w || 22) * (p.scale || 1));
         return `<div class="stage-item ${isSel ? 'selected' : ''}" data-drag-type="item" data-drag-id="${p.id}"
           style="left:${p.x}%; top:${p.y}%; width:${wPct}%; z-index:${p.z || 10};">
-          <div class="stage-item-inner" style="transform:scaleX(${p.flip ? -1 : 1});">${window.renderFurnitureGraphic(it)}</div>
+          <div class="stage-item-inner" style="transform:${buildItemTransformCss(p)}; transform-origin:center center;">${window.renderFurnitureGraphic(it)}</div>
         </div>`;
       }).join('');
 
@@ -2750,7 +2941,7 @@
       const charHtml = !charPos.hidden ? `
         <div class="stage-char ${isCharSel ? 'selected' : ''}" data-drag-type="char"
           style="left:${charPos.x}%; top:${charPos.y}%; width:${Math.round(17 * (charPos.scale || 1))}%; z-index:${charPos.z || 25};">
-          <div style="transform:scaleX(${charPos.flip ? -1 : 1});"><img src="${outfit.img}" alt="${escapeHtml(state.city.name)}" draggable="false"></div>
+          <div class="stage-char-breathe"><div style="transform:scaleX(${charPos.flip ? -1 : 1});">${window.renderCharacterFigure(outfit, state.city.equippedAccessories, false)}</div></div>
         </div>` : '';
 
       // Bottom panel content (Shop / Inventory / Wallpapers)
@@ -2790,21 +2981,33 @@
           }).join('')}</div>`;
         }
       } else {
-        panelHtml = `<div class="shop-grid">${ROOM_THEMES.map(th => {
+        const cats = ['همه', 'چوبی', 'آجر و سنگ', 'طرح‌دار', 'رنگی', 'نورپردازی', 'لوکس'];
+        const filteredThemes = cityUi.themeCat === 'همه'
+          ? ROOM_THEMES
+          : ROOM_THEMES.filter(t => t.cat === cityUi.themeCat || t.id === 'theme_default');
+        const catsHtml = `<div class="filter-row" style="margin-bottom:9px;">
+          ${cats.map(c => `<button class="chip ${cityUi.themeCat===c?'active':''}" data-tcat="${c}">${c}</button>`).join('')}
+        </div>`;
+        panelHtml = catsHtml + `<div class="shop-grid">${filteredThemes.map(th => {
           const owned = state.city.ownedThemes.includes(th.id);
-          const applied = (state.city.roomThemes[room.id] || 'theme_default') === th.id;
+          const applied = savedThemeId === th.id;
+          const isPrev = cityUi.previewThemeId === th.id;
           return `<div class="shop-card ${owned ? 'owned' : ''}">
-            <div class="shop-preview" style="background:${th.swatch}; border:1px solid var(--border-soft); height:64px;">
-              <span style="background:rgba(255,255,255,0.85); color:#0f172a; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800;">${applied ? 'فعال' : 'پیش‌نمایش'}</span>
-            </div>
+            <button type="button" class="shop-preview theme-preview-btn ${isPrev ? 'previewing' : ''}" data-preview-theme="${th.id}"
+              style="background-image:${th.swatch}; background-size:${th.swatch.startsWith('url') ? '56px auto' : 'cover'}; height:72px;">
+              <span class="theme-preview-pill">${isPrev ? '👁️ در حال نمایش' : (applied ? '✅ فعال' : '👁️ پیش‌نمایش')}</span>
+            </button>
             <div class="shop-name">${escapeHtml(th.name)}</div>
             <div class="shop-meta">
               <span>${th.decor ? `✨ +${toFaNum(th.decor)} دکور` : 'پایه'}</span>
               <span style="color:var(--coin-text);">${th.price ? `🪙 ${toFaNum(th.price.toLocaleString('en-US'))}` : 'رایگان'}</span>
             </div>
-            <button class="btn btn-sm btn-block ${applied ? 'btn-success' : (owned ? 'btn-soft' : 'btn-primary')}" data-theme-id="${th.id}">
-              ${applied ? '✅ اعمال شده' : (owned ? 'اعمال روی این اتاق' : 'خرید و اعمال')}
-            </button>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-sm btn-outline" style="padding:5px 8px; flex-shrink:0;" data-preview-theme="${th.id}" title="پیش‌نمایش روی اتاق">👁️</button>
+              <button class="btn btn-sm ${applied ? 'btn-success' : (owned ? 'btn-soft' : 'btn-primary')}" style="flex:1;" data-theme-id="${th.id}">
+                ${applied ? '✅ اعمال شده' : (owned ? 'اعمال' : 'خرید و اعمال')}
+              </button>
+            </div>
           </div>`;
         }).join('')}</div>`;
       }
@@ -2830,48 +3033,105 @@
 
         <div class="room-stage" id="roomStage">
           <img src="${room.bg}" alt="${escapeHtml(room.name)}" class="room-bg-img" style="filter:${bgFilter};" draggable="false">
+          ${wallPattern !== 'none' ? `<div class="room-wall-pattern" style="background-image:${wallPattern}; opacity:${wallOp};"></div>` : ''}
           <div class="room-theme-overlay" style="background:${theme.overlay};"></div>
           ${placedHtml}
           ${charHtml}
         </div>
 
+        ${previewBannerHtml}
         ${ctrlHtml}
         <div style="text-align:center; font-size:11px; color:var(--text-light); margin:-4px 0 10px;">
-          👆 وسایل یا شخصیت را با انگشت بکش و آزادانه داخل اتاق بچین
+          👆 وسایل یا شخصیت را با انگشت بکش؛ برای چرخش و پرسپکتیو روی وسیله لمس کن
         </div>
 
         ${room.note ? `<div class="room-note-bar">💡 ${escapeHtml(room.note)}</div>` : ''}
         <div class="subtab-bar">
           <button class="subtab-btn ${cityUi.panelTab==='shop'?'active':''}" data-ptab="shop">🛍️ فروشگاه اتاق (${toFaNum(roomItems.length)})</button>
           <button class="subtab-btn ${cityUi.panelTab==='inv'?'active':''}" data-ptab="inv">📦 انبار (${toFaNum(ownedInRoom.length)})</button>
-          <button class="subtab-btn ${cityUi.panelTab==='themes'?'active':''}" data-ptab="themes">🎨 دیوار و فضا</button>
+          <button class="subtab-btn ${cityUi.panelTab==='themes'?'active':''}" data-ptab="themes">🎨 دیوار و فضا (${toFaNum(ROOM_THEMES.length)})</button>
         </div>
 
         ${panelHtml}`;
 
+      function buyOrApplyTheme(tid) {
+        const th = getThemeById(tid); if (!th) return;
+        if (!state.city.ownedThemes.includes(tid)) {
+          if (state.coins < th.price) { showToast(`سکه کافی نیست! به ${toFaNum((th.price - state.coins).toLocaleString('en-US'))} سکه دیگر نیاز داری 🪙`); return; }
+          state.coins -= th.price;
+          state.city.ownedThemes.push(tid);
+        }
+        const prevLv = getLocationLevelInfo(loc.id).level;
+        state.city.roomThemes[room.id] = tid;
+        cityUi.previewThemeId = null;
+        saveState(); updateHeaderBadges();
+        const newLv = getLocationLevelInfo(loc.id).level;
+        showToast(newLv > prevLv ? `🎉 ${loc.name} به لول ${toFaNum(newLv)} رسید!` : `🎨 طرح «${th.name}» روی اتاق اعمال شد!`);
+        renderCityRoot();
+      }
+
       // Wire top & tab events
-      document.getElementById('locBackBtn').onclick = () => { cityUi.view = 'map'; cityUi.selectedObj = null; renderCityRoot(); };
+      document.getElementById('locBackBtn').onclick = () => { cityUi.view = 'map'; cityUi.selectedObj = null; cityUi.previewThemeId = null; renderCityRoot(); };
       const rXpBtn = document.getElementById('roomXpConvertBtn'); if (rXpBtn) rXpBtn.onclick = () => openXpExchangeModal();
       const scTop = document.getElementById('showCharTopBtn');
       if (scTop) scTop.onclick = () => { charPos.hidden = false; saveState(); renderCityRoot(); };
 
+      const applyPrevBtn = document.getElementById('applyPreviewThemeBtn');
+      if (applyPrevBtn) applyPrevBtn.onclick = () => buyOrApplyTheme(cityUi.previewThemeId);
+      const closePrevBtn = document.getElementById('closePreviewThemeBtn');
+      if (closePrevBtn) closePrevBtn.onclick = () => { cityUi.previewThemeId = null; renderCityRoot(); };
+
       root.querySelectorAll('[data-room-tab]').forEach(b => b.onclick = () => {
-        cityUi.roomId = b.dataset.roomTab; cityUi.selectedObj = null; renderCityRoot();
+        cityUi.roomId = b.dataset.roomTab; cityUi.selectedObj = null; cityUi.previewThemeId = null; renderCityRoot();
       });
       root.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => {
-        cityUi.panelTab = b.dataset.ptab; renderCityRoot();
+        cityUi.panelTab = b.dataset.ptab; if (cityUi.panelTab !== 'themes') cityUi.previewThemeId = null; renderCityRoot();
+      });
+      root.querySelectorAll('[data-tcat]').forEach(b => b.onclick = () => {
+        cityUi.themeCat = b.dataset.tcat; renderCityRoot();
       });
 
-      // Wire selection control bar
+      // Wire selection control bar + live smooth sliders
       if (cityUi.selectedObj) {
         const isChar = cityUi.selectedObj.type === 'char';
         const targetObj = isChar ? charPos : placed.find(p => p.id === cityUi.selectedObj.id);
         if (targetObj) {
           document.getElementById('ctrlFlip').onclick = () => { targetObj.flip = !targetObj.flip; saveState(); renderCityRoot(); };
-          document.getElementById('ctrlBigger').onclick = () => { targetObj.scale = Math.min(1.55, Number(((targetObj.scale||1) + 0.12).toFixed(2))); saveState(); renderCityRoot(); };
-          document.getElementById('ctrlSmaller').onclick = () => { targetObj.scale = Math.max(0.60, Number(((targetObj.scale||1) - 0.12).toFixed(2))); saveState(); renderCityRoot(); };
+          document.getElementById('ctrlBigger').onclick = () => { targetObj.scale = Math.min(1.65, Number(((targetObj.scale||1) + 0.12).toFixed(2))); saveState(); renderCityRoot(); };
+          document.getElementById('ctrlSmaller').onclick = () => { targetObj.scale = Math.max(0.55, Number(((targetObj.scale||1) - 0.12).toFixed(2))); saveState(); renderCityRoot(); };
           document.getElementById('ctrlFront').onclick = () => { targetObj.z = Math.min(50, (targetObj.z||15) + 5); saveState(); renderCityRoot(); };
           document.getElementById('ctrlBack').onclick = () => { targetObj.z = Math.max(2, (targetObj.z||15) - 5); saveState(); renderCityRoot(); };
+
+          if (!isChar) {
+            const rotL = document.getElementById('ctrlRotL'), rotR = document.getElementById('ctrlRotR');
+            if (rotL) rotL.onclick = () => { targetObj.rot = ((Number(targetObj.rot)||0) - 15); if (targetObj.rot < -180) targetObj.rot += 360; saveState(); renderCityRoot(); };
+            if (rotR) rotR.onclick = () => { targetObj.rot = ((Number(targetObj.rot)||0) + 15); if (targetObj.rot > 180) targetObj.rot -= 360; saveState(); renderCityRoot(); };
+            const tBtn = document.getElementById('ctrlToggleTransform');
+            if (tBtn) tBtn.onclick = () => { cityUi.showTransform = !cityUi.showTransform; renderCityRoot(); };
+
+            const liveUpdateItemCss = () => {
+              const innerEl = document.querySelector(`[data-drag-type="item"][data-drag-id="${targetObj.id}"] .stage-item-inner`);
+              if (innerEl) innerEl.style.transform = buildItemTransformCss(targetObj);
+            };
+            const slRot = document.getElementById('slRot');
+            if (slRot) {
+              slRot.oninput = () => { targetObj.rot = Number(slRot.value); document.getElementById('slRotVal').textContent = `${targetObj.rot}°`; liveUpdateItemCss(); };
+              slRot.onchange = () => saveState();
+            }
+            const slSkew = document.getElementById('slSkew');
+            if (slSkew) {
+              slSkew.oninput = () => { targetObj.skewX = Number(slSkew.value); document.getElementById('slSkewVal').textContent = `${targetObj.skewX}°`; liveUpdateItemCss(); };
+              slSkew.onchange = () => saveState();
+            }
+            const slTilt = document.getElementById('slTilt');
+            if (slTilt) {
+              slTilt.oninput = () => { targetObj.tilt = Number(slTilt.value) / 100; document.getElementById('slTiltVal').textContent = `${slTilt.value}%`; liveUpdateItemCss(); };
+              slTilt.onchange = () => saveState();
+            }
+            const rstBtn = document.getElementById('ctrlResetTransform');
+            if (rstBtn) rstBtn.onclick = () => { targetObj.rot = 0; targetObj.skewX = 0; targetObj.tilt = 1; saveState(); renderCityRoot(); showToast('زاویه و پرسپکتیو ریست شد ↺'); };
+          }
+
           const hBtn = document.getElementById('ctrlHideChar');
           if (hBtn) hBtn.onclick = () => { charPos.hidden = !charPos.hidden; cityUi.selectedObj = null; saveState(); renderCityRoot(); };
           const stBtn = document.getElementById('ctrlStore');
@@ -2890,7 +3150,7 @@
         if (owned) {
           const exists = placed.find(p => p.id === iid);
           if (!exists) {
-            placed.push({ id: iid, x: 50, y: it.wall ? 54 : 90, flip: false, scale: 1, z: it.wall ? 6 : 16 });
+            placed.push({ id: iid, x: 50, y: it.wall ? 54 : 90, flip: false, scale: 1, z: it.wall ? 6 : 16, rot: 0, skewX: 0, tilt: 1 });
             saveState(); showToast(`${it.name} داخل اتاق قرار گرفت ✨`);
           }
           cityUi.selectedObj = { type: 'item', id: iid };
@@ -2905,15 +3165,11 @@
         const prevLv = getLocationLevelInfo(loc.id).level;
         state.coins -= it.price;
         state.city.ownedItems.push(iid);
-        placed.push({ id: iid, x: 50, y: it.wall ? 54 : 90, flip: false, scale: 1, z: it.wall ? 6 : 16 });
+        placed.push({ id: iid, x: 50, y: it.wall ? 54 : 90, flip: false, scale: 1, z: it.wall ? 6 : 16, rot: 0, skewX: 0, tilt: 1 });
         cityUi.selectedObj = { type: 'item', id: iid };
         saveState(); updateHeaderBadges();
         const newLv = getLocationLevelInfo(loc.id).level;
-        if (newLv > prevLv) {
-          showToast(`🎉 تبریک! ${loc.name} به لول ${toFaNum(newLv)} رسید!`);
-        } else {
-          showToast(`🎉 ${it.name} خریداری و در اتاق چیده شد!`);
-        }
+        showToast(newLv > prevLv ? `🎉 تبریک! ${loc.name} به لول ${toFaNum(newLv)} رسید!` : `🎉 ${it.name} خریداری و در اتاق چیده شد!`);
         renderCityRoot();
         document.getElementById('roomStage')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
@@ -2926,30 +3182,26 @@
           if (cityUi.selectedObj && cityUi.selectedObj.id === iid) cityUi.selectedObj = null;
           showToast('به انبار منتقل شد 📦');
         } else {
-          placed.push({ id: iid, x: 50, y: it.wall ? 54 : 90, flip: false, scale: 1, z: it.wall ? 6 : 16 });
+          placed.push({ id: iid, x: 50, y: it.wall ? 54 : 90, flip: false, scale: 1, z: it.wall ? 6 : 16, rot: 0, skewX: 0, tilt: 1 });
           cityUi.selectedObj = { type: 'item', id: iid };
           showToast('داخل اتاق چیده شد ✨');
         }
         saveState(); renderCityRoot();
       });
 
-      root.querySelectorAll('[data-theme-id]').forEach(btn => btn.onclick = () => {
-        const tid = btn.dataset.themeId, th = getThemeById(tid);
-        if (!th) return;
-        if (!state.city.ownedThemes.includes(tid)) {
-          if (state.coins < th.price) { showToast(`سکه کافی نیست! به ${toFaNum((th.price - state.coins).toLocaleString('en-US'))} سکه دیگر نیاز داری 🪙`); return; }
-          state.coins -= th.price;
-          state.city.ownedThemes.push(tid);
-        }
-        const prevLv = getLocationLevelInfo(loc.id).level;
-        state.city.roomThemes[room.id] = tid;
-        saveState(); updateHeaderBadges();
-        const newLv = getLocationLevelInfo(loc.id).level;
-        showToast(newLv > prevLv ? `🎉 ${loc.name} به لول ${toFaNum(newLv)} رسید!` : `🎨 استایل «${th.name}» اعمال شد!`);
+      root.querySelectorAll('[data-preview-theme]').forEach(btn => btn.onclick = () => {
+        const tid = btn.dataset.previewTheme;
+        cityUi.previewThemeId = (cityUi.previewThemeId === tid) ? null : tid;
         renderCityRoot();
+        if (cityUi.previewThemeId) {
+          document.getElementById('roomStage')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast(`👁️ پیش‌نمایش «${getThemeById(tid).name}» فعال شد`);
+        }
       });
 
-      // Wire Pointer Drag & Drop on Stage (smooth mobile touch without locking page scroll)
+      root.querySelectorAll('[data-theme-id]').forEach(btn => btn.onclick = () => buyOrApplyTheme(btn.dataset.themeId));
+
+      // Wire Pointer Drag & Drop on Stage
       const stage = document.getElementById('roomStage');
       stage.addEventListener('pointerdown', (e) => {
         const dragEl = e.target.closest('[data-drag-type]');
@@ -3064,7 +3316,7 @@
     };
 
     function makeBackupString() {
-      return JSON.stringify({ app: 'coding504-pwa', version: 5, exportedAt: new Date().toISOString(), data: state }, null, 2);
+      return JSON.stringify({ app: 'coding504-pwa', version: 6, exportedAt: new Date().toISOString(), data: state }, null, 2);
     }
     function applyImportedData(raw) {
       try {
