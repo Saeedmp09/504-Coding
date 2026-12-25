@@ -656,6 +656,40 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .empty-state { text-align: center; padding: 26px 14px; color: var(--text-light); font-size: 13px; }
+  
+    .stage-item-inner svg { width: 100% !important; height: auto !important; display: block; }
+    .shop-preview { height: 90px; }
+    .shop-preview svg { width: auto; height: auto; max-width: 100%; max-height: 78px; display: block; }
+    .shop-preview img { max-height: 78px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+    .xp-exchange-card {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.06), rgba(234, 179, 8, 0.11));
+      border: 1.5px solid var(--key-border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+    .xp-packs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+    .xp-pack-btn {
+      background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 9px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+    .xp-pack-btn:active { transform: scale(0.96); }
+    .xp-pack-btn.ready { border-color: #eab308; background: var(--coin-bg); }
+    .xp-pack-btn.disabled { opacity: 0.55; }
+    .xp-pack-cost { font-size: 11.5px; font-weight: 800; color: var(--primary); }
+    .xp-pack-gain { font-size: 14px; font-weight: 900; color: var(--coin-text); }
+    .xp-pack-tag { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .opt-car-badge {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 7px;
+      border-radius: 999px; background: var(--coin-bg); color: var(--coin-text); margin-bottom: 2px;
+    }
+    .room-note-bar {
+      background: var(--coin-bg); border: 1px solid var(--key-border); color: var(--key-text);
+      border-radius: 12px; padding: 8px 11px; font-size: 11.5px; font-weight: 700; margin-bottom: 10px; line-height: 1.55;
+    }
+
   </style>
 </head>
 <body>
@@ -723,6 +757,18 @@
         <div class="stat-card"><div class="stat-icon">🔄</div><div class="stat-value" id="statReviews">۰</div><div class="stat-name">تعداد کل مرورها و آزمون‌ها</div></div>
         <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-value" id="statXp">۰</div><div class="stat-name">امتیاز کل (XP)</div></div>
       </div>
+
+      <div class="xp-exchange-card" id="xpExchangeCard">
+        <div class="section-title" style="margin-bottom:6px;">
+          <span>💱 تبدیل XP به سکه</span>
+          <span class="learned-tag yes" id="availXpBadge">قابل تبدیل: ۰ XP</span>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); line-height:1.5;">
+          XPهایی که از یادگیری و مرور گرفتی رو به سکه تبدیل کن (کل XP پروفایل تو کم نمیشه!).
+        </div>
+        <div class="xp-packs-grid" id="xpPacksGrid"></div>
+      </div>
+
 
       <div class="card">
         <div class="section-title">
@@ -998,7 +1044,7 @@
     // =========================================================================
     const LESSONS = window.LESSONS || [];
     const CITY_LOCATIONS = window.CITY_LOCATIONS || [];
-    const LEVEL_THRESHOLDS = window.LEVEL_THRESHOLDS || [0,180,420,750,1200,1800,2600,3600,4800,6500];
+    const LEVEL_THRESHOLDS = window.LEVEL_THRESHOLDS || [0,600,1300,2100,3000,4100,5400,6900,8600,10500];
     const OUTFITS = window.OUTFITS || [];
     const ROOM_THEMES = window.ROOM_THEMES || [];
     const FURNITURE_CATALOG = window.FURNITURE_CATALOG || [];
@@ -1062,7 +1108,7 @@
     // STATE MANAGEMENT (100% BACKWARD COMPATIBLE WITH V1/V2/V3)
     // =========================================================================
     const STORAGE_KEY = 'coding504_pwa_state_v1';
-    const SW_CACHE_NAME = 'coding504-v2.0.0';
+    const SW_CACHE_NAME = 'coding504-v2.1.0';
     const STREAK_STATE_URL = './__streak_state.json';
 
     function defaultState() {
@@ -1071,6 +1117,7 @@
         completedLessonsRewarded: {},
         reviewCount: 0,
         xp: 0,
+        xpSpent: 0,
         coins: 250,
         coinsMigrated: true,
         lastLessonId: 1,
@@ -1115,6 +1162,7 @@
         learned: parsed.learned && typeof parsed.learned === 'object' ? parsed.learned : {},
         completedLessonsRewarded: parsed.completedLessonsRewarded && typeof parsed.completedLessonsRewarded === 'object' ? parsed.completedLessonsRewarded : {},
         xp: Number(parsed.xp) || 0,
+        xpSpent: Math.max(0, Math.min(Number(parsed.xp) || 0, Number(parsed.xpSpent) || 0)),
         coins: Math.max(0, Math.round(coins)),
         coinsMigrated: true,
         reviewCount: Number(parsed.reviewCount) || 0,
@@ -1184,6 +1232,79 @@
     function toFaNum(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
     function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
     function escapeJs(s) { return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+
+    
+    // =========================================================================
+    // XP-TO-COINS CONVERTER (LIFETIME XP STAYS INTACT!)
+    // =========================================================================
+    const XP_EXCHANGE_PACKS = [
+      { id: 'xp_250',  xp: 250,  coins: 150, tag: 'بسته سریع' },
+      { id: 'xp_500',  xp: 500,  coins: 330, tag: '+۱۰٪ سود' },
+      { id: 'xp_1000', xp: 1000, coins: 750, tag: '⭐ +۲۵٪ سود' }
+    ];
+
+    function getAvailableXp() {
+      return Math.max(0, (Number(state.xp) || 0) - (Number(state.xpSpent) || 0));
+    }
+
+    function convertXpToCoins(xpCost, coinGain) {
+      const avail = getAvailableXp();
+      if (avail < xpCost) {
+        showToast(`XP قابل تبدیل کافی نیست! به ${toFaNum(xpCost - avail)} XP دیگر نیاز داری.`);
+        return false;
+      }
+      state.xpSpent = (Number(state.xpSpent) || 0) + xpCost;
+      state.coins = (Number(state.coins) || 0) + coinGain;
+      saveState();
+      updateHeaderBadges();
+      if (currentScreen === 'progress') renderProgressScreen();
+      if (currentScreen === 'city') renderCityRoot();
+      showToast(`🎉 ${toFaNum(xpCost)} XP به +${toFaNum(coinGain)} 🪙 سکه تبدیل شد!`);
+      return true;
+    }
+
+    function renderXpPacksInto(containerEl, onAfterConvert) {
+      if (!containerEl) return;
+      const avail = getAvailableXp();
+      containerEl.innerHTML = XP_EXCHANGE_PACKS.map(pk => {
+        const can = avail >= pk.xp;
+        return `<button class="xp-pack-btn ${can ? 'ready' : 'disabled'}" data-xp-cost="${pk.xp}" data-coin-gain="${pk.coins}">
+          <span class="xp-pack-tag">${pk.tag}</span>
+          <span class="xp-pack-cost">${toFaNum(pk.xp)} XP</span>
+          <span style="font-size:11px; color:var(--text-light);">⬇️</span>
+          <span class="xp-pack-gain">+${toFaNum(pk.coins)} 🪙</span>
+        </button>`;
+      }).join('');
+      containerEl.querySelectorAll('[data-xp-cost]').forEach(btn => {
+        btn.onclick = () => {
+          const ok = convertXpToCoins(Number(btn.dataset.xpCost), Number(btn.dataset.coinGain));
+          if (ok && onAfterConvert) onAfterConvert();
+        };
+      });
+    }
+
+    function openXpExchangeModal() {
+      function drawModal() {
+        const avail = getAvailableXp();
+        openModal(`
+          <div class="modal-title">
+            <span>💱 تبدیل XP به سکه</span>
+            <button class="btn btn-outline btn-sm" id="closeXpModalBtn">بستن</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; background:var(--bg-subtle); padding:10px 12px; border-radius:12px; border:1px solid var(--border-soft); font-size:12.5px; font-weight:800; margin-bottom:10px;">
+            <span>⚡ XP قابل تبدیل: <strong style="color:var(--primary);">${toFaNum(avail)}</strong></span>
+            <span>🪙 سکه فعلی: <strong style="color:var(--coin-text);">${toFaNum(state.coins.toLocaleString('en-US'))}</strong></span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">
+            با تبدیل XP، سکه‌های فروشگاهت شارژ میشه ولی رکورد کل XP پروفایلت (${toFaNum(state.xp)} XP) کم نمیشه.
+          </div>
+          <div class="xp-packs-grid" id="modalXpPacksGrid"></div>
+        `, !isModalOpen);
+        document.getElementById('closeXpModalBtn').onclick = () => closeModal();
+        renderXpPacksInto(document.getElementById('modalXpPacksGrid'), drawModal);
+      }
+      drawModal();
+    }
 
     function addCoins(amount) {
       if (!amount || amount <= 0) return;
@@ -1558,6 +1679,9 @@
       document.getElementById('statCoins').textContent = toFaNum(state.coins.toLocaleString('en-US'));
       document.getElementById('statReviews').textContent = toFaNum(state.reviewCount);
       document.getElementById('statXp').textContent = toFaNum(state.xp);
+      const availXp = getAvailableXp();
+      document.getElementById('availXpBadge').textContent = `قابل تبدیل: ${toFaNum(availXp)} XP`;
+      renderXpPacksInto(document.getElementById('xpPacksGrid'));
 
       const contId = getLessonLearnedCount(state.lastLessonId) < 12 ? state.lastLessonId : stats.nextLessonId;
       document.getElementById('continueStudyText').textContent = stats.learnedCount === 0
@@ -2386,11 +2510,11 @@
             <p style="font-size:12.5px; color:var(--text-muted); margin:0;">با یادگیری ۵۰۴ و اصطلاحات، سکه جمع کن؛ خونه‌ات رو بچین، ماشین بخر و بقیه شهر رو باز کن!</p>
             <div class="char-setup-grid">
               <div class="char-pick-card ${pickedGender==='girl'?'selected':''}" id="pickGirlCard">
-                <img src="./assets/char-girl-casual.webp" alt="شخصیت دختر">
+                <img src="./char-girl-casual.webp" alt="شخصیت دختر">
                 <div style="font-weight:900; font-size:14.5px;">شخصیت دختر</div>
               </div>
               <div class="char-pick-card ${pickedGender==='boy'?'selected':''}" id="pickBoyCard">
-                <img src="./assets/char-boy-casual.webp" alt="شخصیت پسر">
+                <img src="./char-boy-casual.webp" alt="شخصیت پسر">
                 <div style="font-weight:900; font-size:14.5px;">شخصیت پسر</div>
               </div>
             </div>
@@ -2453,11 +2577,14 @@
               <div style="font-size:11.5px; color:var(--coin-text); font-weight:800;">🪙 ${toFaNum(state.coins.toLocaleString('en-US'))} سکه</div>
             </div>
           </div>
-          <button class="btn btn-soft btn-sm" id="openWardrobeBtn">👗 کمد و استایل</button>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="btn btn-outline btn-sm" id="openXpModalCityBtn" title="تبدیل XP به سکه">💱 XP</button>
+            <button class="btn btn-soft btn-sm" id="openWardrobeBtn">👗 کمد</button>
+          </div>
         </div>
 
         <div class="city-map-wrap">
-          <img src="./assets/city-map.webp" alt="نقشه شهر" class="city-map-img" draggable="false">
+          <img src="./city-map.webp" alt="نقشه شهر" class="city-map-img" draggable="false">
           ${pinsHtml}
         </div>
 
@@ -2467,6 +2594,7 @@
         <div class="loc-grid">${cardsHtml}</div>`;
 
       document.getElementById('openWardrobeBtn').onclick = () => { cityUi.view = 'wardrobe'; renderCityRoot(); };
+      document.getElementById('openXpModalCityBtn').onclick = () => openXpExchangeModal();
       root.querySelectorAll('[data-open-loc]').forEach(el => {
         el.onclick = () => {
           const lid = el.dataset.openLoc;
@@ -2636,7 +2764,7 @@
           const isPlaced = placed.some(p => p.id === it.id);
           return `<div class="shop-card ${owned ? 'owned' : ''}">
             <div class="shop-preview">${window.renderFurnitureGraphic(it)}</div>
-            <div class="shop-name">${escapeHtml(it.name)}</div>
+            ${it.optional ? '<span class="opt-car-badge">⭐ خودروی لوکس (اختیاری)</span>' : ''}<div class="shop-name">${escapeHtml(it.name)}</div>
             <div class="shop-meta">
               <span>✨ +${toFaNum(it.decor)} دکور</span>
               <span style="color:var(--coin-text);">🪙 ${toFaNum(it.price.toLocaleString('en-US'))}</span>
@@ -2692,7 +2820,7 @@
 
         <div class="card" style="padding:10px 12px; margin-bottom:10px;">
           <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; margin-bottom:5px;">
-            <span>پیشرفت لول ${loc.name}</span>
+            <span>پیشرفت لول ${loc.name} <button class="ctrl-chip" id="roomXpConvertBtn" style="margin-right:4px; padding:2px 7px; font-size:10.5px;">💱 تبدیل XP</button></span>
             <span style="color:var(--primary);">${lvInfo.nextTarget ? `${toFaNum(lvInfo.score)} / ${toFaNum(lvInfo.nextTarget)} برای لول ${toFaNum(lvInfo.level+1)}` : 'حداکثر لول 🏆'}</span>
           </div>
           <div class="mini-bar"><div class="mini-bar-fill ${lvInfo.level>=5?'done':''}" style="width:${lvInfo.pct}%"></div></div>
@@ -2712,6 +2840,7 @@
           👆 وسایل یا شخصیت را با انگشت بکش و آزادانه داخل اتاق بچین
         </div>
 
+        ${room.note ? `<div class="room-note-bar">💡 ${escapeHtml(room.note)}</div>` : ''}
         <div class="subtab-bar">
           <button class="subtab-btn ${cityUi.panelTab==='shop'?'active':''}" data-ptab="shop">🛍️ فروشگاه اتاق (${toFaNum(roomItems.length)})</button>
           <button class="subtab-btn ${cityUi.panelTab==='inv'?'active':''}" data-ptab="inv">📦 انبار (${toFaNum(ownedInRoom.length)})</button>
@@ -2722,6 +2851,7 @@
 
       // Wire top & tab events
       document.getElementById('locBackBtn').onclick = () => { cityUi.view = 'map'; cityUi.selectedObj = null; renderCityRoot(); };
+      const rXpBtn = document.getElementById('roomXpConvertBtn'); if (rXpBtn) rXpBtn.onclick = () => openXpExchangeModal();
       const scTop = document.getElementById('showCharTopBtn');
       if (scTop) scTop.onclick = () => { charPos.hidden = false; saveState(); renderCityRoot(); };
 
@@ -2934,7 +3064,7 @@
     };
 
     function makeBackupString() {
-      return JSON.stringify({ app: 'coding504-pwa', version: 4, exportedAt: new Date().toISOString(), data: state }, null, 2);
+      return JSON.stringify({ app: 'coding504-pwa', version: 5, exportedAt: new Date().toISOString(), data: state }, null, 2);
     }
     function applyImportedData(raw) {
       try {
