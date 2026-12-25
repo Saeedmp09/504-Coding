@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coding504-v2.3.0';
+const CACHE_NAME = 'coding504-v2.4.0';
 const STREAK_STATE_URL = './__streak_state.json';
 const APP_SHELL = [
   "./",
@@ -27,8 +27,8 @@ const APP_SHELL = [
   "./char-girl-manto-spring.webp",
   "./char-girl-office.webp",
   "./city-map.webp",
-  "./data-504.js?v=6.1",
-  "./data-city.js?v=6.1",
+  "./data-504.js?v=6.2",
+  "./data-city.js?v=6.2",
   "./icon-192.png",
   "./icon-512.png",
   "./index.html",
@@ -43,7 +43,14 @@ const APP_SHELL = [
   "./sheet-office-m.webp",
   "./sheet-office-p.webp",
   "./sheet-office-wc.webp",
-  "./sheet-villa.webp"
+  "./sheet-villa.webp",
+  "./wall-home.webp",
+  "./wall-kitchen.webp",
+  "./wall-garage.webp",
+  "./wall-office.webp",
+  "./wall-cafe.webp",
+  "./wall-villa.webp",
+  "./wall-pool.webp"
 ];
 
 self.addEventListener('install', (event) => {

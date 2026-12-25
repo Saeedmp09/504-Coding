@@ -701,13 +701,22 @@
     .stage-char-breathe { animation: charBreathe 3.2s ease-in-out infinite; transform-origin: center bottom; }
 
     /* v6: Wallpaper Texture Layer + Live Preview Banner */
-    .room-wall-pattern {
-      position: absolute; left: 0; right: 0; top: 0; height: 74%;
-      background-repeat: repeat; background-size: 68px auto;
-      pointer-events: none; mix-blend-mode: multiply;
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 72%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 72%, rgba(0,0,0,0) 100%);
-      transition: opacity 0.25s ease;
+    .room-wall-layer {
+      position: absolute; inset: 0; pointer-events: none;
+      isolation: isolate;
+      -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-position: center; mask-position: center;
+    }
+    .room-wall-fill {
+      position: absolute; inset: 0;
+      background-repeat: repeat; background-position: center top;
+      pointer-events: none;
+    }
+    .room-wall-shade {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: fill; pointer-events: none;
+      mix-blend-mode: multiply; opacity: 0.94;
     }
     .preview-banner {
       background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
@@ -1083,8 +1092,8 @@
   <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
   <div class="toast" id="toastEl"></div>
 
-  <script src="./data-504.js?v=6.1"></script>
-  <script src="./data-city.js?v=6.1"></script>
+  <script src="./data-504.js?v=6.2"></script>
+  <script src="./data-city.js?v=6.2"></script>
   <script>
     // =========================================================================
     // DATA REFERENCES & SEMANTIC CONFLICT DETECTOR
@@ -1196,7 +1205,7 @@
     // STATE MANAGEMENT (100% BACKWARD COMPATIBLE WITH V1/V2/V3)
     // =========================================================================
     const STORAGE_KEY = 'coding504_pwa_state_v1';
-    const SW_CACHE_NAME = 'coding504-v2.3.0';
+    const SW_CACHE_NAME = 'coding504-v2.4.0';
     const STREAK_STATE_URL = './__streak_state.json';
 
     function defaultState() {
@@ -2892,9 +2901,10 @@
       const activeThemeId = cityUi.previewThemeId || savedThemeId;
       const theme = getThemeById(activeThemeId);
       const isPreviewing = !!cityUi.previewThemeId;
-      const bgFilter = theme.id === 'theme_default' ? (room.defaultFilter || 'none') : theme.filter;
-      const wallPattern = theme.wallPattern && theme.wallPattern !== 'none' ? theme.wallPattern : 'none';
-      const wallOp = theme.wallOp || 0;
+      const bgFilter = room.defaultFilter || 'none';
+      const wallBg = theme.wallBg && theme.wallBg !== 'none' ? theme.wallBg : 'none';
+      const wallSize = theme.wallSize || '72px auto';
+      const wallMask = room.wallMask || '';
 
       const placed = getRoomPlaced(room.id);
       const charPos = ensureRoomCharPos(room.id);
@@ -3081,8 +3091,12 @@
 
         <div class="room-stage" id="roomStage">
           <img src="${room.bg}" alt="${escapeHtml(room.name)}" class="room-bg-img" style="filter:${bgFilter};" draggable="false">
-          ${wallPattern !== 'none' ? `<div class="room-wall-pattern" style="background-image:${wallPattern}; opacity:${wallOp};"></div>` : ''}
-          <div class="room-theme-overlay" style="background:${theme.overlay};"></div>
+          ${(wallBg !== 'none' && wallMask) ? `
+            <div class="room-wall-layer" style="-webkit-mask-image:url('${wallMask}'); mask-image:url('${wallMask}');">
+              <div class="room-wall-fill" style="background-image:${wallBg}; background-size:${wallSize};"></div>
+              <img src="${wallMask}" alt="" class="room-wall-shade" draggable="false">
+            </div>` : ''}
+          ${(theme.overlay && theme.overlay !== 'none') ? `<div class="room-theme-overlay" style="background:${theme.overlay};"></div>` : ''}
           ${placedHtml}
           ${charHtml}
         </div>
