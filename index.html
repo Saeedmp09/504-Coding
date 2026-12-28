@@ -928,6 +928,154 @@
     .shop-en-name { font-size: 10.5px; color: var(--primary); font-weight: 800; opacity: 0.85; direction: ltr; text-align: left; }
 
 
+  
+    /* ==================== V8.0 STYLES ==================== */
+    /* Word-by-word arrow breakdown */
+    .wb-box {
+      margin-top: 8px; padding: 10px 9px; border-radius: 14px;
+      background: var(--bg-subtle); border: 1.5px dashed var(--border);
+      text-align: right;
+    }
+    .wb-header {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 10.5px; font-weight: 800; color: var(--text-light); margin-bottom: 8px;
+    }
+    .wb-grid {
+      display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; justify-content: flex-start;
+    }
+    .wb-card {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 8px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: var(--bg-card); cursor: pointer; font-family: inherit;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      min-width: 44px; max-width: 195px;
+    }
+    .wb-card:active { transform: scale(0.94); }
+    .wb-card.chunk { border-color: rgba(37,99,235,0.4); background: rgba(37,99,235,0.06); }
+    .wb-card.idiom { border-color: rgba(217,119,6,0.55); background: rgba(245,158,11,0.10); }
+    .wb-card.w504 { border-color: rgba(124,58,237,0.5); background: rgba(124,58,237,0.09); }
+    .wb-en { font-size: 12.5px; font-weight: 800; color: var(--primary); direction: ltr; line-height: 1.25; }
+    .wb-card.idiom .wb-en { color: #b45309; }
+    body.dark .wb-card.idiom .wb-en { color: #fbbf24; }
+    .wb-card.w504 .wb-en { color: #6d28d9; }
+    body.dark .wb-card.w504 .wb-en { color: #c4b5fd; }
+    .wb-arrow { font-size: 10px; color: var(--text-light); line-height: 1; font-weight: 900; }
+    .wb-fa { font-size: 11px; font-weight: 700; color: var(--text); direction: rtl; text-align: center; line-height: 1.3; }
+    .wb-tag { font-size: 9px; font-weight: 800; opacity: 0.85; }
+
+    /* Dynamic Room Event NPC + Exclamation Bubble */
+    .stage-event-npc {
+      position: absolute; transform: translate(-50%, -100%);
+      cursor: pointer; z-index: 26; width: 17%;
+      display: flex; flex-direction: column; align-items: center;
+      filter: drop-shadow(0 6px 10px rgba(15,23,42,0.35));
+      transition: transform 0.16s;
+    }
+    .stage-event-npc:hover, .stage-event-npc:active { transform: translate(-50%, -100%) scale(1.05); }
+    .stage-event-npc img { width: 100%; height: auto; display: block; pointer-events: none; }
+    .event-bang-bubble {
+      position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg,#f59e0b,#ef4444); color: #fff;
+      font-size: 13px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+      border: 2px solid #fff; box-shadow: 0 4px 12px rgba(239,68,68,0.45);
+      white-space: nowrap; animation: bounceBang 1.2s ease-in-out infinite;
+    }
+    @keyframes bounceBang {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-6px); }
+    }
+    .room-event-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(37,99,235,0.10));
+      border: 1.5px solid #f59e0b; border-radius: 15px; padding: 10px 12px;
+      margin: 8px 0 10px; box-shadow: var(--shadow-sm);
+    }
+    .room-event-banner .ev-thumb {
+      width: 44px; height: 52px; border-radius: 11px; overflow: hidden;
+      background: rgba(255,255,255,0.7); flex-shrink: 0; display: flex; justify-content: center; align-items: flex-end;
+    }
+    .room-event-banner .ev-thumb img { height: 100%; width: auto; object-fit: contain; }
+
+    /* CEFR Level Stepper */
+    .cefr-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 11px;
+    }
+    .cefr-pill {
+      padding: 8px 5px; border-radius: 13px; border: 1.5px solid var(--border);
+      background: var(--bg-card); cursor: pointer; text-align: center; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: all 0.15s;
+    }
+    .cefr-pill.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--shadow-sm); }
+    .cefr-pill.locked { opacity: 0.55; }
+    .cefr-code { font-size: 13px; font-weight: 900; color: var(--text); }
+    .cefr-sub { font-size: 9.5px; font-weight: 700; color: var(--text-muted); }
+    .lvl-badge {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 900;
+      padding: 2px 7px; border-radius: 999px; color: #fff;
+    }
+    .lvl-A1 { background: #16a34a; }
+    .lvl-A2 { background: #2563eb; }
+    .lvl-B1 { background: #ea580c; }
+    .lvl-B2 { background: #dc2626; }
+
+    /* Turn Progress Dots */
+    .turn-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 9px; }
+    .turn-dot { width: 26px; height: 6px; border-radius: 999px; background: var(--border); transition: background 0.2s; }
+    .turn-dot.done { background: var(--success); }
+    .turn-dot.cur { background: var(--primary); }
+
+    /* Graded Multi-Page Storybooks */
+    .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .book-card {
+      background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 16px;
+      overflow: hidden; cursor: pointer; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; transition: transform 0.15s, border-color 0.15s;
+    }
+    .book-card:active { transform: scale(0.98); }
+    .book-card.done { border-color: var(--success); }
+    .book-cover {
+      height: 86px; padding: 10px; color: #fff; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .book-cover-ic { font-size: 32px; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25)); }
+    .book-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .book-title-fa { font-size: 13px; font-weight: 900; color: var(--text); line-height: 1.35; }
+    .book-title-en { font-size: 11px; font-weight: 700; color: var(--primary); direction: ltr; text-align: left; }
+    .book-meta { font-size: 10.5px; color: var(--text-muted); margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+
+    .reader-paper {
+      background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 15px 14px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
+    }
+    .reader-para-card {
+      padding: 11px 0; border-bottom: 1px dashed var(--border-soft);
+    }
+    .reader-para-card:last-child { border-bottom: none; padding-bottom: 2px; }
+    .reader-en {
+      font-size: 15.5px; line-height: 1.95; font-weight: 600; color: var(--text);
+      direction: ltr; text-align: left;
+    }
+    .reader-fa {
+      font-size: 13px; line-height: 1.75; color: var(--text-muted); font-weight: 600;
+      margin-top: 7px; padding: 8px 10px; border-radius: 11px; background: var(--bg-subtle);
+    }
+    .story-hl-word {
+      display: inline; padding: 1px 5px; border-radius: 6px; cursor: pointer;
+      background: rgba(37,99,235,0.12); color: var(--primary); font-weight: 800;
+      border-bottom: 2px dotted var(--primary); transition: background 0.15s;
+    }
+    .story-hl-word.w504 {
+      background: rgba(245,158,11,0.18); color: #b45309; border-bottom-color: #d97706;
+    }
+    body.dark .story-hl-word.w504 { color: #fbbf24; }
+    .vocab-pop-card {
+      background: linear-gradient(135deg, var(--primary-soft), var(--bg-card));
+      border: 1.5px solid var(--primary); border-radius: 15px; padding: 12px 13px;
+      margin-bottom: 11px; box-shadow: var(--shadow-sm);
+    }
+    .reader-nav-row { display: flex; gap: 8px; margin-top: 10px; }
+
   </style>
 </head>
 <body>
@@ -1282,6 +1430,7 @@
           <button class="btn btn-soft btn-sm" id="copyBackupBtn">📋 کپی متن بکاپ</button>
           <button class="btn btn-outline btn-sm" id="pasteBackupBtn">📝 بازیابی از متن</button>
         </div>
+        <button class="btn btn-soft btn-sm btn-block" style="margin-top:8px;" id="settingsImportConvBtn">📥 افزودن بسته مکالمه سفارشی (JSON)</button>
         <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
       </div>
 
@@ -1306,9 +1455,11 @@
   <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
   <div class="toast" id="toastEl"></div>
 
-  <script src="./data-504.js?v=7.0"></script>
-  <script src="./data-city.js?v=7.0"></script>
-  <script src="./data-world.js?v=7.0"></script>
+  <script src="./data-504.js?v=8.0"></script>
+  <script src="./data-city.js?v=8.0"></script>
+  <script src="./data-world.js?v=8.0"></script>
+  <script src="./data-conversations.js?v=8.0"></script>
+  <script src="./data-stories.js?v=8.0"></script>
   <script>
     // =========================================================================
     // DATA REFERENCES & SEMANTIC CONFLICT DETECTOR
@@ -1326,6 +1477,11 @@
     const CAFE_DIALOGUES = window.CAFE_DIALOGUES || [];
     const WORK_EMAILS = window.WORK_EMAILS || [];
     const STORY_CHALLENGES = window.STORY_CHALLENGES || [];
+    const CONVERSATION_LEVELS = window.CONVERSATION_LEVELS || [];
+    const ROOM_EVENTS = window.ROOM_EVENTS || [];
+    const GRADED_STORIES = window.GRADED_STORIES || [];
+    const PHRASE_CHUNKS = window.PHRASE_CHUNKS || [];
+    const GLOSSARY_DICT = window.GLOSSARY_DICT || {};
 
     if (typeof window.renderFurnitureGraphic !== 'function') {
       window.renderFurnitureGraphic = function(it) {
@@ -1425,7 +1581,7 @@
     // STATE MANAGEMENT (100% BACKWARD COMPATIBLE WITH V1/V2/V3)
     // =========================================================================
     const STORAGE_KEY = 'coding504_pwa_state_v1';
-    const SW_CACHE_NAME = 'coding504-v3.0.0';
+    const SW_CACHE_NAME = 'coding504-v8.0.0';
     const STREAK_STATE_URL = './__streak_state.json';
 
     function defaultState() {
@@ -1451,7 +1607,10 @@
           doneEmails: {},
           doneStories: {},
           interviewPassed: {},
-          npcHearts: {}
+          npcHearts: {},
+          doneEvents: {},
+          doneGradedBooks: {},
+          customEvents: []
         },
         city: {
           created: false,
@@ -1546,7 +1705,10 @@
             doneEmails: w.doneEmails && typeof w.doneEmails === 'object' ? w.doneEmails : {},
             doneStories: w.doneStories && typeof w.doneStories === 'object' ? w.doneStories : {},
             interviewPassed: w.interviewPassed && typeof w.interviewPassed === 'object' ? w.interviewPassed : {},
-            npcHearts: w.npcHearts && typeof w.npcHearts === 'object' ? w.npcHearts : {}
+            npcHearts: w.npcHearts && typeof w.npcHearts === 'object' ? w.npcHearts : {},
+            doneEvents: w.doneEvents && typeof w.doneEvents === 'object' ? w.doneEvents : {},
+            doneGradedBooks: w.doneGradedBooks && typeof w.doneGradedBooks === 'object' ? w.doneGradedBooks : {},
+            customEvents: Array.isArray(w.customEvents) ? w.customEvents : []
           };
         })(),
         city: {
@@ -2740,6 +2902,147 @@
     document.getElementById('startIdiomQuizBtn').onclick = () => startQuiz('mixed', getFilteredIdiomsForQuiz(), true);
     document.getElementById('startIdiomFlashBtn').onclick = () => startQuiz('flashcard', getFilteredIdiomsForQuiz(), true);
 
+
+    // =========================================================================
+    // WORD-BY-WORD ARROW BREAKDOWN ENGINE (INTERLINEAR LEARNING)
+    // =========================================================================
+    const WORD_504_MAP = new Map();
+    ALL_WORDS.forEach(item => {
+      const k = String(item.w || '').trim().toLowerCase();
+      if (k && !WORD_504_MAP.has(k)) WORD_504_MAP.set(k, item);
+      (item.s || []).forEach(syn => {
+        const sk = String(syn.w || '').trim().toLowerCase();
+        if (sk && !WORD_504_MAP.has(sk)) WORD_504_MAP.set(sk, { w: syn.w, m: syn.m, k: syn.k, p: syn.p, lessonId: item.lessonId });
+      });
+    });
+
+    const SORTED_CHUNKS = (() => {
+      const combined = [];
+      (PHRASE_CHUNKS || []).forEach(c => {
+        if (Array.isArray(c) && c[0]) combined.push({ en: String(c[0]).toLowerCase(), fa: c[1], kind: c[2] || 'chunk' });
+      });
+      (DEFAULT_IDIOMS || []).forEach(id => {
+        const p = String(id.phrase || '').replace(/[!?.()]/g, '').trim().toLowerCase();
+        if (p && p.includes(' ')) combined.push({ en: p, fa: id.meaning.split('/')[0].trim(), kind: 'idiom' });
+      });
+      return combined.sort((a, b) => b.en.length - a.en.length);
+    })();
+
+    function lookupSingleWordFa(rawToken) {
+      const clean = String(rawToken || '').replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '').toLowerCase();
+      if (!clean) return { fa: '—', kind: '' };
+      if (WORD_504_MAP.has(clean)) {
+        const w = WORD_504_MAP.get(clean);
+        return { fa: String(w.m || '').split(/[،,\/]/)[0].trim(), kind: 'w504', code: w.k, lessonId: w.lessonId };
+      }
+      if (GLOSSARY_DICT[clean]) return { fa: GLOSSARY_DICT[clean], kind: '' };
+      // Simple English morphological fallbacks (-s, -es, -ed, -ing, -ly, 's)
+      const stems = [];
+      if (clean.endsWith("'s")) stems.push(clean.slice(0, -2));
+      if (clean.endsWith("ies") && clean.length > 4) stems.push(clean.slice(0, -3) + 'y');
+      if (clean.endsWith("ied") && clean.length > 4) stems.push(clean.slice(0, -3) + 'y');
+      if (clean.endsWith("es") && clean.length > 3) stems.push(clean.slice(0, -2));
+      if (clean.endsWith("s") && clean.length > 3) stems.push(clean.slice(0, -1));
+      if (clean.endsWith("ed") && clean.length > 4) { stems.push(clean.slice(0, -2)); stems.push(clean.slice(0, -1)); }
+      if (clean.endsWith("ing") && clean.length > 5) { stems.push(clean.slice(0, -3)); stems.push(clean.slice(0, -3) + 'e'); }
+      if (clean.endsWith("ly") && clean.length > 4) stems.push(clean.slice(0, -2));
+      for (const st of stems) {
+        if (WORD_504_MAP.has(st)) {
+          const w = WORD_504_MAP.get(st);
+          return { fa: String(w.m || '').split(/[،,\/]/)[0].trim(), kind: 'w504', code: w.k, lessonId: w.lessonId };
+        }
+        if (GLOSSARY_DICT[st]) return { fa: GLOSSARY_DICT[st], kind: '' };
+      }
+      if (/^\d+$/.test(clean)) return { fa: toFaNum(clean), kind: '' };
+      return { fa: '•••', kind: '' };
+    }
+
+    function autoChunkSentence(sentence, extraVocabList = null) {
+      const text = String(sentence || '').replace(/[“”"]/g, '').trim();
+      if (!text) return [];
+      const extraMap = new Map();
+      (extraVocabList || []).forEach(v => {
+        if (v && v.w) extraMap.set(String(v.w).toLowerCase(), { fa: String(v.fa || '').split('/')[0].trim(), kind: v.is504 ? 'w504' : 'chunk' });
+      });
+      const words = text.split(/\s+/).filter(Boolean);
+      const out = [];
+      let i = 0;
+      while (i < words.length) {
+        let matched = null;
+        // Try multi-word match up to 5 tokens
+        for (let span = Math.min(5, words.length - i); span >= 2; span--) {
+          const sliceRaw = words.slice(i, i + span).join(' ');
+          const norm = sliceRaw.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '').toLowerCase();
+          if (extraMap.has(norm)) {
+            const ex = extraMap.get(norm);
+            matched = [sliceRaw, ex.fa, ex.kind];
+            i += span;
+            break;
+          }
+          const found = SORTED_CHUNKS.find(c => c.en === norm);
+          if (found) {
+            matched = [sliceRaw, found.fa, found.kind];
+            i += span;
+            break;
+          }
+        }
+        if (matched) { out.push(matched); continue; }
+        const tok = words[i];
+        const norm1 = tok.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '').toLowerCase();
+        if (extraMap.has(norm1)) {
+          const ex = extraMap.get(norm1);
+          out.push([tok, ex.fa, ex.kind]);
+        } else {
+          const info = lookupSingleWordFa(tok);
+          out.push([tok, info.fa, info.kind]);
+        }
+        i++;
+      }
+      return out;
+    }
+
+    function renderWordBreakdownHtml(enText, explicitChunks = null, extraVocab = null) {
+      const list = (Array.isArray(explicitChunks) && explicitChunks.length)
+        ? explicitChunks
+        : autoChunkSentence(enText, extraVocab);
+      if (!list.length) return '';
+      const cards = list.map(ch => {
+        const en = ch[0] || '', fa = ch[1] || '•••', kind = ch[2] || '';
+        const cls = kind === 'idiom' ? 'idiom' : (kind === '504' || kind === 'w504' ? 'w504' : (kind === 'chunk' ? 'chunk' : ''));
+        const badge = kind === 'idiom' ? '✨ اصطلاح' : ((kind === '504' || kind === 'w504') ? '🔑 ۵۰۴' : '');
+        const speakClean = String(en).replace(/[—–]/g, ' ').trim();
+        return `<button type="button" class="wb-card ${cls}" data-wb-say="${escapeHtml(speakClean)}" title="لمس برای تلفظ">
+          <span class="wb-en">${escapeHtml(en)}</span>
+          <span class="wb-arrow">↓</span>
+          <span class="wb-fa">${escapeHtml(fa)}</span>
+          ${badge ? `<span class="wb-tag">${badge}</span>` : ''}
+        </button>`;
+      }).join('');
+      return `<div class="wb-box">
+        <div class="wb-header">
+          <span>🔍 تجزیه کلمه‌به‌کلمه (هر کارت را لمس کن تا تلفظ شود)</span>
+          <span>🔊</span>
+        </div>
+        <div class="wb-grid">${cards}</div>
+      </div>`;
+    }
+
+    function bindWordBreakdownClicks(container) {
+      if (!container) return;
+      container.querySelectorAll('[data-wb-say]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const phrase = btn.dataset.wbSay;
+          speakWord(phrase, false, btn);
+          const clean = phrase.replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, '').toLowerCase();
+          if (WORD_504_MAP.has(clean)) {
+            const w = WORD_504_MAP.get(clean);
+            showToast(`🔑 ۵۰۴ (درس ${toFaNum(w.lessonId)}): ${w.w} = ${w.m} • کد: ${w.k}`);
+          }
+        };
+      });
+    }
+
     function renderIdiomsScreen() {
       const q = idiomSearchInput.value.trim().toLowerCase();
       const wrap = document.getElementById('idiomsListWrap');
@@ -2770,12 +3073,26 @@
             </div>
           </div>
           ${it.note ? `<div class="idiom-note">💡 ${escapeHtml(it.note)}</div>` : ''}
-          ${it.example ? `<div class="idiom-example ltr">"${escapeHtml(it.example)}"</div>` : ''}
+          ${it.example ? `<div class="idiom-example ltr" style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span>"${escapeHtml(it.example)}"</span><button type="button" class="ctrl-chip" style="flex-shrink:0;font-size:10px;padding:3px 7px;" data-act="wb">🔍 کلمه‌به‌کلمه</button></div><div class="idiom-wb-slot" style="display:none;"></div>` : ''}
           ${it.source ? `<div style="margin-top:6px;"><span class="learned-tag">🎬 ${escapeHtml(it.source)}</span></div>` : ''}`;
         card.querySelector('[data-act="speak"]').onclick = function() { speakWord(it.phrase, false, this); };
         card.querySelector('[data-act="slow"]').onclick = function() { speakWord(it.phrase, true, this); };
         card.querySelector('[data-act="edit"]').onclick = () => openIdiomFormModal(it);
         card.querySelector('[data-act="del"]').onclick = () => confirmDeleteIdiom(it);
+        const wbBtn = card.querySelector('[data-act="wb"]');
+        if (wbBtn && it.example) {
+          wbBtn.onclick = () => {
+            const slot = card.querySelector('.idiom-wb-slot');
+            if (!slot) return;
+            if (slot.style.display === 'none') {
+              slot.innerHTML = renderWordBreakdownHtml(it.example);
+              slot.style.display = 'block';
+              bindWordBreakdownClicks(slot);
+            } else {
+              slot.style.display = 'none';
+            }
+          };
+        }
         wrap.appendChild(card);
       });
     }
@@ -3090,29 +3407,55 @@
     // WORK EMAILS, STAFF HIRING/INTERVIEWS & INTERACTIVE STORIES
     // =========================================================================
     const cityUi = {
-      view: 'map', // 'map' | 'location' | 'wardrobe' | 'dialogues' | 'emails' | 'stories' | 'citizens'
+      view: 'map', // 'map' | 'location' | 'wardrobe' | 'dialogues' | 'event' | 'emails' | 'stories' | 'citizens'
       locId: 'home',
       roomId: 'home_living',
       panelTab: 'shop', // 'shop' | 'inv' | 'themes' | 'staff'
-      wardrobeTab: 'outfits',
       selectedObj: null, // { type: 'item', id } | { type: 'char' } | { type: 'npc', id } | null
       showTransform: false,
       previewThemeId: null,
       themeCat: 'همه',
-      // Dialogue / Email / Story studio state
+      roomEventsMap: {}, // roomId -> eventId (random active encounter per room visit)
+      // Step-by-step Conversations & Multi-turn Event Studio
+      dlgMainTab: 'levels', // 'levels' | 'cafe'
+      convLevelFilter: 'A1',
+      convLocFilter: 'all',
+      activeEventId: null,
+      eventTurnIdx: 0,
+      eventAnswered: null, // { idx, ok }
+      eventCorrectCount: 0,
+      eventShowFa: false,
+      eventShowWb: false,
+      eventListenOnly: false,
+      eventReturnView: 'dialogues', // 'dialogues' | 'location'
+      // Classic Cafe dialogues
       activeDialogueId: null,
-      dialogueFilter: 'all', // 'all' | 'todo' | 'done'
+      dialogueFilter: 'all',
       dialogueListenOnly: false,
       dialogueShowFa: false,
-      dialogueAnswered: null, // { idx, ok }
+      dialogueShowWb: false,
+      dialogueAnswered: null,
+      // Work emails
       activeEmailId: null,
-      emailBuildingFilter: 'all', // 'all' | 'office' | 'company'
+      emailBuildingFilter: 'all',
       emailListenOnly: false,
       emailShowFa: false,
+      emailShowWb: false,
       emailAnswered: null,
+      // Graded Multi-page Stories + Cloze
+      storyMainTab: 'books', // 'books' | 'cloze'
+      bookLevelFilter: 'all',
+      activeBookId: null,
+      bookPageIdx: 0, // 0..pages.length-1, or pages.length for quiz
+      bookShowFa: false,
+      bookOpenWb: {}, // paraIdx -> bool
+      bookSelectedVocab: null, // vocab obj
+      bookQuizAnswers: {}, // qIdx -> optIdx
+      bookQuizDone: false,
       activeStoryId: null,
       storyCat: 'همه',
       storyShowFa: false,
+      storyShowWb: false,
       storyAnswered: null,
       dynamicStory: null
     };
@@ -3123,6 +3466,58 @@
     function getLocationById(id) { return CITY_LOCATIONS.find(l => l.id === id) || CITY_LOCATIONS[0]; }
     function getStaffById(id) { return STAFF_ROSTER.find(s => s.id === id); }
     function getAnyNpcById(id) { return TOWN_NPCS.find(n => n.id === id) || STAFF_ROSTER.find(s => s.id === id) || TOWN_NPCS[0]; }
+
+    function getAllRoomEvents() {
+      const custom = Array.isArray(state.world.customEvents) ? state.world.customEvents : [];
+      return [...ROOM_EVENTS, ...custom];
+    }
+
+    function getLevelDoneCount(lvlId) {
+      const done = state.world.doneEvents || {};
+      return getAllRoomEvents().filter(e => e.level === lvlId && done[e.id]).length;
+    }
+
+    function isConvLevelUnlocked(lvlId) {
+      if (state.settings.unlockAllTest) return true;
+      const meta = CONVERSATION_LEVELS.find(l => l.id === lvlId);
+      if (!meta || !meta.prev) return true;
+      return getLevelDoneCount(meta.prev) >= (meta.unlockNeed || 2);
+    }
+
+    function pickDynamicEventForRoom(roomId, forceNew = false) {
+      if (!forceNew && cityUi.roomEventsMap[roomId]) {
+        const existing = getAllRoomEvents().find(e => e.id === cityUi.roomEventsMap[roomId]);
+        if (existing) return existing;
+      }
+      const all = getAllRoomEvents();
+      const matching = all.filter(e => Array.isArray(e.roomIds) && e.roomIds.includes(roomId));
+      if (!matching.length) return null;
+      const unlocked = matching.filter(e => isConvLevelUnlocked(e.level));
+      const pool = unlocked.length ? unlocked : matching;
+      const done = state.world.doneEvents || {};
+      const undone = pool.filter(e => !done[e.id] && e.id !== cityUi.roomEventsMap[roomId]);
+      const src = undone.length ? undone : pool.filter(e => e.id !== cityUi.roomEventsMap[roomId]);
+      const chosen = (src.length ? src : pool)[Math.floor(Math.random() * (src.length ? src.length : pool.length))];
+      cityUi.roomEventsMap[roomId] = chosen ? chosen.id : null;
+      return chosen || null;
+    }
+
+    function startRoomEvent(ev, returnView = 'dialogues') {
+      if (!ev) return;
+      cityUi.activeEventId = ev.id;
+      cityUi.eventTurnIdx = 0;
+      cityUi.eventAnswered = null;
+      cityUi.eventCorrectCount = 0;
+      cityUi.eventShowFa = false;
+      cityUi.eventShowWb = false;
+      cityUi.eventListenOnly = false;
+      cityUi.eventReturnView = returnView;
+      cityUi.view = 'event';
+      renderCityRoot();
+      if (ev.turns && ev.turns[0]) {
+        setTimeout(() => speakWord(ev.turns[0].npcEn, false), 180);
+      }
+    }
 
     function getStaffDailyNet(emp, level) {
       const lv = Math.max(1, Math.min(3, Number(level) || 1));
@@ -3183,7 +3578,6 @@
           if (th) score += th.decor;
         }
       });
-      // Hired staff in this building also boost building prestige!
       Object.entries(state.world.staff || {}).forEach(([eid, st]) => {
         const emp = getStaffById(eid);
         if (emp && emp.buildingId === locId) score += 160 * (st.level || 1);
@@ -3240,6 +3634,7 @@
         if (!state.city.created) { renderCharacterSetup(root); return; }
         if (cityUi.view === 'wardrobe') { renderWardrobeView(root); return; }
         if (cityUi.view === 'location') { renderLocationRoomView(root); return; }
+        if (cityUi.view === 'event') { renderRoomEventView(root); return; }
         if (cityUi.view === 'dialogues') { renderDialoguesStudio(root); return; }
         if (cityUi.view === 'emails') { renderWorkEmailsStudio(root); return; }
         if (cityUi.view === 'stories') { renderStoriesStudio(root); return; }
@@ -3260,7 +3655,7 @@
           <div class="card" style="text-align:center;">
             <div style="font-size:28px; margin-bottom:4px;">🏙️</div>
             <h2 style="margin:0 0 4px; font-size:18px;">شخصیتت رو انتخاب کن!</h2>
-            <p style="font-size:12.5px; color:var(--text-muted); margin:0;">از خونه و کافه-کتاب شروع کن، با اهالی شهر انگلیسی حرف بزن، تیم استخدام کن و به شرکت و ویلای لوکس برس!</p>
+            <p style="font-size:12.5px; color:var(--text-muted); margin:0;">از خونه و کافه-کتاب شروع کن، مرحله‌به‌مرحله از A1 تا B2 انگلیسی حرف بزن، کتاب‌های داستانی بخون و شهرت رو بساز!</p>
             <div class="char-setup-grid">
               <div class="char-pick-card ${pickedGender==='girl'?'selected':''}" id="pickGirlCard">
                 <img src="./char-girl-casual.webp" alt="شخصیت دختر">
@@ -3297,10 +3692,12 @@
       const outfit = getOutfitById(state.city.outfitId);
       const imm = !!state.settings.immersion;
       const vault = getTeamVaultSummary();
-      const doneDlgCnt = Object.keys(state.world.doneDialogues || {}).length;
+      const allEvs = getAllRoomEvents();
+      const doneEvCnt = Object.keys(state.world.doneEvents || {}).length;
+      const doneBookCnt = Object.keys(state.world.doneGradedBooks || {}).length;
       const doneEmlCnt = Object.keys(state.world.doneEmails || {}).length;
-      const doneStrCnt = Object.keys(state.world.doneStories || {}).length;
-      const todoCafeDlg = Math.max(0, CAFE_DIALOGUES.length - doneDlgCnt);
+      const todoHomeEv = allEvs.filter(e => e.locId === 'home' && isConvLevelUnlocked(e.level) && !(state.world.doneEvents || {})[e.id]).length;
+      const todoCafeEv = allEvs.filter(e => e.locId === 'cafe' && isConvLevelUnlocked(e.level) && !(state.world.doneEvents || {})[e.id]).length;
       const todoOfficeEml = WORK_EMAILS.filter(e => e.buildingId === 'office' && !(state.world.doneEmails || {})[e.id]).length;
       const todoCompEml = WORK_EMAILS.filter(e => e.buildingId === 'company' && !(state.world.doneEmails || {})[e.id]).length;
 
@@ -3308,7 +3705,8 @@
         const unlocked = isLocationUnlocked(loc.id);
         const lv = getLocationLevelInfo(loc.id).level;
         let badge = '';
-        if (unlocked && loc.id === 'cafe' && todoCafeDlg > 0) badge = `<span class="map-pin-badge">💬 ${toFaNum(todoCafeDlg)}</span>`;
+        if (unlocked && loc.id === 'home' && todoHomeEv > 0) badge = `<span class="map-pin-badge">❗ ${toFaNum(todoHomeEv)}</span>`;
+        if (unlocked && loc.id === 'cafe' && todoCafeEv > 0) badge = `<span class="map-pin-badge">💬 ${toFaNum(todoCafeEv)}</span>`;
         if (unlocked && loc.id === 'office' && todoOfficeEml > 0) badge = `<span class="map-pin-badge">📧 ${toFaNum(todoOfficeEml)}</span>`;
         if (unlocked && loc.id === 'company' && todoCompEml > 0) badge = `<span class="map-pin-badge">📧 ${toFaNum(todoCompEml)}</span>`;
         return `<button class="map-pin ${unlocked ? '' : 'locked'}" style="left:${loc.mapX}%; top:${loc.mapY}%;" data-open-loc="${loc.id}">
@@ -3341,10 +3739,10 @@
         <div class="vault-banner">
           <div class="vault-top">
             <div>
-              <div style="font-size:13.5px; font-weight:900; margin-bottom:2px;">🚀 شهر زنده‌ی انگلیسی تو آماده‌ست!</div>
-              <div class="vault-sub">وارد <strong>کافه-کتاب</strong> یا <strong>دفتر کار</strong> شو، با کارمندها به انگلیسی مصاحبه و استخدامشون کن تا هر روز برات سکه تولید کنن!</div>
+              <div style="font-size:13.5px; font-weight:900; margin-bottom:2px;">🚀 شهر زنده و پویای انگلیسی (نسخه ۸)</div>
+              <div class="vault-sub">وارد <strong>خانه</strong> یا <strong>کافه</strong> شو تا اتفاق‌های پویا با خانواده و اهالی شهر رو تجربه کنی، یا تیم استخدام کنی!</div>
             </div>
-            <button class="btn btn-gold btn-sm" id="quickGoHireBtn">🎤 مصاحبه و استخدام</button>
+            <button class="btn btn-gold btn-sm" id="quickGoHireBtn">🎤 مصاحبه و تیم</button>
           </div>
         </div>`;
 
@@ -3389,18 +3787,18 @@
         <div class="city-hub-grid">
           <button class="city-hub-card accent" id="hubDialoguesBtn">
             <span class="hub-ic">💬</span>
-            <span class="hub-t">دیالوگ کافه و شهر</span>
-            <span class="hub-s">${toFaNum(doneDlgCnt)} / ${toFaNum(CAFE_DIALOGUES.length)} مکالمه</span>
+            <span class="hub-t">مکالمه A1→B2</span>
+            <span class="hub-s">${toFaNum(doneEvCnt)}/${toFaNum(allEvs.length)} سناریو</span>
           </button>
           <button class="city-hub-card accent" id="hubStoriesBtn">
-            <span class="hub-ic">📖</span>
-            <span class="hub-t">داستانک‌ها و ۵۰۴</span>
-            <span class="hub-s">${toFaNum(doneStrCnt)} / ${toFaNum(STORY_CHALLENGES.length)} + هوشمند</span>
+            <span class="hub-ic">📚</span>
+            <span class="hub-t">کتابخانه داستان</span>
+            <span class="hub-s">${toFaNum(doneBookCnt)}/${toFaNum(GRADED_STORIES.length)} کتاب ۵صفحه</span>
           </button>
           <button class="city-hub-card accent" id="hubEmailsBtn">
             <span class="hub-ic">📧</span>
             <span class="hub-t">ایمیل‌های کاری</span>
-            <span class="hub-s">${toFaNum(doneEmlCnt)} / ${toFaNum(WORK_EMAILS.length)} سناریو</span>
+            <span class="hub-s">${toFaNum(doneEmlCnt)}/${toFaNum(WORK_EMAILS.length)} ایمیل</span>
           </button>
         </div>
 
@@ -3411,13 +3809,13 @@
 
         <div class="section-title" style="padding:0 2px;">
           <span>🗺️ مسیر رشد شهر (۵ مکان × ۴ فضا)</span>
-          <button class="ctrl-chip" id="hubCitizensBtn">👥 اهالی شهر (${toFaNum(TOWN_NPCS.length + STAFF_ROSTER.length)})</button>
+          <button class="ctrl-chip" id="hubCitizensBtn">👥 خانواده و اهالی (${toFaNum(TOWN_NPCS.length + STAFF_ROSTER.length)})</button>
         </div>
         <div class="loc-grid">${cardsHtml}</div>
 
         <div style="margin-top:11px; text-align:center;">
           <button class="btn btn-outline btn-sm" id="toggleTestUnlockMapBtn">
-            ${state.settings.unlockAllTest ? '🧪 حالت تست فعال است (همه ۵ مکان باز) — بازگشت به عادی' : '🧪 حالت تست: باز کردن موقت شرکت و ویلا برای امتحان'}
+            ${state.settings.unlockAllTest ? '🧪 حالت تست فعال (همه مکان‌ها و سطح‌ها باز) — بازگشت' : '🧪 حالت تست: باز کردن موقت همه مکان‌ها و سطوح A1 تا B2'}
           </button>
         </div>`;
 
@@ -3433,13 +3831,13 @@
       const qhBtn = document.getElementById('quickGoHireBtn');
       if (qhBtn) qhBtn.onclick = () => { cityUi.locId = 'cafe'; cityUi.roomId = 'cafe_hall'; cityUi.view = 'location'; cityUi.panelTab = 'staff'; cityUi.selectedObj = null; renderCityRoot(); };
 
-      document.getElementById('hubDialoguesBtn').onclick = () => { cityUi.view = 'dialogues'; cityUi.activeDialogueId = null; cityUi.dialogueAnswered = null; renderCityRoot(); };
-      document.getElementById('hubStoriesBtn').onclick = () => { cityUi.view = 'stories'; cityUi.activeStoryId = null; cityUi.dynamicStory = null; cityUi.storyAnswered = null; renderCityRoot(); };
+      document.getElementById('hubDialoguesBtn').onclick = () => { cityUi.view = 'dialogues'; cityUi.dlgMainTab = 'levels'; cityUi.activeDialogueId = null; cityUi.dialogueAnswered = null; renderCityRoot(); };
+      document.getElementById('hubStoriesBtn').onclick = () => { cityUi.view = 'stories'; cityUi.storyMainTab = 'books'; cityUi.activeBookId = null; cityUi.activeStoryId = null; cityUi.dynamicStory = null; cityUi.storyAnswered = null; renderCityRoot(); };
       document.getElementById('hubEmailsBtn').onclick = () => { cityUi.view = 'emails'; cityUi.activeEmailId = null; cityUi.emailAnswered = null; cityUi.emailBuildingFilter = 'all'; renderCityRoot(); };
       document.getElementById('hubCitizensBtn').onclick = () => { cityUi.view = 'citizens'; renderCityRoot(); };
       document.getElementById('toggleTestUnlockMapBtn').onclick = () => {
         state.settings.unlockAllTest = !state.settings.unlockAllTest; saveState();
-        showToast(state.settings.unlockAllTest ? '🧪 کل ۵ ساختمان (شامل شرکت و ویلا) برای تست باز شدند!' : 'قفل طبیعی پیشرفت دوباره فعال شد');
+        showToast(state.settings.unlockAllTest ? '🧪 تمام ۵ ساختمان و هر ۴ سطح مکالمه (A1 تا B2) برای تست باز شدند!' : 'قفل طبیعی پیشرفت دوباره فعال شد');
         renderCityRoot();
       };
 
@@ -3457,95 +3855,61 @@
           cityUi.view = 'location';
           cityUi.panelTab = 'shop';
           cityUi.selectedObj = null;
+          pickDynamicEventForRoom(cityUi.roomId, true);
           renderCityRoot();
         };
       });
     }
 
     // -------------------------------------------------------------------------
-    // WARDROBE VIEW (UNCHANGED CLEAN V6 UX)
+    // WARDROBE VIEW — 29 INTEGRATED OUTFITS (BUGGY ACCESSORIES REMOVED!)
     // -------------------------------------------------------------------------
     function renderWardrobeView(root) {
       const curOutfit = getOutfitById(state.city.outfitId);
       const genderOutfits = OUTFITS.filter(o => o.gender === state.city.gender);
-      const genderAccs = ACCESSORIES.filter(a => a.gender === 'all' || a.gender === state.city.gender);
-      const eqAcc = state.city.equippedAccessories || { eyes: null, neck: null, head: null };
-      const eqCount = Object.values(eqAcc).filter(Boolean).length;
-
-      let gridHtml = '';
-      if (cityUi.wardrobeTab === 'outfits') {
-        gridHtml = `
-          <div class="section-title" style="padding:0 2px;"><span>🛍️ استایل‌ها و لباس‌ها (${toFaNum(genderOutfits.length)} مدل)</span></div>
-          <div class="shop-grid">
-            ${genderOutfits.map(o => {
-              const owned = state.city.ownedOutfits.includes(o.id);
-              const equipped = state.city.outfitId === o.id;
-              return `<div class="shop-card ${owned ? 'owned' : ''}">
-                <div class="shop-preview" style="height:125px;"><img src="${o.img}" alt="${escapeHtml(o.name)}" style="max-height:115px;"></div>
-                <div class="shop-name">${escapeHtml(o.name)}</div>
-                <div style="font-size:11px; color:var(--text-muted); line-height:1.45;">${escapeHtml(o.desc)}</div>
-                <button class="btn btn-sm btn-block ${equipped ? 'btn-success' : (owned ? 'btn-soft' : 'btn-primary')}" data-outfit-id="${o.id}">
-                  ${equipped ? '✅ پوشیده شده' : (owned ? 'پوشیدن این استایل' : `خرید • ${toFaNum(o.price.toLocaleString('en-US'))} 🪙`)}
-                </button>
-              </div>`;
-            }).join('')}
-          </div>`;
-      } else {
-        gridHtml = `
-          <div class="section-title" style="padding:0 2px;">
-            <span>👓 فروشگاه اکسسوری‌ها (قابل ترکیب با هر لباسی)</span>
-            ${eqCount > 0 ? '<button class="ctrl-chip danger" id="clearAllAccBtn">برداشتن همه</button>' : ''}
-          </div>
-          <div class="shop-grid">
-            ${genderAccs.map(a => {
-              const owned = (state.city.ownedAccessories || []).includes(a.id);
-              const equipped = eqAcc[a.slot] === a.id;
-              return `<div class="shop-card ${owned ? 'owned' : ''}">
-                <div class="shop-preview">${window.renderFurnitureGraphic(a)}</div>
-                <div><span class="opt-car-badge" style="background:var(--primary-soft); color:var(--primary);">دسته: ${escapeHtml(a.slotLabel)}</span></div>
-                <div class="shop-name">${escapeHtml(a.name)}</div>
-                <div class="shop-meta">
-                  <span>قابل ترکیب</span>
-                  <span style="color:var(--coin-text);">🪙 ${toFaNum(a.price.toLocaleString('en-US'))}</span>
-                </div>
-                <button class="btn btn-sm btn-block ${equipped ? 'btn-danger' : (owned ? 'btn-soft' : 'btn-primary')}" data-acc-id="${a.id}">
-                  ${equipped ? '✕ برداشتن از شخصیت' : (owned ? '✨ پوشیدن اکسسوری' : `خرید • ${toFaNum(a.price.toLocaleString('en-US'))} 🪙`)}
-                </button>
-              </div>`;
-            }).join('')}
-          </div>`;
-      }
 
       root.innerHTML = `
         <div class="sub-topbar">
           <button class="btn btn-outline btn-sm" id="wardrobeBackBtn">→ نقشه شهر</button>
-          <div style="font-weight:800; font-size:14px;">👗 کمد لباس و اکسسوری</div>
+          <div style="font-weight:800; font-size:14px;">👗 کمد استایل و ظاهر شخصیت</div>
           <div class="learned-tag yes">🪙 ${toFaNum(state.coins.toLocaleString('en-US'))}</div>
         </div>
         <div class="wardrobe-stage">
-          ${window.renderCharacterFigure(curOutfit, eqAcc, true)}
+          ${window.renderCharacterFigure(curOutfit, null, true)}
           <div style="font-size:15.5px; font-weight:900; margin-top:6px;">${escapeHtml(state.city.name)}</div>
-          <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(curOutfit.name)}${eqCount ? ` • ${toFaNum(eqCount)} اکسسوری فعال` : ''}</div>
+          <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(curOutfit.name)}</div>
         </div>
         <div class="card">
           <div class="section-title"><span>👤 تنظیمات شخصیت</span></div>
           <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <button class="btn btn-sm ${state.city.gender==='girl'?'btn-primary':'btn-outline'}" style="flex:1;" id="swGirlBtn">شخصیت دختر</button>
-            <button class="btn btn-sm ${state.city.gender==='boy'?'btn-primary':'btn-outline'}" style="flex:1;" id="swBoyBtn">شخصیت پسر</button>
+            <button class="btn btn-sm ${state.city.gender==='girl'?'btn-primary':'btn-outline'}" style="flex:1;" id="swGirlBtn">شخصیت دختر (${toFaNum(OUTFITS.filter(o=>o.gender==='girl').length)})</button>
+            <button class="btn btn-sm ${state.city.gender==='boy'?'btn-primary':'btn-outline'}" style="flex:1;" id="swBoyBtn">شخصیت پسر (${toFaNum(OUTFITS.filter(o=>o.gender==='boy').length)})</button>
           </div>
           <div style="display:flex; gap:8px;">
             <input type="text" id="wardrobeNameInput" class="text-input" value="${escapeHtml(state.city.name)}" placeholder="نام شخصیت">
             <button class="btn btn-soft btn-sm" id="saveCharNameBtn" style="flex-shrink:0;">ذخیره نام</button>
           </div>
         </div>
-        <div class="wardrobe-tabs">
-          <button class="subtab-btn ${cityUi.wardrobeTab==='outfits'?'active':''}" data-wtab="outfits">👗 لباس و استایل (${toFaNum(genderOutfits.length)})</button>
-          <button class="subtab-btn ${cityUi.wardrobeTab==='accessories'?'active':''}" data-wtab="accessories">👓 اکسسوری‌ها (${toFaNum(genderAccs.length)})</button>
+        <div class="section-title" style="padding:0 2px;">
+          <span>✨ کلکسیون استایل‌های کامل (${toFaNum(genderOutfits.length)} مدل)</span>
+          <span style="font-size:11px; color:var(--text-light);">با اکسسوری و مدل موی یکپارچه</span>
         </div>
-        ${gridHtml}`;
+        <div class="shop-grid">
+          ${genderOutfits.map(o => {
+            const owned = state.city.ownedOutfits.includes(o.id);
+            const equipped = state.city.outfitId === o.id;
+            return `<div class="shop-card ${owned ? 'owned' : ''}">
+              <div class="shop-preview" style="height:132px;"><img src="${o.img}" alt="${escapeHtml(o.name)}" style="max-height:122px;"></div>
+              <div class="shop-name">${escapeHtml(o.name)}</div>
+              <div style="font-size:11px; color:var(--text-muted); line-height:1.45;">${escapeHtml(o.desc)}</div>
+              <button class="btn btn-sm btn-block ${equipped ? 'btn-success' : (owned ? 'btn-soft' : 'btn-primary')}" data-outfit-id="${o.id}">
+                ${equipped ? '✅ پوشیده شده' : (owned ? 'پوشیدن این استایل' : `خرید • ${toFaNum(o.price.toLocaleString('en-US'))} 🪙`)}
+              </button>
+            </div>`;
+          }).join('')}
+        </div>`;
 
       document.getElementById('wardrobeBackBtn').onclick = () => { cityUi.view = 'map'; renderCityRoot(); };
-      root.querySelectorAll('[data-wtab]').forEach(b => b.onclick = () => { cityUi.wardrobeTab = b.dataset.wtab; renderCityRoot(); });
       document.getElementById('swGirlBtn').onclick = () => {
         if (state.city.gender === 'girl') return;
         state.city.gender = 'girl';
@@ -3556,21 +3920,11 @@
         if (state.city.gender === 'boy') return;
         state.city.gender = 'boy';
         state.city.outfitId = state.city.ownedOutfits.find(id => id.startsWith('boy_')) || 'boy_casual';
-        ['eyes','neck','head'].forEach(sl => {
-          const aid = state.city.equippedAccessories[sl];
-          const acc = ACCESSORIES.find(x => x.id === aid);
-          if (acc && acc.gender === 'girl') state.city.equippedAccessories[sl] = null;
-        });
         saveState(); renderCityRoot();
       };
       document.getElementById('saveCharNameBtn').onclick = () => {
         const v = document.getElementById('wardrobeNameInput').value.trim();
         if (v) { state.city.name = v; saveState(); showToast('نام شخصیت ذخیره شد ✅'); renderCityRoot(); }
-      };
-      const clrAccBtn = document.getElementById('clearAllAccBtn');
-      if (clrAccBtn) clrAccBtn.onclick = () => {
-        state.city.equippedAccessories = { eyes: null, neck: null, head: null };
-        saveState(); showToast('همه اکسسوری‌ها برداشته شدند'); renderCityRoot();
       };
       root.querySelectorAll('[data-outfit-id]').forEach(btn => {
         btn.onclick = () => {
@@ -3585,60 +3939,51 @@
           }
         };
       });
-      root.querySelectorAll('[data-acc-id]').forEach(btn => {
-        btn.onclick = () => {
-          const aid = btn.dataset.accId, a = ACCESSORIES.find(x => x.id === aid);
-          if (!a) return;
-          if (!Array.isArray(state.city.ownedAccessories)) state.city.ownedAccessories = [];
-          if (!state.city.equippedAccessories) state.city.equippedAccessories = { eyes: null, neck: null, head: null };
-          const owned = state.city.ownedAccessories.includes(aid);
-          if (owned) {
-            if (state.city.equippedAccessories[a.slot] === aid) { state.city.equippedAccessories[a.slot] = null; showToast(`${a.name} برداشته شد`); }
-            else { state.city.equippedAccessories[a.slot] = aid; showToast(`✨ ${a.name} روی شخصیت قرار گرفت!`); }
-            saveState(); renderCityRoot();
-          } else {
-            if (state.coins < a.price) { showToast(`سکه کافی نیست! به ${toFaNum((a.price - state.coins).toLocaleString('en-US'))} سکه دیگر نیاز داری 🪙`); return; }
-            state.coins -= a.price; state.city.ownedAccessories.push(aid); state.city.equippedAccessories[a.slot] = aid;
-            saveState(); updateHeaderBadges(); showToast(`🎉 ${a.name} خریداری و پوشیده شد!`); renderCityRoot();
-          }
-        };
-      });
     }
 
     // -------------------------------------------------------------------------
-    // FURNITURE IN-CONTEXT CONVERSATION MODAL + STAFF CHAT MODAL
+    // FURNITURE IN-CONTEXT CONVERSATION MODAL (WITH WORD-BY-WORD BREAKDOWN!)
     // -------------------------------------------------------------------------
     function openItemSpeakModal(it) {
       if (!it) return;
       const enName = it.en || it.name;
       const exEn = it.exEn || `This is a stylish ${enName}.`;
       const exFa = it.exFa || it.name;
-      openModal(`
-        <div class="modal-title">
-          <span>🗣️ یادگیری در مکالمه</span>
-          <button class="btn btn-outline btn-sm" id="closeItSpkBtn">بستن</button>
-        </div>
-        <div style="text-align:center; padding:6px 0 10px;">
-          <div style="height:96px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
-            <div style="max-width:120px; max-height:92px;">${window.renderFurnitureGraphic(it)}</div>
+      let showWb = false;
+
+      function draw() {
+        openModal(`
+          <div class="modal-title">
+            <span>🗣️ یادگیری در مکالمه</span>
+            <button class="btn btn-outline btn-sm" id="closeItSpkBtn">بستن</button>
           </div>
-          <div style="font-size:19px; font-weight:900; color:var(--primary);" class="ltr">${escapeHtml(enName)}</div>
-          <div style="font-size:13px; color:var(--text-muted); font-weight:700; margin-bottom:10px;">${escapeHtml(it.name)}</div>
-          <div style="display:flex; justify-content:center; gap:8px; margin-bottom:13px;">
-            <button class="btn btn-soft btn-sm" id="itSpkWordBtn">🔊 تلفظ کلمه</button>
-            <button class="btn btn-primary btn-sm" id="itSpkSentBtn">🗣️ پخش جمله مکالمه</button>
-            <button class="btn btn-outline btn-sm" id="itSpkSlowBtn">🐢 آهسته</button>
-          </div>
-          <div style="background:var(--bg-subtle); border:1.5px solid var(--border); border-radius:14px; padding:12px; text-align:right;">
-            <div style="font-size:11px; color:var(--text-light); font-weight:800; margin-bottom:4px;">💬 کاربرد واقعی در مکالمه آمریکایی:</div>
-            <div style="font-size:15px; font-weight:800; color:var(--text); line-height:1.6;" class="ltr">"${escapeHtml(exEn)}"</div>
-            <div style="font-size:12.5px; color:var(--text-muted); margin-top:6px; font-weight:600;">${escapeHtml(exFa)}</div>
-          </div>
-        </div>`);
-      document.getElementById('closeItSpkBtn').onclick = () => closeModal();
-      document.getElementById('itSpkWordBtn').onclick = function() { speakWord(enName, false, this); };
-      document.getElementById('itSpkSentBtn').onclick = function() { speakWord(exEn, false, this); };
-      document.getElementById('itSpkSlowBtn').onclick = function() { speakWord(exEn, true, this); };
+          <div style="text-align:center; padding:6px 0 10px;">
+            <div style="height:92px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
+              <div style="max-width:120px; max-height:88px;">${window.renderFurnitureGraphic(it)}</div>
+            </div>
+            <div style="font-size:19px; font-weight:900; color:var(--primary);" class="ltr">${escapeHtml(enName)}</div>
+            <div style="font-size:13px; color:var(--text-muted); font-weight:700; margin-bottom:10px;">${escapeHtml(it.name)}</div>
+            <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+              <button class="btn btn-soft btn-sm" id="itSpkWordBtn">🔊 کلمه</button>
+              <button class="btn btn-primary btn-sm" id="itSpkSentBtn">🗣️ پخش جمله</button>
+              <button class="btn btn-outline btn-sm" id="itSpkSlowBtn">🐢 آهسته</button>
+              <button class="btn btn-sm ${showWb ? 'btn-gold' : 'btn-outline'}" id="itSpkWbBtn">🔍 کلمه‌به‌کلمه</button>
+            </div>
+            <div style="background:var(--bg-subtle); border:1.5px solid var(--border); border-radius:14px; padding:12px; text-align:right;">
+              <div style="font-size:11px; color:var(--text-light); font-weight:800; margin-bottom:4px;">💬 کاربرد واقعی در مکالمه آمریکایی:</div>
+              <div style="font-size:15px; font-weight:800; color:var(--text); line-height:1.6;" class="ltr">"${escapeHtml(exEn)}"</div>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-top:6px; font-weight:600;">${escapeHtml(exFa)}</div>
+              ${showWb ? renderWordBreakdownHtml(exEn) : ''}
+            </div>
+          </div>`, !isModalOpen);
+        document.getElementById('closeItSpkBtn').onclick = () => closeModal();
+        document.getElementById('itSpkWordBtn').onclick = function() { speakWord(enName, false, this); };
+        document.getElementById('itSpkSentBtn').onclick = function() { speakWord(exEn, false, this); };
+        document.getElementById('itSpkSlowBtn').onclick = function() { speakWord(exEn, true, this); };
+        document.getElementById('itSpkWbBtn').onclick = () => { showWb = !showWb; draw(); };
+        if (showWb) bindWordBreakdownClicks(modalBox);
+      }
+      draw();
       setTimeout(() => speakWord(exEn, false), 180);
     }
 
@@ -3648,54 +3993,63 @@
       const quotes = emp.quotes || [{ en: `Hi! Ready to crush today's goals?`, fa: 'سلام! آماده‌ای اهداف امروز رو بترکونیم؟' }];
       const q = quotes[Math.floor(Math.random() * quotes.length)];
       const net = st ? getStaffDailyNet(emp, st.level) : emp.dailyNet;
-      openModal(`
-        <div class="modal-title">
-          <span>💬 گپ کوتاه با ${escapeHtml(emp.name)}</span>
-          <button class="btn btn-outline btn-sm" id="closeNpcChatBtn">بستن</button>
-        </div>
-        <div class="vn-stage ${emp.buildingId === 'cafe' ? 'cafe-theme' : ''}" style="margin-bottom:10px;">
-          <div class="vn-top">
-            <div class="vn-avatar"><img src="${emp.img}" alt="${escapeHtml(emp.name)}"></div>
-            <div>
-              <div style="font-size:16px; font-weight:900;">${escapeHtml(emp.name)} <span style="opacity:0.8; font-size:12px;">(${escapeHtml(emp.nameEn)})</span></div>
-              <div style="font-size:12px; opacity:0.9;">${escapeHtml(emp.roleFa)} • ${escapeHtml(emp.roleEn)}</div>
-              ${st ? `<div style="margin-top:5px;"><span class="vault-bonus-pill">⭐ لول ${toFaNum(st.level)} • +${toFaNum(net)} 🪙/روز</span></div>` : ''}
+      let showWb = false;
+
+      function draw() {
+        openModal(`
+          <div class="modal-title">
+            <span>💬 گپ کوتاه با ${escapeHtml(emp.name)}</span>
+            <button class="btn btn-outline btn-sm" id="closeNpcChatBtn">بستن</button>
+          </div>
+          <div class="vn-stage ${emp.buildingId === 'cafe' ? 'cafe-theme' : ''}" style="margin-bottom:10px;">
+            <div class="vn-top">
+              <div class="vn-avatar"><img src="${emp.img}" alt="${escapeHtml(emp.name)}"></div>
+              <div>
+                <div style="font-size:16px; font-weight:900;">${escapeHtml(emp.name)} <span style="opacity:0.8; font-size:12px;">(${escapeHtml(emp.nameEn)})</span></div>
+                <div style="font-size:12px; opacity:0.9;">${escapeHtml(emp.roleFa)} • ${escapeHtml(emp.roleEn)}</div>
+                ${st ? `<div style="margin-top:5px;"><span class="vault-bonus-pill">⭐ لول ${toFaNum(st.level)} • +${toFaNum(net)} 🪙/روز</span></div>` : ''}
+              </div>
+            </div>
+            <div class="vn-bubble">
+              <div class="vn-en ltr">"${escapeHtml(q.en)}"</div>
+              <div class="vn-fa">${escapeHtml(q.fa)}</div>
+              ${showWb ? renderWordBreakdownHtml(q.en) : ''}
+              <div class="vn-controls">
+                <button class="btn btn-primary btn-sm" id="npcChatSpeakBtn">🔊 پخش صدا</button>
+                <button class="btn btn-outline btn-sm" id="npcChatSlowBtn">🐢 آهسته</button>
+                <button class="btn btn-sm ${showWb ? 'btn-gold' : 'btn-outline'}" id="npcChatWbBtn">🔍 کلمه‌به‌کلمه</button>
+              </div>
             </div>
           </div>
-          <div class="vn-bubble">
-            <div class="vn-en ltr">"${escapeHtml(q.en)}"</div>
-            <div class="vn-fa">${escapeHtml(q.fa)}</div>
-            <div class="vn-controls">
-              <button class="btn btn-primary btn-sm" id="npcChatSpeakBtn">🔊 پخش صدا</button>
-              <button class="btn btn-outline btn-sm" id="npcChatSlowBtn">🐢 آهسته</button>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-soft btn-sm" style="flex:1;" id="npcChatMoreBtn">🔄 جمله بعدی</button>
-          <button class="btn btn-primary btn-sm" style="flex:1;" id="npcChatOpenStudioBtn">
-            ${emp.buildingId === 'cafe' ? '💬 رفتن به دیالوگ‌های کافه' : '📧 رفتن به ایمیل‌های کاری'}
-          </button>
-        </div>`);
-      document.getElementById('closeNpcChatBtn').onclick = () => closeModal();
-      document.getElementById('npcChatSpeakBtn').onclick = function() { speakWord(q.en, false, this); };
-      document.getElementById('npcChatSlowBtn').onclick = function() { speakWord(q.en, true, this); };
-      document.getElementById('npcChatMoreBtn').onclick = () => { closeModal(); setTimeout(() => openStaffQuickChatModal(emp), 50); };
-      document.getElementById('npcChatOpenStudioBtn').onclick = () => {
-        closeModal();
-        if (emp.buildingId === 'cafe') { cityUi.view = 'dialogues'; cityUi.activeDialogueId = null; }
-        else { cityUi.view = 'emails'; cityUi.activeEmailId = null; cityUi.emailBuildingFilter = emp.buildingId; }
-        renderCityRoot();
-      };
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-soft btn-sm" style="flex:1;" id="npcChatMoreBtn">🔄 جمله بعدی</button>
+            <button class="btn btn-primary btn-sm" style="flex:1;" id="npcChatOpenStudioBtn">
+              ${emp.buildingId === 'cafe' ? '💬 رفتن به مکالمات' : '📧 رفتن به ایمیل‌های کاری'}
+            </button>
+          </div>`, !isModalOpen);
+        document.getElementById('closeNpcChatBtn').onclick = () => closeModal();
+        document.getElementById('npcChatSpeakBtn').onclick = function() { speakWord(q.en, false, this); };
+        document.getElementById('npcChatSlowBtn').onclick = function() { speakWord(q.en, true, this); };
+        document.getElementById('npcChatWbBtn').onclick = () => { showWb = !showWb; draw(); };
+        document.getElementById('npcChatMoreBtn').onclick = () => { closeModal(); setTimeout(() => openStaffQuickChatModal(emp), 50); };
+        document.getElementById('npcChatOpenStudioBtn').onclick = () => {
+          closeModal();
+          if (emp.buildingId === 'cafe') { cityUi.view = 'dialogues'; cityUi.activeDialogueId = null; }
+          else { cityUi.view = 'emails'; cityUi.activeEmailId = null; cityUi.emailBuildingFilter = emp.buildingId; }
+          renderCityRoot();
+        };
+        if (showWb) bindWordBreakdownClicks(modalBox);
+      }
+      draw();
       setTimeout(() => speakWord(q.en, false), 180);
     }
 
     // -------------------------------------------------------------------------
-    // ENGLISH JOB INTERVIEW MODAL FOR HIRING STAFF!
+    // ENGLISH JOB INTERVIEW MODAL FOR HIRING STAFF
     // -------------------------------------------------------------------------
     function openStaffInterviewModal(emp) {
       const questions = emp.interview || [];
-      let qIdx = 0, score = 0, answered = null;
+      let qIdx = 0, score = 0, answered = null, showWb = false;
 
       function draw() {
         const alreadyPassed = !!(state.world.interviewPassed || {})[emp.id];
@@ -3740,7 +4094,7 @@
 
           document.getElementById('closeIntDoneBtn').onclick = () => closeModal();
           const retryBtn = document.getElementById('retryInterviewBtn');
-          if (retryBtn) retryBtn.onclick = () => { qIdx = 0; score = 0; answered = null; draw(); };
+          if (retryBtn) retryBtn.onclick = () => { qIdx = 0; score = 0; answered = null; showWb = false; draw(); };
           document.getElementById('confirmHireFinalBtn').onclick = () => {
             if (state.coins < finalCost) {
               showToast(`سکه کافی نیست! به ${toFaNum((finalCost - state.coins).toLocaleString('en-US'))} سکه دیگر نیاز داری 🪙`);
@@ -3780,9 +4134,11 @@
             <div class="vn-bubble">
               <div class="vn-en ltr">"${escapeHtml(q.promptEn)}"</div>
               <div class="vn-fa">${escapeHtml(q.promptFa)}</div>
+              ${showWb ? renderWordBreakdownHtml(q.promptEn) : ''}
               <div class="vn-controls">
                 <button class="btn btn-primary btn-sm" id="intSpeakQBtn">🔊 پخش سوال</button>
                 <button class="btn btn-outline btn-sm" id="intSpeakQSlowBtn">🐢 آهسته</button>
+                <button class="btn btn-sm ${showWb ? 'btn-gold' : 'btn-outline'}" id="intWbBtn">🔍 کلمه‌به‌کلمه</button>
               </div>
             </div>
           </div>
@@ -3814,6 +4170,8 @@
         document.getElementById('closeIntBtn').onclick = () => closeModal();
         document.getElementById('intSpeakQBtn').onclick = function() { speakWord(q.promptEn, false, this); };
         document.getElementById('intSpeakQSlowBtn').onclick = function() { speakWord(q.promptEn, true, this); };
+        document.getElementById('intWbBtn').onclick = () => { showWb = !showWb; draw(); };
+        if (showWb) bindWordBreakdownClicks(modalBox);
         modalBox.querySelectorAll('[data-int-say]').forEach(sp => sp.onclick = (e) => { e.stopPropagation(); speakWord(sp.dataset.intSay, false, sp); });
         modalBox.querySelectorAll('[data-int-opt]').forEach(btn => btn.onclick = () => {
           if (answered !== null) return;
@@ -3824,14 +4182,14 @@
           draw();
         });
         const nx = document.getElementById('intNextQBtn');
-        if (nx) nx.onclick = () => { qIdx++; answered = null; draw(); };
-        if (answered === null) setTimeout(() => speakWord(q.promptEn, false), 160);
+        if (nx) nx.onclick = () => { qIdx++; answered = null; showWb = false; draw(); };
+        if (answered === null && !showWb) setTimeout(() => speakWord(q.promptEn, false), 160);
       }
       draw();
     }
 
     // -------------------------------------------------------------------------
-    // ROOM DESIGNER + LIVE HIRED STAFF + BILINGUAL INTERACTIVE FURNITURE
+    // ROOM DESIGNER + LIVE DYNAMIC ENCOUNTERS (FAMILY & TOWN NPCs WITH "!")
     // -------------------------------------------------------------------------
     function buildItemTransformCss(p) {
       const flip = p.flip ? -1 : 1;
@@ -3864,16 +4222,48 @@
       const outfit = getOutfitById(state.city.outfitId);
       const roomStaff = getRoomHiredStaff(room.id);
 
+      // Live random dynamic encounter for this room!
+      const liveEv = pickDynamicEventForRoom(room.id, false);
+      const liveEvNpc = liveEv ? getAnyNpcById(liveEv.npcId) : null;
+      const liveEvDone = liveEv && !!(state.world.doneEvents || {})[liveEv.id];
+      const liveEvUnlocked = liveEv ? isConvLevelUnlocked(liveEv.level) : false;
+
+      let liveEventNpcStageHtml = '';
+      let liveEventBannerHtml = '';
+      if (liveEv && liveEvNpc && liveEvUnlocked) {
+        liveEventNpcStageHtml = `
+          <div class="stage-event-npc" id="stageLiveEventNpc" style="left:76%; top:93%;" title="${escapeHtml(liveEv.titleFa)}">
+            <span class="event-bang-bubble">${liveEvDone ? '💬 گپ' : '❗ اتفاق زنده'}</span>
+            <img src="${liveEvNpc.img}" alt="${escapeHtml(liveEvNpc.name)}" draggable="false">
+            <span class="stage-npc-tag" style="background:linear-gradient(135deg,#b45309,#f59e0b);">${escapeHtml(liveEvNpc.name)}</span>
+          </div>`;
+        liveEventBannerHtml = `
+          <div class="room-event-banner">
+            <div class="ev-thumb"><img src="${liveEvNpc.img}" alt="${escapeHtml(liveEvNpc.name)}"></div>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:2px;">
+                <span class="lvl-badge lvl-${liveEv.level}">${liveEv.level}</span>
+                <span style="font-size:12.5px; font-weight:900;">${escapeHtml(liveEv.titleFa)}</span>
+              </div>
+              <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(liveEv.sceneFa)}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px; flex-shrink:0;">
+              <button class="btn btn-primary btn-sm" style="min-height:30px; padding:4px 10px;" id="startRoomLiveEvBtn">💬 شروع</button>
+              <button class="ctrl-chip" style="font-size:10px; padding:2px 6px;" id="rollRoomLiveEvBtn">🎲 بعدی</button>
+            </div>
+          </div>`;
+      }
+
       // Contextual Building English Learning Strip
       let actionStripHtml = '';
       if (loc.id === 'cafe') {
-        const doneD = Object.keys(state.world.doneDialogues || {}).length;
         const weakCnt = getWeakWordsArray().length;
         actionStripHtml = `
           <div class="bldg-action-strip">
-            <button class="bldg-action-pill warm" id="bldgOpenDlgBtn">💬 دیالوگ مشتری‌ها (${toFaNum(doneD)}/${toFaNum(CAFE_DIALOGUES.length)})</button>
-            <button class="bldg-action-pill emerald" id="bldgOpenStaffTabBtn">👥 استخدام تیم کافه</button>
-            <button class="bldg-action-pill purple" id="bldgOpenWeakBtn">🧠 قفسه لغات چموش${weakCnt ? ` (${toFaNum(weakCnt)})` : ''}</button>
+            <button class="bldg-action-pill warm" id="bldgOpenDlgBtn">💬 مسیر مکالمه A1→B2</button>
+            <button class="bldg-action-pill emerald" id="bldgOpenStaffTabBtn">👥 تیم کافه</button>
+            <button class="bldg-action-pill purple" id="bldgOpenStoriesBtn">📚 کتابخانه داستان</button>
+            ${weakCnt ? `<button class="bldg-action-pill" id="bldgOpenWeakBtn">🧠 چموش (${toFaNum(weakCnt)})</button>` : ''}
           </div>`;
       } else if (loc.id === 'office' || loc.id === 'company') {
         const bEmails = WORK_EMAILS.filter(e => e.buildingId === loc.id);
@@ -3881,14 +4271,14 @@
         actionStripHtml = `
           <div class="bldg-action-strip">
             <button class="bldg-action-pill" id="bldgOpenEmailBtn">📧 ایمیل‌های کاری (${toFaNum(doneE)}/${toFaNum(bEmails.length)})</button>
-            <button class="bldg-action-pill emerald" id="bldgOpenStaffTabBtn">👥 استخدام و تیم ${loc.name}</button>
-            <button class="bldg-action-pill purple" id="bldgOpenStoriesBtn">📖 داستانک‌های تعاملی</button>
+            <button class="bldg-action-pill emerald" id="bldgOpenStaffTabBtn">👥 تیم ${loc.name}</button>
+            <button class="bldg-action-pill purple" id="bldgOpenStoriesBtn">📚 کتابخانه داستان</button>
           </div>`;
       } else {
         actionStripHtml = `
           <div class="bldg-action-strip">
-            <button class="bldg-action-pill purple" id="bldgOpenStoriesBtn">📖 داستانک‌های کتاب، فیلم و بازی</button>
-            <button class="bldg-action-pill warm" id="bldgOpenDlgBtn">💬 مکالمات شهر</button>
+            <button class="bldg-action-pill warm" id="bldgOpenDlgBtn">💬 مکالمه مرحله‌ای (A1→B2)</button>
+            <button class="bldg-action-pill purple" id="bldgOpenStoriesBtn">📚 کتاب‌های داستان ۵صفحه‌ای</button>
           </div>`;
       }
 
@@ -3991,19 +4381,18 @@
       const charHtml = !charPos.hidden ? `
         <div class="stage-char ${isCharSel ? 'selected' : ''}" data-drag-type="char"
           style="left:${charPos.x}%; top:${charPos.y}%; width:${Math.round(17 * (charPos.scale || 1))}%; z-index:${charPos.z || 25};">
-          <div class="stage-char-breathe"><div style="transform:scaleX(${charPos.flip ? -1 : 1});">${window.renderCharacterFigure(outfit, state.city.equippedAccessories, false)}</div></div>
+          <div class="stage-char-breathe"><div style="transform:scaleX(${charPos.flip ? -1 : 1});">${window.renderCharacterFigure(outfit, null, false)}</div></div>
         </div>` : '';
 
       const stageNpcsHtml = roomStaff.map(({ emp, st }) => {
         const isSel = cityUi.selectedObj && cityUi.selectedObj.type === 'npc' && cityUi.selectedObj.id === emp.id;
         return `<div class="stage-npc ${isSel ? 'selected' : ''}" data-drag-type="npc" data-drag-id="${emp.id}"
-          style="left:${st.x || 72}%; top:${st.y || 94}%; width:${Math.round(16 * (st.scale || 1))}%; z-index:${st.z || 22};">
+          style="left:${st.x || 62}%; top:${st.y || 94}%; width:${Math.round(16 * (st.scale || 1))}%; z-index:${st.z || 22};">
           <div style="transform:scaleX(${st.flip ? -1 : 1});"><img src="${emp.img}" alt="${escapeHtml(emp.name)}" draggable="false"></div>
           <span class="stage-npc-tag">${escapeHtml(emp.nameEn)}</span>
         </div>`;
       }).join('');
 
-      // Bottom panel content (Shop / Inventory / Wallpapers / Staff)
       const roomItems = FURNITURE_CATALOG.filter(it => it.roomId === room.id);
       const ownedInRoom = roomItems.filter(it => state.city.ownedItems.includes(it.id));
       const bldgCandidates = STAFF_ROSTER.filter(s => s.buildingId === loc.id);
@@ -4016,7 +4405,7 @@
           const isPlaced = placed.some(p => p.id === it.id);
           return `<div class="shop-card ${owned ? 'owned' : ''}">
             <div class="shop-preview">${window.renderFurnitureGraphic(it)}</div>
-            ${it.optional ? '<span class="opt-car-badge">⭐ خودروی لوکس (اختیاری)</span>' : ''}
+            ${it.optional ? '<span class="opt-car-badge">⭐ وسیله نقلیه (اختیاری)</span>' : ''}
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:4px;">
               <div>
                 <div class="shop-name">${escapeHtml(it.name)}</div>
@@ -4160,13 +4549,15 @@
           ${(theme.overlay && theme.overlay !== 'none') ? `<div class="room-theme-overlay" style="background:${theme.overlay};"></div>` : ''}
           ${placedHtml}
           ${stageNpcsHtml}
+          ${liveEventNpcStageHtml}
           ${charHtml}
         </div>
 
+        ${liveEventBannerHtml}
         ${previewBannerHtml}
         ${ctrlHtml}
-        <div style="text-align:center; font-size:11px; color:var(--text-light); margin:-4px 0 10px;">
-          👆 وسایل یا کارمندان را بکش؛ روی هر وسیله بزن و <strong>«🗣️ در مکالمه»</strong> رو امتحان کن!
+        <div style="text-align:center; font-size:11px; color:var(--text-light); margin:-2px 0 10px;">
+          👆 وسایل رو بکش، روی هر وسیله بزن و <strong>«🗣️ در مکالمه»</strong> یا شخصیت <strong>❗ اتفاق زنده</strong> رو لمس کن!
         </div>
 
         ${room.note ? `<div class="room-note-bar">💡 ${escapeHtml(room.note)}</div>` : ''}
@@ -4197,15 +4588,23 @@
       const rXpBtn = document.getElementById('roomXpConvertBtn'); if (rXpBtn) rXpBtn.onclick = () => openXpExchangeModal();
       const scTop = document.getElementById('showCharTopBtn'); if (scTop) scTop.onclick = () => { charPos.hidden = false; saveState(); renderCityRoot(); };
 
+      // Live dynamic event bindings
+      const stageEvEl = document.getElementById('stageLiveEventNpc');
+      if (stageEvEl && liveEv) stageEvEl.onclick = (e) => { e.stopPropagation(); startRoomEvent(liveEv, 'location'); };
+      const startEvBtn = document.getElementById('startRoomLiveEvBtn');
+      if (startEvBtn && liveEv) startEvBtn.onclick = () => startRoomEvent(liveEv, 'location');
+      const rollEvBtn = document.getElementById('rollRoomLiveEvBtn');
+      if (rollEvBtn) rollEvBtn.onclick = () => { pickDynamicEventForRoom(room.id, true); renderCityRoot(); showToast('🎲 اتفاق جدیدی در اتاق شکل گرفت!'); };
+
       // Building action strip events
       const bDlg = document.getElementById('bldgOpenDlgBtn');
-      if (bDlg) bDlg.onclick = () => { cityUi.view = 'dialogues'; cityUi.activeDialogueId = null; cityUi.dialogueAnswered = null; renderCityRoot(); };
+      if (bDlg) bDlg.onclick = () => { cityUi.view = 'dialogues'; cityUi.dlgMainTab = 'levels'; cityUi.activeDialogueId = null; cityUi.dialogueAnswered = null; renderCityRoot(); };
       const bEml = document.getElementById('bldgOpenEmailBtn');
       if (bEml) bEml.onclick = () => { cityUi.view = 'emails'; cityUi.activeEmailId = null; cityUi.emailAnswered = null; cityUi.emailBuildingFilter = loc.id; renderCityRoot(); };
       const bStf = document.getElementById('bldgOpenStaffTabBtn');
       if (bStf) bStf.onclick = () => { cityUi.panelTab = 'staff'; renderCityRoot(); };
       const bStr = document.getElementById('bldgOpenStoriesBtn');
-      if (bStr) bStr.onclick = () => { cityUi.view = 'stories'; cityUi.activeStoryId = null; cityUi.dynamicStory = null; cityUi.storyAnswered = null; renderCityRoot(); };
+      if (bStr) bStr.onclick = () => { cityUi.view = 'stories'; cityUi.storyMainTab = 'books'; cityUi.activeBookId = null; cityUi.activeStoryId = null; cityUi.dynamicStory = null; cityUi.storyAnswered = null; renderCityRoot(); };
       const bWk = document.getElementById('bldgOpenWeakBtn');
       if (bWk) bWk.onclick = () => openWeakWordsModal();
 
@@ -4215,14 +4614,15 @@
       if (closePrevBtn) closePrevBtn.onclick = () => { cityUi.previewThemeId = null; renderCityRoot(); };
 
       root.querySelectorAll('[data-room-tab]').forEach(b => b.onclick = () => {
-        cityUi.roomId = b.dataset.roomTab; cityUi.selectedObj = null; cityUi.previewThemeId = null; renderCityRoot();
+        cityUi.roomId = b.dataset.roomTab; cityUi.selectedObj = null; cityUi.previewThemeId = null;
+        pickDynamicEventForRoom(cityUi.roomId, true);
+        renderCityRoot();
       });
       root.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => {
         cityUi.panelTab = b.dataset.ptab; if (cityUi.panelTab !== 'themes') cityUi.previewThemeId = null; renderCityRoot();
       });
       root.querySelectorAll('[data-tcat]').forEach(b => b.onclick = () => { cityUi.themeCat = b.dataset.tcat; renderCityRoot(); });
 
-      // Staff hiring / upgrade / chat / toggle events
       root.querySelectorAll('[data-staff-interview]').forEach(b => b.onclick = () => {
         const emp = getStaffById(b.dataset.staffInterview);
         if (emp) openStaffInterviewModal(emp);
@@ -4251,7 +4651,6 @@
         renderCityRoot();
       });
 
-      // Selection control bar events
       if (cityUi.selectedObj) {
         const isChar = cityUi.selectedObj.type === 'char';
         const isNpc = cityUi.selectedObj.type === 'npc';
@@ -4300,7 +4699,6 @@
         }
       }
 
-      // Shop speak buttons
       root.querySelectorAll('[data-shop-speak]').forEach(btn => btn.onclick = (e) => {
         e.stopPropagation();
         const it = getItemById(btn.dataset.shopSpeak);
@@ -4360,9 +4758,9 @@
       });
       root.querySelectorAll('[data-theme-id]').forEach(btn => btn.onclick = () => buyOrApplyTheme(btn.dataset.themeId));
 
-      // Pointer Drag & Drop for Furniture, Player Character AND Hired Staff!
       const stage = document.getElementById('roomStage');
       stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#stageLiveEventNpc')) return;
         const dragEl = e.target.closest('[data-drag-type]');
         if (!dragEl) {
           if (cityUi.selectedObj) { cityUi.selectedObj = null; renderCityRoot(); }
@@ -4408,12 +4806,274 @@
     }
 
     // -------------------------------------------------------------------------
-    // CINEMATIC CAFE & TOWN DIALOGUES STUDIO (24 MULTI-TURN ROLEPLAYS)
+    // MULTI-TURN DYNAMIC ENCOUNTER VIEW (A1 -> B2 + WORD-BY-WORD ARROWS!)
+    // -------------------------------------------------------------------------
+    function renderRoomEventView(root) {
+      const ev = getAllRoomEvents().find(e => e.id === cityUi.activeEventId);
+      if (!ev) { cityUi.view = 'dialogues'; renderCityRoot(); return; }
+      const npc = getAnyNpcById(ev.npcId);
+      const turns = ev.turns || [];
+      const backLabel = cityUi.eventReturnView === 'location' ? '→ بازگشت به اتاق' : '→ مسیر مکالمه';
+
+      // Completed all turns!
+      if (cityUi.eventTurnIdx >= turns.length) {
+        const prevDone = !!(state.world.doneEvents || {})[ev.id];
+        const totalT = turns.length;
+        const okCnt = cityUi.eventCorrectCount;
+        const pct = totalT ? Math.round((okCnt / totalT) * 100) : 100;
+
+        root.innerHTML = `
+          <div class="sub-topbar">
+            <button class="btn btn-outline btn-sm" id="evDoneBackBtn">${backLabel}</button>
+            <div style="font-weight:900; font-size:13.5px;">🎉 پایان گفتگو</div>
+            <span class="lvl-badge lvl-${ev.level}">${ev.level}</span>
+          </div>
+          <div class="card" style="text-align:center; padding:22px 15px;">
+            <div style="height:125px; display:flex; justify-content:center; margin-bottom:8px;">
+              <img src="${npc.img}" alt="${escapeHtml(npc.name)}" style="height:100%; object-fit:contain;">
+            </div>
+            <h2 style="margin:0 0 6px; font-size:18px;">آفرین! گفتگوی «${escapeHtml(ev.titleFa)}» کامل شد!</h2>
+            <div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+              پاسخ‌های طبیعی: <strong>${toFaNum(okCnt)} از ${toFaNum(totalT)}</strong> (${toFaNum(pct)}٪) • ❤️ صمیمیت با ${escapeHtml(npc.name)} بیشتر شد!
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-primary btn-block" id="evPlayNextBtn">🎲 گفتگوی پویا و بعدی در سطح ${ev.level}</button>
+              <button class="btn btn-soft btn-block" id="evReplayBtn">🔄 تمرین دوباره همین مکالمه</button>
+              <button class="btn btn-outline btn-block" id="evGoBackFinalBtn">${backLabel}</button>
+            </div>
+          </div>`;
+        document.getElementById('evDoneBackBtn').onclick = () => { cityUi.view = cityUi.eventReturnView; renderCityRoot(); };
+        document.getElementById('evGoBackFinalBtn').onclick = () => { cityUi.view = cityUi.eventReturnView; renderCityRoot(); };
+        document.getElementById('evReplayBtn').onclick = () => startRoomEvent(ev, cityUi.eventReturnView);
+        document.getElementById('evPlayNextBtn').onclick = () => {
+          const sameLvl = getAllRoomEvents().filter(x => x.level === ev.level && x.id !== ev.id);
+          const undone = sameLvl.filter(x => !(state.world.doneEvents || {})[x.id]);
+          const next = (undone.length ? undone : sameLvl)[0] || ev;
+          startRoomEvent(next, cityUi.eventReturnView);
+        };
+        return;
+      }
+
+      const t = turns[cityUi.eventTurnIdx];
+      if (!t._shuffled) t._shuffled = shuffle((t.options || []).map((o, i) => ({ ...o, _i: i })));
+      const opts = t._shuffled;
+      const ans = cityUi.eventAnswered;
+      const hideText = cityUi.eventListenOnly && ans === null;
+
+      root.innerHTML = `
+        <div class="sub-topbar">
+          <button class="btn btn-outline btn-sm" id="evBackBtn">${backLabel}</button>
+          <div style="font-weight:900; font-size:13px;">${escapeHtml(ev.titleFa)}</div>
+          <span class="lvl-badge lvl-${ev.level}">${ev.level}</span>
+        </div>
+
+        <div class="turn-dots">
+          ${turns.map((_, i) => `<div class="turn-dot ${i < cityUi.eventTurnIdx ? 'done' : (i === cityUi.eventTurnIdx ? 'cur' : '')}"></div>`).join('')}
+        </div>
+
+        <div class="vn-stage ${ev.locId === 'cafe' ? 'cafe-theme' : (ev.locId === 'home' ? 'story-theme' : '')}">
+          <div class="vn-top">
+            <div class="vn-avatar"><img src="${npc.img}" alt="${escapeHtml(npc.name)}"></div>
+            <div style="min-width:0;">
+              <div style="font-size:15.5px; font-weight:900;">${escapeHtml(npc.name)} <span style="opacity:0.82; font-size:11.5px;" class="ltr">${escapeHtml(npc.nameEn)}</span></div>
+              <div style="font-size:11.5px; opacity:0.92;">نوبت ${toFaNum(cityUi.eventTurnIdx + 1)} از ${toFaNum(turns.length)} • ${escapeHtml(ev.sceneFa)}</div>
+            </div>
+          </div>
+          <div class="vn-bubble">
+            <div class="vn-en ltr ${hideText ? 'blurred' : ''}">"${escapeHtml(t.npcEn)}"</div>
+            ${hideText ? '<div style="font-size:11px; color:var(--primary); font-weight:800; margin-top:4px;">🎧 اول گوش بده، بعد برای دیدن متن دکمه نمایش را بزن!</div>' : ''}
+            ${cityUi.eventShowFa ? `<div class="vn-fa">${escapeHtml(t.npcFa)}</div>` : ''}
+            ${cityUi.eventShowWb ? renderWordBreakdownHtml(t.npcEn, t.chunks) : ''}
+            <div class="vn-controls">
+              <button class="btn btn-primary btn-sm" id="evSpeakBtn">🔊 پخش</button>
+              <button class="btn btn-outline btn-sm" id="evSlowBtn">🐢 آهسته</button>
+              <button class="btn btn-sm ${cityUi.eventShowWb ? 'btn-gold' : 'btn-soft'}" id="evWbBtn">🔍 کلمه‌به‌کلمه</button>
+              <button class="btn btn-outline btn-sm" id="evFaBtn">${cityUi.eventShowFa ? '🙈 ترجمه' : '🇮🇷 ترجمه'}</button>
+              <button class="btn btn-outline btn-sm" id="evListenBtn">${cityUi.eventListenOnly ? '👁️ متن' : '🎧 مخفی'}</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:7px;">پاسخ خودت رو در این مرحله انتخاب کن:</div>
+        ${opts.map((o, idx) => {
+          let cls = '';
+          if (ans !== null) {
+            if (ans.idx === idx) cls = o.ok ? 'correct' : 'wrong';
+            else if (o.ok && !opts[ans.idx].ok) cls = 'correct';
+          }
+          return `<button class="dialogue-opt ${cls}" data-ev-opt="${idx}">
+            <div style="flex:1;">
+              <div class="opt-en ltr">${escapeHtml(o.en)}</div>
+              ${(cityUi.eventShowFa || ans !== null) ? `<div class="opt-fa">${escapeHtml(o.fa)}</div>` : ''}
+            </div>
+            <span class="mini-audio-btn" data-ev-say="${escapeHtml(o.en)}" title="تلفظ">🔊</span>
+          </button>`;
+        }).join('')}
+
+        ${ans !== null ? `
+          <div class="feedback-banner show ${opts[ans.idx].ok ? 'ok' : 'err'}">
+            <div style="margin-bottom:4px;">${opts[ans.idx].ok ? '✅ عالی!' : '❌ دقت کن!'} <span class="learned-tag" style="margin-right:4px;">لحن: ${escapeHtml(opts[ans.idx].tone)}</span></div>
+            <div>${escapeHtml(opts[ans.idx].fb)}</div>
+          </div>
+          ${opts[ans.idx].chunks ? renderWordBreakdownHtml(opts[ans.idx].en, opts[ans.idx].chunks) : ''}
+          <div class="npc-reply-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+              <span style="font-size:12px; font-weight:900; color:var(--success);">💬 واکنش ${escapeHtml(npc.name)}:</span>
+              <button class="mini-audio-btn" id="evReplySpeakBtn">🔊</button>
+            </div>
+            <div style="font-size:14.5px; font-weight:800;" class="ltr">"${escapeHtml(opts[ans.idx].replyEn)}"</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${escapeHtml(opts[ans.idx].replyFa)}</div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            ${!opts[ans.idx].ok ? '<button class="btn btn-soft" style="flex:1;" id="evRetryTurnBtn">🔄 انتخاب مجدد</button>' : ''}
+            <button class="btn btn-primary" style="flex:1;" id="evNextTurnBtn">
+              ${cityUi.eventTurnIdx + 1 < turns.length ? 'مرحله بعدی گفتگو ←' : 'ثبت پایان گفتگو و جایزه 🎉'}
+            </button>
+          </div>` : ''}`;
+
+      bindWordBreakdownClicks(root);
+      document.getElementById('evBackBtn').onclick = () => { cityUi.view = cityUi.eventReturnView; renderCityRoot(); };
+      document.getElementById('evSpeakBtn').onclick = function() { speakWord(t.npcEn, false, this); };
+      document.getElementById('evSlowBtn').onclick = function() { speakWord(t.npcEn, true, this); };
+      document.getElementById('evWbBtn').onclick = () => { cityUi.eventShowWb = !cityUi.eventShowWb; renderCityRoot(); };
+      document.getElementById('evFaBtn').onclick = () => { cityUi.eventShowFa = !cityUi.eventShowFa; renderCityRoot(); };
+      document.getElementById('evListenBtn').onclick = () => { cityUi.eventListenOnly = !cityUi.eventListenOnly; renderCityRoot(); };
+
+      root.querySelectorAll('[data-ev-say]').forEach(sp => sp.onclick = (e) => { e.stopPropagation(); speakWord(sp.dataset.evSay, false, sp); });
+      root.querySelectorAll('[data-ev-opt]').forEach(btn => btn.onclick = () => {
+        if (cityUi.eventAnswered !== null) return;
+        const idx = Number(btn.dataset.evOpt);
+        const chosen = opts[idx];
+        cityUi.eventAnswered = { idx, ok: chosen.ok };
+        if (chosen.ok) cityUi.eventCorrectCount++;
+        speakWord(chosen.replyEn || chosen.en, false);
+        renderCityRoot();
+      });
+      const rSpk = document.getElementById('evReplySpeakBtn');
+      if (rSpk && ans !== null) rSpk.onclick = function() { speakWord(opts[ans.idx].replyEn, false, this); };
+      const retryT = document.getElementById('evRetryTurnBtn');
+      if (retryT) retryT.onclick = () => { cityUi.eventAnswered = null; renderCityRoot(); };
+      const nextT = document.getElementById('evNextTurnBtn');
+      if (nextT) nextT.onclick = () => {
+        cityUi.eventTurnIdx++;
+        cityUi.eventAnswered = null;
+        cityUi.eventShowFa = false;
+        cityUi.eventShowWb = false;
+        if (cityUi.eventTurnIdx >= turns.length) {
+          const prevDone = !!(state.world.doneEvents || {})[ev.id];
+          const prevLvlLocks = CONVERSATION_LEVELS.map(l => isConvLevelUnlocked(l.id));
+          state.world.doneEvents[ev.id] = { ok: true, score: cityUi.eventCorrectCount, total: turns.length, lastDate: getLocalDateStr() };
+          state.world.npcHearts[ev.npcId] = (state.world.npcHearts[ev.npcId] || 0) + 1;
+          const cGain = prevDone ? Math.round((ev.rewardCoins || 140) * 0.4) : (ev.rewardCoins || 140);
+          const xGain = prevDone ? 15 : (ev.rewardXp || 30);
+          state.coins += cGain; state.xp += xGain;
+          saveState(); recordDailyActivity(); updateHeaderBadges();
+          const newLvlUnlock = CONVERSATION_LEVELS.find((l, i) => !prevLvlLocks[i] && isConvLevelUnlocked(l.id));
+          if (newLvlUnlock) showToast(`🔓 سطح جدید «${newLvlUnlock.name}» باز شد! (+${toFaNum(cGain)} 🪙)`);
+          else showToast(`🎉 گفتگو کامل شد! +${toFaNum(cGain)} 🪙 و +${toFaNum(xGain)} XP`);
+        } else {
+          setTimeout(() => speakWord(turns[cityUi.eventTurnIdx].npcEn, false), 180);
+        }
+        renderCityRoot();
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // CUSTOM CONVERSATION PACK IMPORTER (JSON — PLUG & PLAY FOR FUTURE FILES!)
+    // -------------------------------------------------------------------------
+    function openCustomConvImportModal() {
+      const sampleJson = JSON.stringify([
+        {
+          "titleFa": "مکالمه سفارشی من",
+          "level": "A1",
+          "locId": "cafe",
+          "roomIds": ["cafe_hall"],
+          "npcId": "npc_student",
+          "sceneFa": "گفتگوی تمرینی جدید در کافه",
+          "turns": [
+            {
+              "npcEn": "Hi! How is your day going?",
+              "npcFa": "سلام! روزت چطور پیش می‌ره؟",
+              "options": [
+                { "en": "Pretty great, thanks! How about you?", "fa": "خیلی عالیه ممنون! تو چطور؟", "ok": true, "tone": "طبیعی", "fb": "عالی!", "replyEn": "Doing awesome!", "replyFa": "منم عالی‌ام!" },
+                { "en": "Day bad goodbye.", "fa": "روز بد خداحافظ.", "ok": false, "tone": "ناقص", "fb": "جمله کامل‌تر بگو.", "replyEn": "Hope it gets better!", "replyFa": "امیدوارم بهتر شه!" }
+              ]
+            }
+          ]
+        }
+      ], null, 2);
+
+      openModal(`
+        <div class="modal-title">
+          <span>📥 افزودن بسته مکالمه دلخواه (JSON)</span>
+          <button class="btn btn-outline btn-sm" id="clsImpConvBtn">بستن</button>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px; line-height:1.6;">
+          فایل مکالمه‌های سفارشی خودت رو (با فرمت JSON) انتخاب کن یا اینجا پیست کن تا خودکار به مسیر <strong>A1 تا B2</strong> و رویداد اتاق‌ها اضافه بشه (با تجزیه کلمه‌به‌کلمه خودکار!).
+        </div>
+        <div style="display:flex; gap:7px; margin-bottom:8px;">
+          <button class="btn btn-soft btn-sm" style="flex:1;" id="pickConvJsonFileBtn">📂 انتخاب فایل JSON</button>
+          <button class="btn btn-outline btn-sm" id="fillSampleConvBtn">📋 نمونه آماده</button>
+        </div>
+        <input type="file" id="convJsonFileInput" accept=".json,application/json" style="display:none;">
+        <textarea class="modal-textarea" id="convJsonTextArea" placeholder='[{"titleFa":"...","level":"A1","locId":"cafe","turns":[...]}]'></textarea>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" id="cnlImpConvBtn">انصراف</button>
+          <button class="btn btn-primary btn-sm" id="saveImpConvBtn">✅ افزودن به بازی</button>
+        </div>`);
+
+      document.getElementById('clsImpConvBtn').onclick = () => closeModal();
+      document.getElementById('cnlImpConvBtn').onclick = () => closeModal();
+      document.getElementById('fillSampleConvBtn').onclick = () => { document.getElementById('convJsonTextArea').value = sampleJson; };
+      const fIn = document.getElementById('convJsonFileInput');
+      document.getElementById('pickConvJsonFileBtn').onclick = () => fIn.click();
+      fIn.onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { document.getElementById('convJsonTextArea').value = r.result; };
+        r.readAsText(f, 'utf-8');
+        fIn.value = '';
+      };
+      document.getElementById('saveImpConvBtn').onclick = () => {
+        try {
+          const parsed = JSON.parse(document.getElementById('convJsonTextArea').value.trim());
+          const arr = Array.isArray(parsed) ? parsed : [parsed];
+          let added = 0;
+          arr.forEach((item, idx) => {
+            if (!item || !Array.isArray(item.turns) || !item.turns.length) return;
+            const norm = {
+              id: item.id || `ev_custom_${Date.now()}_${idx}`,
+              level: ['A1','A2','B1','B2'].includes(item.level) ? item.level : 'A1',
+              locId: item.locId || 'cafe',
+              roomIds: Array.isArray(item.roomIds) && item.roomIds.length ? item.roomIds : ['cafe_hall'],
+              npcId: item.npcId || 'npc_student',
+              titleFa: item.titleFa || 'مکالمه سفارشی',
+              titleEn: item.titleEn || 'Custom Conversation',
+              sceneFa: item.sceneFa || 'مکالمه اضافه‌شده توسط کاربر',
+              rewardCoins: Number(item.rewardCoins) || 150,
+              rewardXp: Number(item.rewardXp) || 30,
+              turns: item.turns
+            };
+            state.world.customEvents.push(norm);
+            added++;
+          });
+          if (!added) throw new Error('empty');
+          saveState(); closeModal(); renderCityRoot();
+          showToast(`🎉 ${toFaNum(added)} مکالمه جدید به بازی اضافه شد!`);
+        } catch (err) {
+          showToast('فرمت JSON معتبر نیست! روی «📋 نمونه آماده» بزن تا ساختار درست رو ببینی ❌');
+        }
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // STEP-BY-STEP CONVERSATIONS HUB (A1 -> B2 + 24 CAFE DIALOGUES + BREAKDOWN!)
     // -------------------------------------------------------------------------
     function renderDialoguesStudio(root) {
       const doneMap = state.world.doneDialogues || {};
       const doneCnt = Object.keys(doneMap).length;
 
+      // Active single-turn classic cafe dialogue
       if (cityUi.activeDialogueId) {
         const d = CAFE_DIALOGUES.find(x => x.id === cityUi.activeDialogueId) || CAFE_DIALOGUES[0];
         const npc = getAnyNpcById(d.npcId);
@@ -4424,9 +5084,9 @@
 
         root.innerHTML = `
           <div class="sub-topbar">
-            <button class="btn btn-outline btn-sm" id="dlgBackListBtn">→ فهرست دیالوگ‌ها</button>
+            <button class="btn btn-outline btn-sm" id="dlgBackListBtn">→ فهرست مکالمات</button>
             <div style="font-weight:900; font-size:13.5px;">☕ ${escapeHtml(d.titleFa)}</div>
-            <span class="learned-tag yes">+${toFaNum(d.rewardCoins)} 🪙</span>
+            <span class="lvl-badge lvl-${d.level || 'B1'}">${d.level || 'B1'}</span>
           </div>
 
           <div class="vn-stage cafe-theme">
@@ -4444,11 +5104,13 @@
               <div class="vn-en ltr ${hideText ? 'blurred' : ''}">"${escapeHtml(d.lineEn)}"</div>
               ${hideText ? '<div style="font-size:11.5px; color:var(--primary); font-weight:800; margin-top:4px;">🎧 حالت فقط گوش بده فعاله — اول گوش بده بعد روی نمایش متن بزن!</div>' : ''}
               ${cityUi.dialogueShowFa ? `<div class="vn-fa">${escapeHtml(d.lineFa)}</div>` : ''}
+              ${cityUi.dialogueShowWb ? renderWordBreakdownHtml(d.lineEn) : ''}
               <div class="vn-controls">
-                <button class="btn btn-primary btn-sm" id="dlgSpeakLineBtn">🔊 پخش صدا</button>
+                <button class="btn btn-primary btn-sm" id="dlgSpeakLineBtn">🔊 پخش</button>
                 <button class="btn btn-outline btn-sm" id="dlgSpeakSlowBtn">🐢 آهسته</button>
-                <button class="btn btn-soft btn-sm" id="dlgToggleListenBtn">${cityUi.dialogueListenOnly ? '👁️ نمایش متن' : '🎧 مخفی‌کردن متن'}</button>
-                <button class="btn btn-outline btn-sm" id="dlgToggleFaBtn">${cityUi.dialogueShowFa ? '🙈 مخفی ترجمه' : '🇮🇷 ترجمه فارسی'}</button>
+                <button class="btn btn-sm ${cityUi.dialogueShowWb ? 'btn-gold' : 'btn-soft'}" id="dlgWbBtn">🔍 کلمه‌به‌کلمه</button>
+                <button class="btn btn-outline btn-sm" id="dlgToggleListenBtn">${cityUi.dialogueListenOnly ? '👁️ متن' : '🎧 مخفی'}</button>
+                <button class="btn btn-outline btn-sm" id="dlgToggleFaBtn">${cityUi.dialogueShowFa ? '🙈 ترجمه' : '🇮🇷 ترجمه'}</button>
               </div>
             </div>
           </div>
@@ -4488,9 +5150,11 @@
               <button class="btn btn-primary" style="flex:1;" id="dlgNextRandomBtn">➡️ گفتگوی بعدی</button>
             </div>` : ''}`;
 
-        document.getElementById('dlgBackListBtn').onclick = () => { cityUi.activeDialogueId = null; cityUi.dialogueAnswered = null; renderCityRoot(); };
+        bindWordBreakdownClicks(root);
+        document.getElementById('dlgBackListBtn').onclick = () => { cityUi.activeDialogueId = null; cityUi.dialogueAnswered = null; cityUi.dialogueShowWb = false; renderCityRoot(); };
         document.getElementById('dlgSpeakLineBtn').onclick = function() { speakWord(d.lineEn, false, this); };
         document.getElementById('dlgSpeakSlowBtn').onclick = function() { speakWord(d.lineEn, true, this); };
+        document.getElementById('dlgWbBtn').onclick = () => { cityUi.dialogueShowWb = !cityUi.dialogueShowWb; renderCityRoot(); };
         document.getElementById('dlgToggleListenBtn').onclick = () => { cityUi.dialogueListenOnly = !cityUi.dialogueListenOnly; renderCityRoot(); };
         document.getElementById('dlgToggleFaBtn').onclick = () => { cityUi.dialogueShowFa = !cityUi.dialogueShowFa; renderCityRoot(); };
         root.querySelectorAll('[data-dlg-say]').forEach(sp => sp.onclick = (e) => { e.stopPropagation(); speakWord(sp.dataset.dlgSay, false, sp); });
@@ -4522,80 +5186,176 @@
         if (nx) nx.onclick = () => {
           const undone = CAFE_DIALOGUES.filter(x => !state.world.doneDialogues[x.id] && x.id !== d.id);
           const nextObj = undone.length ? undone[0] : CAFE_DIALOGUES[(CAFE_DIALOGUES.indexOf(d) + 1) % CAFE_DIALOGUES.length];
-          cityUi.activeDialogueId = nextObj.id; cityUi.dialogueAnswered = null; cityUi.dialogueShowFa = false;
+          cityUi.activeDialogueId = nextObj.id; cityUi.dialogueAnswered = null; cityUi.dialogueShowFa = false; cityUi.dialogueShowWb = false;
           renderCityRoot();
           setTimeout(() => speakWord(nextObj.lineEn, false), 180);
         };
         return;
       }
 
-      // List view of all 24 dialogues
-      const filtered = CAFE_DIALOGUES.filter(d => {
-        const isDone = !!doneMap[d.id];
-        if (cityUi.dialogueFilter === 'todo') return !isDone;
-        if (cityUi.dialogueFilter === 'done') return isDone;
-        return true;
-      });
+      // Main Hub with 2 sub-tabs: Progressive Multi-Turn A1->B2 vs Classic Cafe Idiom Dialogues
+      const allEvs = getAllRoomEvents();
+      const doneEvMap = state.world.doneEvents || {};
+      const doneEvCnt = Object.keys(doneEvMap).length;
+
+      let bodyHtml = '';
+      if (cityUi.dlgMainTab === 'levels') {
+        const activeLvl = CONVERSATION_LEVELS.find(l => l.id === cityUi.convLevelFilter) || CONVERSATION_LEVELS[0];
+        const unlockedCur = isConvLevelUnlocked(activeLvl.id);
+        const lvlEvs = allEvs.filter(e => e.level === activeLvl.id && (cityUi.convLocFilter === 'all' || e.locId === cityUi.convLocFilter));
+
+        bodyHtml = `
+          <div class="vault-banner" style="background:linear-gradient(135deg,#0f766e,#0284c7,#2563eb);">
+            <div style="font-size:14.5px; font-weight:900; margin-bottom:4px;">🎯 مکالمه مرحله‌به‌مرحله (مبتدی A1 تا پیشرفته B2)</div>
+            <div style="font-size:11.5px; opacity:0.92; margin-bottom:10px;">با ۲ گفتگوی کامل در هر سطح، سطح بعدی باز می‌شه! هر جمله هم دکمه <strong>«🔍 کلمه‌به‌کلمه»</strong> با فلش ↓ داره.</div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button class="btn btn-gold btn-sm" style="flex:1; background:#fff; color:#0f172a;" id="startRandomEventBtn">🎲 شروع اتفاق تصادفی (${activeLvl.id})</button>
+              <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" id="openImportConvBtn">📥 فایل مکالمه</button>
+            </div>
+          </div>
+
+          <div class="cefr-grid">
+            ${CONVERSATION_LEVELS.map(l => {
+              const ul = isConvLevelUnlocked(l.id);
+              const tot = allEvs.filter(e => e.level === l.id).length;
+              const dn = getLevelDoneCount(l.id);
+              return `<button class="cefr-pill ${cityUi.convLevelFilter === l.id ? 'active' : ''} ${ul ? '' : 'locked'}" data-cefr="${l.id}">
+                <span class="cefr-code">${ul ? l.icon : '🔒'} ${l.id}</span>
+                <span class="cefr-sub">${toFaNum(dn)}/${toFaNum(tot)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div class="card" style="padding:10px 12px; margin-bottom:10px; border-color:${activeLvl.color};">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:13px; font-weight:900; color:${activeLvl.color};">${activeLvl.icon} ${activeLvl.name}</span>
+              <span class="learned-tag ${unlockedCur ? 'yes' : ''}">${unlockedCur ? '🔓 باز' : `🔒 نیاز به ۲ مکالمه ${activeLvl.prev}`}</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">${activeLvl.desc}</div>
+          </div>
+
+          <div class="filter-row">
+            <button class="chip ${cityUi.convLocFilter==='all'?'active':''}" data-cloc="all">همه مکان‌ها</button>
+            <button class="chip ${cityUi.convLocFilter==='home'?'active':''}" data-cloc="home">🏠 خانه و خانواده</button>
+            <button class="chip ${cityUi.convLocFilter==='cafe'?'active':''}" data-cloc="cafe">☕ کافه</button>
+            <button class="chip ${cityUi.convLocFilter==='office'?'active':''}" data-cloc="office">💼 دفتر</button>
+            <button class="chip ${cityUi.convLocFilter==='company'?'active':''}" data-cloc="company">🏢 شرکت</button>
+            <button class="chip ${cityUi.convLocFilter==='villa'?'active':''}" data-cloc="villa">🌿 ویلا</button>
+          </div>
+
+          ${!lvlEvs.length ? '<div class="empty-state">در این مکان برای این سطح مکالمه‌ای ثبت نشده؛ فیلتر «همه مکان‌ها» را بزن!</div>' : lvlEvs.map(ev => {
+            const npc = getAnyNpcById(ev.npcId);
+            const isDone = !!doneEvMap[ev.id];
+            const locObj = getLocationById(ev.locId);
+            return `<div class="scenario-list-item ${isDone ? 'done' : ''}" style="${unlockedCur ? '' : 'opacity:0.6;'}" data-open-ev="${ev.id}">
+              <div class="scenario-thumb"><img src="${npc.img}" alt="${escapeHtml(npc.name)}"></div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
+                  <span style="font-size:13px; font-weight:900;">${unlockedCur ? '' : '🔒 '}${escapeHtml(ev.titleFa)}</span>
+                  <span class="learned-tag ${isDone ? 'yes' : ''}">${isDone ? '✅ کامل' : `+${toFaNum(ev.rewardCoins)} 🪙`}</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(npc.name)} • ${locObj.icon} ${locObj.name} • ${toFaNum(ev.turns.length)} مرحله</div>
+                <div style="font-size:10.5px; color:var(--primary); font-weight:700; margin-top:2px;">${escapeHtml(ev.sceneFa)}</div>
+              </div>
+            </div>`;
+          }).join('')}`;
+      } else {
+        const filtered = CAFE_DIALOGUES.filter(d => {
+          const isDone = !!doneMap[d.id];
+          if (cityUi.dialogueFilter === 'todo') return !isDone;
+          if (cityUi.dialogueFilter === 'done') return isDone;
+          return true;
+        });
+        bodyHtml = `
+          <div class="vault-banner" style="background:linear-gradient(135deg,#78350f,#b45309,#d97706);">
+            <div style="font-size:14.5px; font-weight:900; margin-bottom:4px;">☕ ۲۴ دیالوگ اصطلاحی پیشرفته (B1 و B2)</div>
+            <div style="font-size:11.5px; opacity:0.92; margin-bottom:10px;">تمرین اصطلاحات آمریکایی در کافه همراه با حالت شنیداری و تجزیه کلمه‌به‌کلمه.</div>
+            <div style="display:flex; gap:7px;">
+              <button class="btn btn-gold btn-sm" style="flex:1; background:#fff; color:#92400e;" id="startNextDlgBtn">▶️ شروع گفتگوی جدید</button>
+              <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" id="startListenOnlyDlgBtn">🎧 چالش شنیداری</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <button class="chip ${cityUi.dialogueFilter==='all'?'active':''}" data-df="all">همه (${toFaNum(CAFE_DIALOGUES.length)})</button>
+            <button class="chip ${cityUi.dialogueFilter==='todo'?'active':''}" data-df="todo">جدیدها (${toFaNum(CAFE_DIALOGUES.length - doneCnt)})</button>
+            <button class="chip ${cityUi.dialogueFilter==='done'?'active':''}" data-df="done">تکمیل‌شده (${toFaNum(doneCnt)})</button>
+          </div>
+          ${filtered.map(d => {
+            const npc = getAnyNpcById(d.npcId), isDone = !!doneMap[d.id];
+            return `<div class="scenario-list-item ${isDone ? 'done' : ''}" data-open-dlg="${d.id}">
+              <div class="scenario-thumb"><img src="${npc.img}" alt="${escapeHtml(npc.name)}"></div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
+                  <span style="font-size:13.5px; font-weight:900;">${escapeHtml(d.titleFa)}</span>
+                  <span class="lvl-badge lvl-${d.level || 'B1'}">${d.level || 'B1'}</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(npc.name)} • ${escapeHtml(d.sceneFa)}</div>
+                <div style="font-size:11px; color:var(--primary); font-weight:800; margin-top:2px;" class="ltr">✨ ${escapeHtml(d.idiomRef)}</div>
+              </div>
+            </div>`;
+          }).join('')}`;
+      }
 
       root.innerHTML = `
         <div class="sub-topbar">
           <button class="btn btn-outline btn-sm" id="dlgListBackMapBtn">→ نقشه شهر</button>
-          <div style="font-weight:900; font-size:14px;">💬 دیالوگ‌های کافه و شهر</div>
-          <span class="learned-tag yes">${toFaNum(doneCnt)}/${toFaNum(CAFE_DIALOGUES.length)}</span>
+          <div style="font-weight:900; font-size:14px;">💬 استودیو مکالمه</div>
+          <span class="learned-tag yes">${toFaNum(doneEvCnt)}/${toFaNum(allEvs.length)}</span>
         </div>
-
-        <div class="vault-banner" style="background:linear-gradient(135deg,#78350f,#b45309,#d97706);">
-          <div style="font-size:15px; font-weight:900; margin-bottom:4px;">☕ مکالمه واقعی آمریکایی با اهالی شهر</div>
-          <div style="font-size:11.5px; opacity:0.92; margin-bottom:10px;">حالت <strong>«🎧 فقط گوش بده»</strong> هم داره تا لیسنینگت تقویت بشه و از هر مکالمه انعام سکه و XP بگیری!</div>
-          <div style="display:flex; gap:7px;">
-            <button class="btn btn-gold btn-sm" style="flex:1; background:#fff; color:#92400e;" id="startNextDlgBtn">▶️ شروع گفتگوی جدید</button>
-            <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" id="startListenOnlyDlgBtn">🎧 چالش شنیداری</button>
-          </div>
+        <div class="wardrobe-tabs">
+          <button class="subtab-btn ${cityUi.dlgMainTab==='levels'?'active':''}" data-dmt="levels">🎯 مسیر A1→B2 (${toFaNum(allEvs.length)})</button>
+          <button class="subtab-btn ${cityUi.dlgMainTab==='cafe'?'active':''}" data-dmt="cafe">☕ گپ‌های اصطلاحی (${toFaNum(CAFE_DIALOGUES.length)})</button>
         </div>
-
-        <div class="filter-row">
-          <button class="chip ${cityUi.dialogueFilter==='all'?'active':''}" data-df="all">همه (${toFaNum(CAFE_DIALOGUES.length)})</button>
-          <button class="chip ${cityUi.dialogueFilter==='todo'?'active':''}" data-df="todo">جدیدها (${toFaNum(CAFE_DIALOGUES.length - doneCnt)})</button>
-          <button class="chip ${cityUi.dialogueFilter==='done'?'active':''}" data-df="done">تکمیل‌شده (${toFaNum(doneCnt)})</button>
-        </div>
-
-        ${filtered.map(d => {
-          const npc = getAnyNpcById(d.npcId), isDone = !!doneMap[d.id];
-          return `<div class="scenario-list-item ${isDone ? 'done' : ''}" data-open-dlg="${d.id}">
-            <div class="scenario-thumb"><img src="${npc.img}" alt="${escapeHtml(npc.name)}"></div>
-            <div style="flex:1; min-width:0;">
-              <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
-                <span style="font-size:13.5px; font-weight:900;">${escapeHtml(d.titleFa)}</span>
-                <span class="learned-tag ${isDone ? 'yes' : ''}">${isDone ? '✅ انجام‌شده' : `+${toFaNum(d.rewardCoins)} 🪙`}</span>
-              </div>
-              <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(npc.name)} • ${escapeHtml(d.sceneFa)}</div>
-              <div style="font-size:11px; color:var(--primary); font-weight:800; margin-top:2px;" class="ltr">✨ ${escapeHtml(d.idiomRef)}</div>
-            </div>
-          </div>`;
-        }).join('')}`;
+        ${bodyHtml}`;
 
       document.getElementById('dlgListBackMapBtn').onclick = () => { cityUi.view = 'map'; renderCityRoot(); };
+      root.querySelectorAll('[data-dmt]').forEach(b => b.onclick = () => { cityUi.dlgMainTab = b.dataset.dmt; renderCityRoot(); });
+      root.querySelectorAll('[data-cefr]').forEach(b => b.onclick = () => { cityUi.convLevelFilter = b.dataset.cefr; cityUi.convLocFilter = 'all'; renderCityRoot(); });
+      root.querySelectorAll('[data-cloc]').forEach(b => b.onclick = () => { cityUi.convLocFilter = b.dataset.cloc; renderCityRoot(); });
+
+      const impBtn = document.getElementById('openImportConvBtn');
+      if (impBtn) impBtn.onclick = () => openCustomConvImportModal();
+
+      const randBtn = document.getElementById('startRandomEventBtn');
+      if (randBtn) randBtn.onclick = () => {
+        if (!isConvLevelUnlocked(cityUi.convLevelFilter)) {
+          showToast('ابتدا ۲ مکالمه از سطح قبلی را کامل کن (یا حالت تست را فعال کن) 🔒');
+          return;
+        }
+        const pool = allEvs.filter(e => e.level === cityUi.convLevelFilter);
+        const undone = pool.filter(e => !doneEvMap[e.id]);
+        const pick = (undone.length ? undone : pool)[Math.floor(Math.random() * (undone.length ? undone.length : pool.length))];
+        if (pick) startRoomEvent(pick, 'dialogues');
+      };
+
+      root.querySelectorAll('[data-open-ev]').forEach(el => el.onclick = () => {
+        const ev = allEvs.find(x => x.id === el.dataset.openEv);
+        if (!ev) return;
+        if (!isConvLevelUnlocked(ev.level)) {
+          const meta = CONVERSATION_LEVELS.find(l => l.id === ev.level);
+          showToast(`برای باز شدن ${meta.name}، اول ۲ مکالمه از سطح ${meta.prev} را کامل کن (یا حالت تست را بزن) 🔒`);
+          return;
+        }
+        startRoomEvent(ev, 'dialogues');
+      });
+
       root.querySelectorAll('[data-df]').forEach(c => c.onclick = () => { cityUi.dialogueFilter = c.dataset.df; renderCityRoot(); });
       const openDlg = (id, listenMode = false) => {
         const d = CAFE_DIALOGUES.find(x => x.id === id) || CAFE_DIALOGUES[0];
         cityUi.activeDialogueId = d.id; cityUi.dialogueAnswered = null;
-        cityUi.dialogueListenOnly = listenMode; cityUi.dialogueShowFa = false;
+        cityUi.dialogueListenOnly = listenMode; cityUi.dialogueShowFa = false; cityUi.dialogueShowWb = false;
         renderCityRoot();
         setTimeout(() => speakWord(d.lineEn, false), 180);
       };
-      document.getElementById('startNextDlgBtn').onclick = () => {
-        const next = CAFE_DIALOGUES.find(x => !doneMap[x.id]) || CAFE_DIALOGUES[0];
-        openDlg(next.id, false);
-      };
-      document.getElementById('startListenOnlyDlgBtn').onclick = () => {
-        const next = CAFE_DIALOGUES.find(x => !doneMap[x.id]) || CAFE_DIALOGUES[0];
-        openDlg(next.id, true);
-      };
+      const snBtn = document.getElementById('startNextDlgBtn');
+      if (snBtn) snBtn.onclick = () => { const next = CAFE_DIALOGUES.find(x => !doneMap[x.id]) || CAFE_DIALOGUES[0]; openDlg(next.id, false); };
+      const slBtn = document.getElementById('startListenOnlyDlgBtn');
+      if (slBtn) slBtn.onclick = () => { const next = CAFE_DIALOGUES.find(x => !doneMap[x.id]) || CAFE_DIALOGUES[0]; openDlg(next.id, true); };
       root.querySelectorAll('[data-open-dlg]').forEach(el => el.onclick = () => openDlg(el.dataset.openDlg, false));
     }
 
     // -------------------------------------------------------------------------
-    // BUSINESS ENGLISH WORK EMAILS STUDIO (22 OFFICE & COMPANY SCENARIOS)
+    // BUSINESS ENGLISH WORK EMAILS STUDIO (WITH WORD-BY-WORD BREAKDOWN!)
     // -------------------------------------------------------------------------
     function renderWorkEmailsStudio(root) {
       const doneMap = state.world.doneEmails || {};
@@ -4613,7 +5373,7 @@
           <div class="sub-topbar">
             <button class="btn btn-outline btn-sm" id="emlBackListBtn">→ صندوق ایمیل‌ها</button>
             <div style="font-weight:900; font-size:13px;">📧 ${escapeHtml(e.subjectFa)}</div>
-            <span class="learned-tag yes">+${toFaNum(e.rewardCoins)} 🪙</span>
+            <span class="lvl-badge lvl-${e.level || 'B1'}">${e.level || 'B1'}</span>
           </div>
 
           <div class="vn-stage">
@@ -4628,11 +5388,13 @@
             <div class="vn-bubble">
               <div class="vn-en ltr ${hideText ? 'blurred' : ''}">"${escapeHtml(e.bodyEn)}"</div>
               ${cityUi.emailShowFa ? `<div class="vn-fa">${escapeHtml(e.bodyFa)}</div>` : ''}
+              ${cityUi.emailShowWb ? renderWordBreakdownHtml(e.bodyEn) : ''}
               <div class="vn-controls">
-                <button class="btn btn-primary btn-sm" id="emlSpeakBtn">🔊 پخش ایمیل</button>
+                <button class="btn btn-primary btn-sm" id="emlSpeakBtn">🔊 پخش</button>
                 <button class="btn btn-outline btn-sm" id="emlSlowBtn">🐢 آهسته</button>
-                <button class="btn btn-soft btn-sm" id="emlListenBtn">${cityUi.emailListenOnly ? '👁️ نمایش متن' : '🎧 مخفی‌کردن متن'}</button>
-                <button class="btn btn-outline btn-sm" id="emlFaBtn">${cityUi.emailShowFa ? '🙈 مخفی ترجمه' : '🇮🇷 ترجمه فارسی'}</button>
+                <button class="btn btn-sm ${cityUi.emailShowWb ? 'btn-gold' : 'btn-soft'}" id="emlWbBtn">🔍 کلمه‌به‌کلمه</button>
+                <button class="btn btn-outline btn-sm" id="emlListenBtn">${cityUi.emailListenOnly ? '👁️ متن' : '🎧 مخفی'}</button>
+                <button class="btn btn-outline btn-sm" id="emlFaBtn">${cityUi.emailShowFa ? '🙈 ترجمه' : '🇮🇷 ترجمه'}</button>
               </div>
             </div>
           </div>
@@ -4669,9 +5431,11 @@
               <button class="btn btn-primary" style="flex:1;" id="emlNextBtn">➡️ ایمیل بعدی</button>
             </div>` : ''}`;
 
-        document.getElementById('emlBackListBtn').onclick = () => { cityUi.activeEmailId = null; cityUi.emailAnswered = null; renderCityRoot(); };
+        bindWordBreakdownClicks(root);
+        document.getElementById('emlBackListBtn').onclick = () => { cityUi.activeEmailId = null; cityUi.emailAnswered = null; cityUi.emailShowWb = false; renderCityRoot(); };
         document.getElementById('emlSpeakBtn').onclick = function() { speakWord(e.bodyEn, false, this); };
         document.getElementById('emlSlowBtn').onclick = function() { speakWord(e.bodyEn, true, this); };
+        document.getElementById('emlWbBtn').onclick = () => { cityUi.emailShowWb = !cityUi.emailShowWb; renderCityRoot(); };
         document.getElementById('emlListenBtn').onclick = () => { cityUi.emailListenOnly = !cityUi.emailListenOnly; renderCityRoot(); };
         document.getElementById('emlFaBtn').onclick = () => { cityUi.emailShowFa = !cityUi.emailShowFa; renderCityRoot(); };
         root.querySelectorAll('[data-eml-say]').forEach(sp => sp.onclick = (ev) => { ev.stopPropagation(); speakWord(sp.dataset.emlSay, false, sp); });
@@ -4697,7 +5461,7 @@
         if (nx) nx.onclick = () => {
           const undone = WORK_EMAILS.filter(x => !state.world.doneEmails[x.id] && x.id !== e.id);
           const nextObj = undone.length ? undone[0] : WORK_EMAILS[(WORK_EMAILS.indexOf(e) + 1) % WORK_EMAILS.length];
-          cityUi.activeEmailId = nextObj.id; cityUi.emailAnswered = null; cityUi.emailShowFa = false;
+          cityUi.activeEmailId = nextObj.id; cityUi.emailAnswered = null; cityUi.emailShowFa = false; cityUi.emailShowWb = false;
           renderCityRoot(); setTimeout(() => speakWord(nextObj.bodyEn, false), 180);
         };
         return;
@@ -4727,7 +5491,7 @@
             <div style="flex:1; min-width:0;">
               <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
                 <span style="font-size:13px; font-weight:900;">${escapeHtml(e.subjectFa)}</span>
-                <span class="learned-tag ${isDone ? 'yes' : ''}">${isDone ? '✅ پاسخ داده‌شد' : `+${toFaNum(e.rewardCoins)} 🪙`}</span>
+                <span class="lvl-badge lvl-${e.level || 'B1'}">${e.level || 'B1'}</span>
               </div>
               <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(npc.name)} • ${e.buildingId === 'office' ? '💼 دفتر' : '🏢 شرکت'}</div>
               <div style="font-size:11px; color:var(--primary); font-weight:800; margin-top:2px;" class="ltr">📩 ${escapeHtml(e.subjectEn)}</div>
@@ -4739,7 +5503,7 @@
       root.querySelectorAll('[data-ef]').forEach(c => c.onclick = () => { cityUi.emailBuildingFilter = c.dataset.ef; renderCityRoot(); });
       const openEml = (id) => {
         const e = WORK_EMAILS.find(x => x.id === id) || WORK_EMAILS[0];
-        cityUi.activeEmailId = e.id; cityUi.emailAnswered = null; cityUi.emailShowFa = false;
+        cityUi.activeEmailId = e.id; cityUi.emailAnswered = null; cityUi.emailShowFa = false; cityUi.emailShowWb = false;
         renderCityRoot(); setTimeout(() => speakWord(e.bodyEn, false), 180);
       };
       document.getElementById('startNextEmailBtn').onclick = () => {
@@ -4750,14 +5514,25 @@
     }
 
     // -------------------------------------------------------------------------
-    // INTERACTIVE STORY CHALLENGES (30 HANDCRAFTED + UNLIMITED 504 GENERATOR!)
+    // MULTI-PAGE GRADED STORYBOOKS READER + 504 CLOZE CHALLENGES
     // -------------------------------------------------------------------------
+    function highlightStoryVocab(enText, vocabList) {
+      let safe = escapeHtml(enText);
+      const sorted = (vocabList || []).slice().sort((a, b) => (b.w || '').length - (a.w || '').length);
+      sorted.forEach((v, idx) => {
+        if (!v || !v.w) return;
+        const esc = v.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`\\b(${esc})\\b`, 'i');
+        safe = safe.replace(re, `<span class="story-hl-word ${v.is504 ? 'w504' : ''}" data-book-voc="${escapeHtml(v.w)}">$1</span>`);
+      });
+      return safe;
+    }
+
     function generateDynamic504Story() {
       const learnedKeys = Object.keys(state.learned).filter(k => state.learned[k]);
       let pool = learnedKeys.map(k => ALL_WORDS.find(w => w.id === k)).filter(Boolean);
-      if (pool.length < 6) pool = ALL_WORDS.slice(0, 36); // Lessons 1-3 starter pool
+      if (pool.length < 6) pool = ALL_WORDS.slice(0, 36);
       const target = pool[Math.floor(Math.random() * pool.length)];
-      // Conflict-free distractors using existing semantic graph!
       const cands = shuffle(ALL_WORDS);
       const dist = [];
       for (const c of cands) {
@@ -4791,10 +5566,199 @@
     }
 
     function renderStoriesStudio(root) {
+      const doneBooks = state.world.doneGradedBooks || {};
       const doneMap = state.world.doneStories || {};
-      const doneCnt = Object.keys(doneMap).length;
-      const activeObj = cityUi.dynamicStory || (cityUi.activeStoryId ? STORY_CHALLENGES.find(x => x.id === cityUi.activeStoryId) : null);
 
+      // === A. ACTIVE MULTI-PAGE GRADED BOOK READER ===
+      if (cityUi.activeBookId) {
+        const book = GRADED_STORIES.find(b => b.id === cityUi.activeBookId);
+        if (!book) { cityUi.activeBookId = null; renderCityRoot(); return; }
+        const totalPages = book.pages.length;
+
+        // End-of-book comprehension quiz!
+        if (cityUi.bookPageIdx >= totalPages) {
+          const qs = book.quiz || [];
+          const answeredAll = qs.every((_, i) => cityUi.bookQuizAnswers[i] !== undefined);
+          let score = 0;
+          qs.forEach((q, i) => { if (cityUi.bookQuizAnswers[i] === q.ans) score++; });
+
+          root.innerHTML = `
+            <div class="sub-topbar">
+              <button class="btn btn-outline btn-sm" id="bkBackToPageBtn">→ صفحه آخر</button>
+              <div style="font-weight:900; font-size:13px;">🧠 آزمون درک مطلب کتاب</div>
+              <span class="lvl-badge lvl-${book.level}">${book.level}</span>
+            </div>
+            <div class="card" style="background:${book.coverGrad}; color:#fff; border:none;">
+              <div style="font-size:16px; font-weight:900;">${book.coverIcon} ${escapeHtml(book.titleFa)}</div>
+              <div style="font-size:12px; opacity:0.9;" class="ltr">${escapeHtml(book.titleEn)}</div>
+            </div>
+            ${qs.map((q, qi) => {
+              const picked = cityUi.bookQuizAnswers[qi];
+              return `<div class="card">
+                <div style="font-size:11px; font-weight:800; color:var(--primary); margin-bottom:4px;">سوال ${toFaNum(qi + 1)} از ${toFaNum(qs.length)}</div>
+                <div style="font-size:14px; font-weight:800; margin-bottom:3px;" class="ltr">${escapeHtml(q.qEn)}</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-bottom:9px;">${escapeHtml(q.qFa)}</div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  ${q.options.map((opt, oi) => {
+                    let cls = '';
+                    if (cityUi.bookQuizDone) {
+                      if (oi === q.ans) cls = 'correct';
+                      else if (picked === oi) cls = 'wrong';
+                    } else if (picked === oi) {
+                      cls = 'selected';
+                    }
+                    return `<button class="quiz-opt ltr ${cls}" style="${!cityUi.bookQuizDone && picked === oi ? 'border-color:var(--primary); background:var(--primary-soft);' : ''}" data-bq="${qi}" data-bo="${oi}">${escapeHtml(opt)}</button>`;
+                  }).join('')}
+                </div>
+                ${cityUi.bookQuizDone ? `<div class="feedback-banner show ${picked === q.ans ? 'ok' : 'err'}" style="margin-top:8px;">${picked === q.ans ? '✅ ' : '❌ '}${escapeHtml(q.explainFa)}</div>` : ''}
+              </div>`;
+            }).join('')}
+            ${!cityUi.bookQuizDone ? `
+              <button class="btn btn-primary btn-block" id="submitBookQuizBtn" ${answeredAll ? '' : 'disabled style="opacity:0.55;"'}>
+                ${answeredAll ? '✅ ثبت آزمون و دریافت جایزه کتاب' : 'ابتدا به هر ۳ سوال پاسخ بده'}
+              </button>` : `
+              <div class="card" style="text-align:center;">
+                <div style="font-size:34px; margin-bottom:4px;">${score >= 2 ? '🏆' : '📖'}</div>
+                <div style="font-size:16px; font-weight:900; margin-bottom:4px;">امتیاز درک مطلب: ${toFaNum(score)} از ${toFaNum(qs.length)}</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-bottom:11px;">کتاب «${escapeHtml(book.titleFa)}» در کتابخانه تو ثبت شد!</div>
+                <button class="btn btn-primary btn-block" id="finishBookLibraryBtn">📚 بازگشت به کتابخانه داستان‌ها</button>
+              </div>`}`;
+
+          document.getElementById('bkBackToPageBtn').onclick = () => { cityUi.bookPageIdx = totalPages - 1; renderCityRoot(); };
+          if (!cityUi.bookQuizDone) {
+            root.querySelectorAll('[data-bq]').forEach(btn => btn.onclick = () => {
+              cityUi.bookQuizAnswers[Number(btn.dataset.bq)] = Number(btn.dataset.bo);
+              renderCityRoot();
+            });
+            const subBtn = document.getElementById('submitBookQuizBtn');
+            if (subBtn) subBtn.onclick = () => {
+              if (!answeredAll) return;
+              cityUi.bookQuizDone = true;
+              const prev = !!doneBooks[book.id];
+              state.world.doneGradedBooks[book.id] = { score, total: qs.length, date: getLocalDateStr() };
+              const mult = score >= 2 ? 1 : 0.5;
+              const cGain = Math.round((prev ? book.rewardCoins * 0.3 : book.rewardCoins) * mult);
+              const xGain = Math.round((prev ? 20 : book.rewardXp) * mult);
+              state.coins += cGain; state.xp += xGain;
+              saveState(); recordDailyActivity(); updateHeaderBadges();
+              showToast(`📚 آفرین! کتاب تمام شد (+${toFaNum(cGain)} 🪙 و +${toFaNum(xGain)} XP)`);
+              renderCityRoot();
+            };
+          } else {
+            document.getElementById('finishBookLibraryBtn').onclick = () => { cityUi.activeBookId = null; renderCityRoot(); };
+          }
+          return;
+        }
+
+        // Reading Page `cityUi.bookPageIdx`
+        const page = book.pages[cityUi.bookPageIdx];
+        const fullPageText = page.paragraphs.map(p => p.en).join(' ');
+        const pct = Math.round(((cityUi.bookPageIdx + 1) / totalPages) * 100);
+        const selVoc = cityUi.bookSelectedVocab;
+
+        root.innerHTML = `
+          <div class="sub-topbar">
+            <button class="btn btn-outline btn-sm" id="bkCloseReaderBtn">→ کتابخانه</button>
+            <div style="font-weight:900; font-size:13px;">${book.coverIcon} صفحه ${toFaNum(cityUi.bookPageIdx + 1)} از ${toFaNum(totalPages)}</div>
+            <span class="lvl-badge lvl-${book.level}">${book.level}</span>
+          </div>
+
+          <div class="card" style="padding:11px 13px; background:${book.coverGrad}; color:#fff; border:none;">
+            <div style="font-size:15px; font-weight:900;">${escapeHtml(page.titleFa)}</div>
+            <div style="font-size:11.5px; opacity:0.92; margin-bottom:7px;" class="ltr">${escapeHtml(page.titleEn)}</div>
+            <div class="mini-bar" style="background:rgba(255,255,255,0.28);"><div class="mini-bar-fill" style="width:${pct}%; background:#fff;"></div></div>
+            <div style="display:flex; gap:6px; margin-top:9px; flex-wrap:wrap;">
+              <button class="btn btn-sm" style="background:#fff; color:#0f172a; flex:1;" id="bkSpeakPageBtn">🔊 خواندن این صفحه</button>
+              <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" id="bkSlowPageBtn">🐢 آهسته</button>
+              <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" id="bkToggleFaBtn">${cityUi.bookShowFa ? '🙈 مخفی ترجمه' : '🇮🇷 ترجمه فارسی'}</button>
+            </div>
+          </div>
+
+          ${selVoc ? `
+            <div class="vocab-pop-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span style="font-size:17px; font-weight:900; color:var(--primary);" class="ltr">${escapeHtml(selVoc.w)}</span>
+                  <span class="syn-pill">🗣️ ${escapeHtml(selVoc.pron)}</span>
+                  ${selVoc.is504 ? '<span class="learned-tag yes">🔑 واژه ۵۰۴</span>' : ''}
+                </div>
+                <div style="display:flex; gap:5px;">
+                  <button class="mini-audio-btn" id="bkVocSpeakBtn">🔊</button>
+                  <button class="mini-audio-btn" id="bkVocCloseBtn">✕</button>
+                </div>
+              </div>
+              <div style="font-size:14px; font-weight:800; color:var(--text);">${escapeHtml(selVoc.fa)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">💡 ${escapeHtml(selVoc.note)}</div>
+            </div>` : `
+            <div style="font-size:11px; color:var(--text-light); text-align:center; margin:-4px 0 8px;">
+              👆 روی کلمات رنگی داخل متن بزن تا معنی و تلفظشون باز بشه، یا روی <strong>«🔍 کلمه‌به‌کلمه»</strong> بزن!
+            </div>`}
+
+          <div class="reader-paper">
+            ${page.paragraphs.map((p, pi) => {
+              const isWbOpen = !!cityUi.bookOpenWb[pi];
+              return `<div class="reader-para-card">
+                <div class="reader-en">${highlightStoryVocab(p.en, page.vocab)}</div>
+                ${cityUi.bookShowFa ? `<div class="reader-fa">${escapeHtml(p.fa)}</div>` : ''}
+                <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                  <button class="ctrl-chip" data-bk-para-say="${pi}">🔊 پخش پاراگراف</button>
+                  <button class="ctrl-chip" style="${isWbOpen ? 'background:var(--primary); color:#fff;' : ''}" data-bk-para-wb="${pi}">🔍 کلمه‌به‌کلمه ↓</button>
+                </div>
+                ${isWbOpen ? renderWordBreakdownHtml(p.en, null, page.vocab) : ''}
+              </div>`;
+            }).join('')}
+          </div>
+
+          <div class="card" style="padding:11px 13px;">
+            <div style="font-size:12px; font-weight:900; color:var(--text-muted); margin-bottom:7px;">📌 واژگان کلیدی این صفحه (لمس برای معنی و صدا):</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${page.vocab.map(v => `<button class="syn-pill ${v.is504 ? 'key' : ''} ltr" style="cursor:pointer; border:none;" data-book-voc="${escapeHtml(v.w)}">${v.is504 ? '🔑 ' : ''}${escapeHtml(v.w)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="reader-nav-row">
+            <button class="btn btn-outline" style="flex:1;" id="bkPrevPageBtn" ${cityUi.bookPageIdx === 0 ? 'disabled style="opacity:0.45;"' : ''}>→ صفحه قبلی</button>
+            <button class="btn btn-primary" style="flex:1.4;" id="bkNextPageBtn">
+              ${cityUi.bookPageIdx + 1 < totalPages ? `صفحه ${toFaNum(cityUi.bookPageIdx + 2)} از ${toFaNum(totalPages)} ←` : '🧠 رفتن به آزمون پایان کتاب ←'}
+            </button>
+          </div>`;
+
+        bindWordBreakdownClicks(root);
+        document.getElementById('bkCloseReaderBtn').onclick = () => { stopAllAudio(); cityUi.activeBookId = null; renderCityRoot(); };
+        document.getElementById('bkSpeakPageBtn').onclick = function() { speakWord(fullPageText, false, this); };
+        document.getElementById('bkSlowPageBtn').onclick = function() { speakWord(fullPageText, true, this); };
+        document.getElementById('bkToggleFaBtn').onclick = () => { cityUi.bookShowFa = !cityUi.bookShowFa; renderCityRoot(); };
+        if (selVoc) {
+          document.getElementById('bkVocSpeakBtn').onclick = function() { speakWord(selVoc.w, false, this); };
+          document.getElementById('bkVocCloseBtn').onclick = () => { cityUi.bookSelectedVocab = null; renderCityRoot(); };
+        }
+        root.querySelectorAll('[data-book-voc]').forEach(el => el.onclick = () => {
+          const v = page.vocab.find(x => x.w.toLowerCase() === el.dataset.bookVoc.toLowerCase());
+          if (!v) return;
+          cityUi.bookSelectedVocab = v;
+          speakWord(v.w, false);
+          renderCityRoot();
+        });
+        root.querySelectorAll('[data-bk-para-say]').forEach(btn => btn.onclick = function() {
+          const p = page.paragraphs[Number(btn.dataset.bkParaSay)];
+          if (p) speakWord(p.en, false, this);
+        });
+        root.querySelectorAll('[data-bk-para-wb]').forEach(btn => btn.onclick = () => {
+          const pi = Number(btn.dataset.bkParaWb);
+          cityUi.bookOpenWb[pi] = !cityUi.bookOpenWb[pi];
+          renderCityRoot();
+        });
+        document.getElementById('bkPrevPageBtn').onclick = () => {
+          if (cityUi.bookPageIdx > 0) { stopAllAudio(); cityUi.bookPageIdx--; cityUi.bookOpenWb = {}; cityUi.bookSelectedVocab = null; renderCityRoot(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        };
+        document.getElementById('bkNextPageBtn').onclick = () => {
+          stopAllAudio(); cityUi.bookPageIdx++; cityUi.bookOpenWb = {}; cityUi.bookSelectedVocab = null; renderCityRoot(); window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        return;
+      }
+
+      // === B. ACTIVE QUICK 504 CLOZE STORY ===
+      const activeObj = cityUi.dynamicStory || (cityUi.activeStoryId ? STORY_CHALLENGES.find(x => x.id === cityUi.activeStoryId) : null);
       if (activeObj) {
         const stObj = activeObj;
         const npc = getAnyNpcById(stObj.npcId);
@@ -4811,11 +5775,10 @@
 
         root.innerHTML = `
           <div class="sub-topbar">
-            <button class="btn btn-outline btn-sm" id="strBackListBtn">→ فهرست داستانک‌ها</button>
-            <div style="font-weight:900; font-size:13px;">📖 ${escapeHtml(stObj.titleFa)}</div>
+            <button class="btn btn-outline btn-sm" id="strBackListBtn">→ فهرست چالش‌ها</button>
+            <div style="font-weight:900; font-size:13px;">⚡ ${escapeHtml(stObj.titleFa)}</div>
             <span class="learned-tag yes">+${toFaNum(stObj.rewardCoins)} 🪙</span>
           </div>
-
           <div class="vn-stage story-theme">
             <div class="vn-top">
               <div class="vn-avatar"><img src="${npc.img}" alt="${escapeHtml(npc.name)}"></div>
@@ -4828,15 +5791,16 @@
             <div class="vn-bubble">
               <div class="vn-en ltr" style="font-size:15.5px; line-height:1.8;">${displayPassage}</div>
               ${(cityUi.storyShowFa || ans !== null) ? `<div class="vn-fa">${escapeHtml(stObj.passageFa)}</div>` : ''}
+              ${cityUi.storyShowWb ? renderWordBreakdownHtml(ans ? fullEn : stObj.passageEn) : ''}
               <div class="vn-controls">
-                <button class="btn btn-primary btn-sm" id="strSpeakBtn">🔊 پخش داستان</button>
+                <button class="btn btn-primary btn-sm" id="strSpeakBtn">🔊 پخش</button>
                 <button class="btn btn-outline btn-sm" id="strSlowBtn">🐢 آهسته</button>
-                <button class="btn btn-soft btn-sm" id="strToggleFaBtn">${cityUi.storyShowFa ? '🙈 مخفی ترجمه' : '🇮🇷 راهنمای فارسی'}</button>
+                <button class="btn btn-sm ${cityUi.storyShowWb ? 'btn-gold' : 'btn-soft'}" id="strWbBtn">🔍 کلمه‌به‌کلمه</button>
+                <button class="btn btn-outline btn-sm" id="strToggleFaBtn">${cityUi.storyShowFa ? '🙈 ترجمه' : '🇮🇷 ترجمه'}</button>
               </div>
             </div>
           </div>
-
-          <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:7px;">کدوم کلمه یا اصطلاح جای خالی داستان رو دقیق کامل می‌کنه؟</div>
+          <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:7px;">کدوم کلمه جای خالی داستان رو دقیق کامل می‌کنه؟</div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             ${opts.map((opt, idx) => {
               let cls = '';
@@ -4847,7 +5811,6 @@
               return `<button class="quiz-opt ltr ${cls}" data-str-opt="${idx}">${escapeHtml(opt)}</button>`;
             }).join('')}
           </div>
-
           ${ans !== null ? `
             <div class="feedback-banner show ${ans.ok ? 'ok' : 'err'}" style="margin-top:11px;">
               <div style="margin-bottom:4px;">${ans.ok ? '🎉 عالی! جای خالی رو دقیق کامل کردی!' : `❌ پاسخ درست: <strong class="ltr">${escapeHtml(stObj.answer)}</strong>`}</div>
@@ -4856,12 +5819,14 @@
             <div style="display:flex; gap:8px; margin-top:10px;">
               ${stObj.isDynamic
                 ? '<button class="btn btn-primary btn-block" id="strNextDynBtn">✨ داستان هوشمند بعدی از ۵۰۴</button>'
-                : '<button class="btn btn-primary btn-block" id="strNextStoryBtn">➡️ داستانک بعدی</button>'}
+                : '<button class="btn btn-primary btn-block" id="strNextStoryBtn">➡️ چالش بعدی</button>'}
             </div>` : ''}`;
 
-        document.getElementById('strBackListBtn').onclick = () => { cityUi.activeStoryId = null; cityUi.dynamicStory = null; cityUi.storyAnswered = null; renderCityRoot(); };
+        bindWordBreakdownClicks(root);
+        document.getElementById('strBackListBtn').onclick = () => { cityUi.activeStoryId = null; cityUi.dynamicStory = null; cityUi.storyAnswered = null; cityUi.storyShowWb = false; renderCityRoot(); };
         document.getElementById('strSpeakBtn').onclick = function() { speakWord(ans ? fullEn : stObj.passageEn.replace('___', 'blank'), false, this); };
         document.getElementById('strSlowBtn').onclick = function() { speakWord(ans ? fullEn : stObj.passageEn.replace('___', 'blank'), true, this); };
+        document.getElementById('strWbBtn').onclick = () => { cityUi.storyShowWb = !cityUi.storyShowWb; renderCityRoot(); };
         document.getElementById('strToggleFaBtn').onclick = () => { cityUi.storyShowFa = !cityUi.storyShowFa; renderCityRoot(); };
         root.querySelectorAll('[data-str-opt]').forEach(btn => btn.onclick = () => {
           if (cityUi.storyAnswered !== null) return;
@@ -4880,94 +5845,170 @@
           renderCityRoot();
         });
         const nd = document.getElementById('strNextDynBtn');
-        if (nd) nd.onclick = () => { cityUi.dynamicStory = generateDynamic504Story(); cityUi.storyAnswered = null; cityUi.storyShowFa = false; renderCityRoot(); };
+        if (nd) nd.onclick = () => { cityUi.dynamicStory = generateDynamic504Story(); cityUi.storyAnswered = null; cityUi.storyShowFa = false; cityUi.storyShowWb = false; renderCityRoot(); };
         const ns = document.getElementById('strNextStoryBtn');
         if (ns) ns.onclick = () => {
           const undone = STORY_CHALLENGES.filter(x => !state.world.doneStories[x.id] && x.id !== stObj.id);
           const nextObj = undone.length ? undone[0] : STORY_CHALLENGES[(STORY_CHALLENGES.indexOf(stObj) + 1) % STORY_CHALLENGES.length];
-          cityUi.activeStoryId = nextObj.id; cityUi.storyAnswered = null; cityUi.storyShowFa = false;
+          cityUi.activeStoryId = nextObj.id; cityUi.storyAnswered = null; cityUi.storyShowFa = false; cityUi.storyShowWb = false;
           renderCityRoot();
         };
         return;
       }
 
-      const list = STORY_CHALLENGES.filter(s => cityUi.storyCat === 'همه' || s.cat === cityUi.storyCat);
+      // === C. STORIES HUB (2 SUB-TABS: MULTI-PAGE BOOKS + 504 CLOZE) ===
+      const doneBookCnt = Object.keys(doneBooks).length;
+      let tabBodyHtml = '';
+
+      if (cityUi.storyMainTab === 'books') {
+        const books = GRADED_STORIES.filter(b => cityUi.bookLevelFilter === 'all' || b.level === cityUi.bookLevelFilter);
+        tabBodyHtml = `
+          <div class="vault-banner" style="background:linear-gradient(135deg,#1e3a8a,#4f46e5,#7c3aed);">
+            <div style="font-size:14.5px; font-weight:900; margin-bottom:4px;">📚 ریدینگ و کتاب‌های داستان کامل ۵ صفحه‌ای (A1 تا B2)</div>
+            <div style="font-size:11.5px; opacity:0.92;">داستان‌های پیوسته با لغات هایلایت‌شده (لمس = معنی و تلفظ)، پخش صوتی، تجزیه <strong>کلمه‌به‌کلمه ↓</strong> و آزمون درک مطلب پایان کتاب!</div>
+          </div>
+          <div class="filter-row">
+            <button class="chip ${cityUi.bookLevelFilter==='all'?'active':''}" data-blvl="all">همه (${toFaNum(GRADED_STORIES.length)})</button>
+            <button class="chip ${cityUi.bookLevelFilter==='A1'?'active':''}" data-blvl="A1">🟢 A1 مبتدی</button>
+            <button class="chip ${cityUi.bookLevelFilter==='A2'?'active':''}" data-blvl="A2">🔵 A2 پایه</button>
+            <button class="chip ${cityUi.bookLevelFilter==='B1'?'active':''}" data-blvl="B1">🟠 B1 متوسط</button>
+            <button class="chip ${cityUi.bookLevelFilter==='B2'?'active':''}" data-blvl="B2">🔴 B2 پیشرفته</button>
+          </div>
+          <div class="book-grid">
+            ${books.map(b => {
+              const isDone = !!doneBooks[b.id];
+              return `<div class="book-card ${isDone ? 'done' : ''}" data-open-book="${b.id}">
+                <div class="book-cover" style="background:${b.coverGrad};">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="lvl-badge lvl-${b.level}" style="border:1px solid rgba(255,255,255,0.5);">${b.level}</span>
+                    <span style="font-size:10px; font-weight:800; background:rgba(0,0,0,0.28); padding:2px 6px; border-radius:999px;">${isDone ? '✅ خوانده‌شده' : `${toFaNum(b.pages.length)} صفحه`}</span>
+                  </div>
+                  <div class="book-cover-ic">${b.coverIcon}</div>
+                </div>
+                <div class="book-body">
+                  <div class="book-title-fa">${escapeHtml(b.titleFa)}</div>
+                  <div class="book-title-en">${escapeHtml(b.titleEn)}</div>
+                  <div style="font-size:10.5px; color:var(--text-light);">${escapeHtml(b.genre)}</div>
+                  <div class="book-meta">
+                    <span>⏱️ ${escapeHtml(b.readTime)}</span>
+                    <span style="color:var(--coin-text); font-weight:800;">+${toFaNum(b.rewardCoins)} 🪙</span>
+                  </div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else {
+        const list = STORY_CHALLENGES.filter(s => cityUi.storyCat === 'همه' || s.cat === cityUi.storyCat);
+        tabBodyHtml = `
+          <div class="vault-banner" style="background:linear-gradient(135deg,#312e81,#5b21b6,#7c3aed);">
+            <div style="font-size:14.5px; font-weight:900; margin-bottom:4px;">⚡ تمرین سریع ۵۰۴ در دل کتاب، فیلم و بازی</div>
+            <div style="font-size:11.5px; opacity:0.92; margin-bottom:10px;">۳۰ چالش جای‌خالی + مولد بی‌نهایت از لغات ۵۰۴ خوانده‌شده خودت.</div>
+            <div style="display:flex; gap:7px;">
+              <button class="btn btn-gold btn-sm" style="flex:1;" id="startDynStoryBtn">✨ داستان هوشمند از ۵۰۴</button>
+              <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" id="startNextStoryBtn">▶️ چالش بعدی</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <button class="chip ${cityUi.storyCat==='همه'?'active':''}" data-sc="همه">همه (${toFaNum(STORY_CHALLENGES.length)})</button>
+            <button class="chip ${cityUi.storyCat==='کتاب و داستان'?'active':''}" data-sc="کتاب و داستان">📚 کتاب‌ها</button>
+            <button class="chip ${cityUi.storyCat==='فیلم و سریال'?'active':''}" data-sc="فیلم و سریال">🎬 فیلم و سریال</button>
+            <button class="chip ${cityUi.storyCat==='بازی'?'active':''}" data-sc="بازی">🎮 بازی‌ها</button>
+          </div>
+          ${list.map(s => {
+            const npc = getAnyNpcById(s.npcId), isDone = !!doneMap[s.id];
+            return `<div class="scenario-list-item ${isDone ? 'done' : ''}" data-open-str="${s.id}">
+              <div class="scenario-thumb"><img src="${npc.img}" alt="${escapeHtml(npc.name)}"></div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
+                  <span style="font-size:13px; font-weight:900;">${escapeHtml(s.titleFa)}</span>
+                  <span class="learned-tag ${isDone ? 'yes' : ''}">${isDone ? '✅ حل‌شده' : `+${toFaNum(s.rewardCoins)} 🪙`}</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(s.sourceTag)}</div>
+                <div style="font-size:10.5px; color:var(--primary); font-weight:800; margin-top:2px;">دسته: ${escapeHtml(s.cat)}</div>
+              </div>
+            </div>`;
+          }).join('')}`;
+      }
+
       root.innerHTML = `
         <div class="sub-topbar">
           <button class="btn btn-outline btn-sm" id="strListBackBtn">→ نقشه شهر</button>
-          <div style="font-weight:900; font-size:14px;">📖 داستانک‌ها و چالش‌ها</div>
-          <span class="learned-tag yes">${toFaNum(doneCnt)}/${toFaNum(STORY_CHALLENGES.length)}</span>
+          <div style="font-weight:900; font-size:14px;">📚 کتابخانه و داستان‌ها</div>
+          <span class="learned-tag yes">${toFaNum(doneBookCnt)}/${toFaNum(GRADED_STORIES.length)} کتاب</span>
         </div>
-        <div class="vault-banner" style="background:linear-gradient(135deg,#312e81,#5b21b6,#7c3aed);">
-          <div style="font-size:15px; font-weight:900; margin-bottom:4px;">🎬 لغات ۵۰۴ و اصطلاحات در دل داستان‌های مشهور!</div>
-          <div style="font-size:11.5px; opacity:0.92; margin-bottom:10px;">۳۰ داستانک الهام‌گرفته از کتاب‌ها، فیلم‌ها، سریال‌ها و بازی‌ها + مولد بی‌نهایت از لغات ۵۰۴ خوانده‌شده خودت.</div>
-          <div style="display:flex; gap:7px;">
-            <button class="btn btn-gold btn-sm" style="flex:1;" id="startDynStoryBtn">✨ داستان هوشمند از ۵۰۴ خودت</button>
-            <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" id="startNextStoryBtn">▶️ داستان بعدی</button>
-          </div>
+        <div class="wardrobe-tabs">
+          <button class="subtab-btn ${cityUi.storyMainTab==='books'?'active':''}" data-smt="books">📚 کتاب‌های ۵صفحه‌ای (${toFaNum(GRADED_STORIES.length)})</button>
+          <button class="subtab-btn ${cityUi.storyMainTab==='cloze'?'active':''}" data-smt="cloze">⚡ تمرین سریع ۵۰۴ (${toFaNum(STORY_CHALLENGES.length)})</button>
         </div>
-        <div class="filter-row">
-          <button class="chip ${cityUi.storyCat==='همه'?'active':''}" data-sc="همه">همه (${toFaNum(STORY_CHALLENGES.length)})</button>
-          <button class="chip ${cityUi.storyCat==='کتاب و داستان'?'active':''}" data-sc="کتاب و داستان">📚 کتاب‌ها</button>
-          <button class="chip ${cityUi.storyCat==='فیلم و سریال'?'active':''}" data-sc="فیلم و سریال">🎬 فیلم و سریال</button>
-          <button class="chip ${cityUi.storyCat==='بازی'?'active':''}" data-sc="بازی">🎮 بازی‌ها</button>
-        </div>
-        ${list.map(s => {
-          const npc = getAnyNpcById(s.npcId), isDone = !!doneMap[s.id];
-          return `<div class="scenario-list-item ${isDone ? 'done' : ''}" data-open-str="${s.id}">
-            <div class="scenario-thumb"><img src="${npc.img}" alt="${escapeHtml(npc.name)}"></div>
-            <div style="flex:1; min-width:0;">
-              <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
-                <span style="font-size:13px; font-weight:900;">${escapeHtml(s.titleFa)}</span>
-                <span class="learned-tag ${isDone ? 'yes' : ''}">${isDone ? '✅ حل‌شده' : `+${toFaNum(s.rewardCoins)} 🪙`}</span>
-              </div>
-              <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(s.sourceTag)}</div>
-              <div style="font-size:10.5px; color:var(--primary); font-weight:800; margin-top:2px;">دسته: ${escapeHtml(s.cat)}</div>
-            </div>
-          </div>`;
-        }).join('')}`;
+        ${tabBodyHtml}`;
 
       document.getElementById('strListBackBtn').onclick = () => { cityUi.view = 'map'; renderCityRoot(); };
+      root.querySelectorAll('[data-smt]').forEach(b => b.onclick = () => { cityUi.storyMainTab = b.dataset.smt; renderCityRoot(); });
+      root.querySelectorAll('[data-blvl]').forEach(b => b.onclick = () => { cityUi.bookLevelFilter = b.dataset.blvl; renderCityRoot(); });
+      root.querySelectorAll('[data-open-book]').forEach(el => el.onclick = () => {
+        cityUi.activeBookId = el.dataset.openBook;
+        cityUi.bookPageIdx = 0;
+        cityUi.bookShowFa = false;
+        cityUi.bookOpenWb = {};
+        cityUi.bookSelectedVocab = null;
+        cityUi.bookQuizAnswers = {};
+        cityUi.bookQuizDone = false;
+        renderCityRoot();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
       root.querySelectorAll('[data-sc]').forEach(c => c.onclick = () => { cityUi.storyCat = c.dataset.sc; renderCityRoot(); });
-      document.getElementById('startDynStoryBtn').onclick = () => { cityUi.dynamicStory = generateDynamic504Story(); cityUi.activeStoryId = null; cityUi.storyAnswered = null; cityUi.storyShowFa = false; renderCityRoot(); };
-      document.getElementById('startNextStoryBtn').onclick = () => {
+      const dynBtn = document.getElementById('startDynStoryBtn');
+      if (dynBtn) dynBtn.onclick = () => { cityUi.dynamicStory = generateDynamic504Story(); cityUi.activeStoryId = null; cityUi.storyAnswered = null; cityUi.storyShowFa = false; cityUi.storyShowWb = false; renderCityRoot(); };
+      const nxtBtn = document.getElementById('startNextStoryBtn');
+      if (nxtBtn) nxtBtn.onclick = () => {
+        const list = STORY_CHALLENGES.filter(s => cityUi.storyCat === 'همه' || s.cat === cityUi.storyCat);
         const next = list.find(x => !doneMap[x.id]) || list[0];
-        cityUi.dynamicStory = null; cityUi.activeStoryId = next.id; cityUi.storyAnswered = null; cityUi.storyShowFa = false; renderCityRoot();
+        cityUi.dynamicStory = null; cityUi.activeStoryId = next.id; cityUi.storyAnswered = null; cityUi.storyShowFa = false; cityUi.storyShowWb = false; renderCityRoot();
       };
       root.querySelectorAll('[data-open-str]').forEach(el => el.onclick = () => {
-        cityUi.dynamicStory = null; cityUi.activeStoryId = el.dataset.openStr; cityUi.storyAnswered = null; cityUi.storyShowFa = false; renderCityRoot();
+        cityUi.dynamicStory = null; cityUi.activeStoryId = el.dataset.openStr; cityUi.storyAnswered = null; cityUi.storyShowFa = false; cityUi.storyShowWb = false; renderCityRoot();
       });
     }
 
     // -------------------------------------------------------------------------
-    // TOWN CITIZENS & STAFF DIRECTORY (ALL 24 CHARACTERS!)
+    // TOWN CITIZENS, FAMILY & STAFF DIRECTORY (ALL 28 CHARACTERS!)
     // -------------------------------------------------------------------------
     function renderCitizensDirectory(root) {
       const hearts = state.world.npcHearts || {};
       const hired = state.world.staff || {};
+      const familyList = TOWN_NPCS.filter(n => n.isFamily);
+      const townList = TOWN_NPCS.filter(n => !n.isFamily);
+      const allEvs = getAllRoomEvents();
+
+      function npcCard(n) {
+        const h = hearts[n.id] || 0;
+        const myEv = allEvs.find(e => e.npcId === n.id && isConvLevelUnlocked(e.level) && !(state.world.doneEvents||{})[e.id]) || allEvs.find(e => e.npcId === n.id);
+        const myDlg = !myEv ? CAFE_DIALOGUES.find(d => d.npcId === n.id) : null;
+        return `<div class="staff-card">
+          <div class="staff-portrait"><img src="${n.img}" alt="${escapeHtml(n.name)}"></div>
+          <div class="staff-info">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; font-weight:900;">${escapeHtml(n.name)} <span style="font-size:11px; color:var(--primary);" class="ltr">${escapeHtml(n.nameEn)}</span></span>
+              <span class="learned-tag ${h ? 'yes' : ''}">❤️ ${toFaNum(h)}</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted); font-weight:700;">${escapeHtml(n.roleFa)} • 📍 ${escapeHtml(n.favSpot)}</div>
+            <div style="font-size:11px; color:var(--text-light); margin:4px 0 8px;">${escapeHtml(n.bio)}</div>
+            ${myEv ? `<button class="btn btn-soft btn-sm" data-cit-ev="${myEv.id}">💬 گفتگو با ${escapeHtml(n.name)} (${myEv.level})</button>` : (myDlg ? `<button class="btn btn-soft btn-sm" data-cit-dlg="${myDlg.id}">💬 گفتگو با ${escapeHtml(n.name)}</button>` : '')}
+          </div>
+        </div>`;
+      }
+
       root.innerHTML = `
         <div class="sub-topbar">
           <button class="btn btn-outline btn-sm" id="citBackBtn">→ نقشه شهر</button>
-          <div style="font-weight:900; font-size:14px;">👥 اهالی شهر و متخصصان (${toFaNum(TOWN_NPCS.length + STAFF_ROSTER.length)})</div>
+          <div style="font-weight:900; font-size:14px;">👥 خانواده و اهالی شهر (${toFaNum(TOWN_NPCS.length + STAFF_ROSTER.length)})</div>
           <div style="width:40px;"></div>
         </div>
-        <div class="section-title" style="padding:0 2px;"><span>🌟 مهمانان و داستان‌گوهای شهر (${toFaNum(TOWN_NPCS.length)} نفر)</span></div>
-        ${TOWN_NPCS.map(n => {
-          const h = hearts[n.id] || 0;
-          const myDlg = CAFE_DIALOGUES.find(d => d.npcId === n.id && !(state.world.doneDialogues||{})[d.id]) || CAFE_DIALOGUES.find(d => d.npcId === n.id);
-          return `<div class="staff-card">
-            <div class="staff-portrait"><img src="${n.img}" alt="${escapeHtml(n.name)}"></div>
-            <div class="staff-info">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:14px; font-weight:900;">${escapeHtml(n.name)} <span style="font-size:11px; color:var(--primary);" class="ltr">${escapeHtml(n.nameEn)}</span></span>
-                <span class="learned-tag ${h ? 'yes' : ''}">❤️ ${toFaNum(h)}</span>
-              </div>
-              <div style="font-size:11.5px; color:var(--text-muted); font-weight:700;">${escapeHtml(n.roleFa)} • 📍 ${escapeHtml(n.favSpot)}</div>
-              <div style="font-size:11px; color:var(--text-light); margin:4px 0 8px;">${escapeHtml(n.bio)}</div>
-              ${myDlg ? `<button class="btn btn-soft btn-sm" data-cit-dlg="${myDlg.id}">💬 گفتگو با ${escapeHtml(n.name)}</button>` : ''}
-            </div>
-          </div>`;
-        }).join('')}
+        <div class="section-title" style="padding:0 2px;"><span>🏠 اعضای خانواده (${toFaNum(familyList.length)} نفر)</span></div>
+        ${familyList.map(npcCard).join('')}
+
+        <div class="section-title" style="padding:0 2px; margin-top:14px;"><span>🌟 مهمانان و دوستان شهر (${toFaNum(townList.length)} نفر)</span></div>
+        ${townList.map(npcCard).join('')}
 
         <div class="section-title" style="padding:0 2px; margin-top:14px;"><span>👔 کارمندان و متخصصان قابل استخدام (${toFaNum(STAFF_ROSTER.length)} نفر)</span></div>
         ${STAFF_ROSTER.map(s => {
@@ -4990,8 +6031,17 @@
         }).join('')}`;
 
       document.getElementById('citBackBtn').onclick = () => { cityUi.view = 'map'; renderCityRoot(); };
+      root.querySelectorAll('[data-cit-ev]').forEach(b => b.onclick = () => {
+        const ev = allEvs.find(x => x.id === b.dataset.citEv);
+        if (!ev) return;
+        if (!isConvLevelUnlocked(ev.level)) {
+          showToast(`ابتدا ۲ مکالمه از سطح قبلی را کامل کن (یا حالت تست را فعال کن) 🔒`);
+          return;
+        }
+        startRoomEvent(ev, 'citizens');
+      });
       root.querySelectorAll('[data-cit-dlg]').forEach(b => b.onclick = () => {
-        cityUi.view = 'dialogues'; cityUi.activeDialogueId = b.dataset.citDlg; cityUi.dialogueAnswered = null; renderCityRoot();
+        cityUi.view = 'dialogues'; cityUi.dlgMainTab = 'cafe'; cityUi.activeDialogueId = b.dataset.citDlg; cityUi.dialogueAnswered = null; renderCityRoot();
       });
       root.querySelectorAll('[data-cit-emp]').forEach(b => b.onclick = () => {
         const emp = getStaffById(b.dataset.citEmp);
@@ -5076,7 +6126,7 @@
     };
 
     function makeBackupString() {
-      return JSON.stringify({ app: 'coding504-pwa', version: 7, exportedAt: new Date().toISOString(), data: state }, null, 2);
+      return JSON.stringify({ app: 'coding504-pwa', version: 8, exportedAt: new Date().toISOString(), data: state }, null, 2);
     }
     function applyImportedData(raw) {
       try {
@@ -5114,6 +6164,7 @@
         document.getElementById('clsCopyBtn').onclick = () => closeModal();
       }
     };
+    document.getElementById('settingsImportConvBtn').onclick = () => openCustomConvImportModal();
     document.getElementById('pasteBackupBtn').onclick = () => {
       openModal(`<div class="modal-title"><span>📝 بازیابی از متن پشتیبان</span></div>
         <textarea class="modal-textarea" id="pasteInputArea" placeholder='{"app":"coding504-pwa",...}'></textarea>
